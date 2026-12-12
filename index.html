@@ -29,6 +29,9 @@
   #topo{position:absolute;top:10px;left:50%;transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
   #fase{font-size:clamp(18px,3.4vw,30px);font-weight:900;letter-spacing:.02em}
   #cronometro{font-size:clamp(15px,2.6vw,22px);font-weight:800;font-variant-numeric:tabular-nums}
+  #objetivo{font-size:clamp(13px,2.2vw,17px);font-weight:800;color:#ffd23f}
+  #prontos{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(16,30,54,.68);color:#fff;border-radius:999px;padding:7px 18px;font-weight:900;font-size:17px;display:none;white-space:nowrap}
+  #prontos b{color:#3ddc84}
   #banner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(1);font-size:clamp(34px,8vw,76px);font-weight:900;color:#fff;text-shadow:0 4px 0 #ff5d8f,0 8px 24px rgba(0,0,0,.4);text-align:center;opacity:0;transition:opacity .18s;white-space:nowrap}
   #banner.mostra{opacity:1}
   #banner small{display:block;font-size:.34em;text-shadow:0 2px 0 rgba(0,0,0,.4)}
@@ -53,6 +56,7 @@
   #canto button{min-height:40px;padding:8px 12px;font-size:14px}
   #sala-info{position:absolute;top:58px;right:10px;background:rgba(16,30,54,.62);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;display:none}
   #sala-info b{color:#ffd23f;letter-spacing:.14em}
+  #btn-capturar{position:absolute;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);pointer-events:auto;font-size:17px;padding:13px 24px;border-radius:16px;z-index:7}
   #acoes{position:absolute;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto;align-items:center}
   #btn-rodada{font-size:19px;padding:14px 26px;border-radius:18px}
   #dica{position:absolute;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:12px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);line-height:1.55}
@@ -92,6 +96,8 @@
   #t-atirar{right:22px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#35a7ff;color:#fff;box-shadow:0 4px 0 #1c74bd}
   #t-pular{right:108px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #t-empurrar{right:22px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#ff5d8f;color:#fff;box-shadow:0 4px 0 #c93a68}
+  #t-agarrar{right:108px;bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#3ddc84;color:#0b3d22;box-shadow:0 4px 0 #1c9d62}
+  #t-lanterna{left:22px;top:150px;width:64px;height:64px;background:#ffd23f;color:#4a3200;box-shadow:0 4px 0 #d9a400}
   @media (max-width:640px){#placar{min-width:118px;padding:6px 9px}#placar .linha{font-size:12px}#dica{display:none}}
 </style>
 </head>
@@ -100,11 +106,13 @@
 
 <div id="hud" hidden>
   <div id="placar"><h3>Placar</h3><div id="placar-linhas"></div></div>
-  <div id="topo"><div id="fase">Ilha do Lobby</div><div id="cronometro"></div></div>
+  <div id="topo"><div id="fase">Ilha do Lobby</div><div id="cronometro"></div><div id="objetivo"></div></div>
+  <div id="prontos">Prontos: <b>0/0</b></div>
   <div id="banner"></div>
   <div id="mira"></div><div id="hitmarker"></div>
   <div id="canto">
     <button id="btn-placar" class="btn-ghost" type="button">Placar</button>
+    <button id="btn-tela-cheia" class="btn-ghost" type="button">Tela cheia</button>
     <button id="btn-som" class="btn-ghost" type="button">Som: ligado</button>
     <button id="btn-sair" class="btn-ghost" type="button">Sair</button>
   </div>
@@ -115,8 +123,9 @@
     <div id="estamina"><div id="estamina-cheia"></div></div>
     <div id="recarga">Empurrão (botão direito): pronto!</div>
   </div>
-  <div id="acoes"><button id="btn-rodada" class="btn-pink" type="button" hidden>Começar rodada: Arena Knockback</button></div>
-  <div id="dica"><b>WASD</b> andar · <b>Shift</b> correr · <b>Espaço</b> pular<br><b>Clique esquerdo</b> escopeta de ar · <b>Clique direito</b> empurrão<br><b>TAB</b> placar · mouse gira a câmera (clique na tela p/ capturar)</div>
+  <button id="btn-capturar" class="btn-blue" type="button" hidden>Clique para capturar o mouse</button>
+  <div id="acoes"><button id="btn-rodada" class="btn-pink" type="button" hidden>Começar rodada</button></div>
+  <div id="dica"><b>WASD</b> andar · <b>Shift</b> correr · <b>Espaço</b> pular · segurar <b>E</b> agarrar amigo<br><b>Clique esquerdo</b> item/atirar · <b>direito</b> empurrão · <b>F</b> lanterna · <b>TAB</b> placar<br>só mover o mouse gira a câmera e a mira</div>
 </div>
 
 <div id="toque">
@@ -124,6 +133,8 @@
   <button id="t-atirar" class="btn-toque" type="button">ATIRAR</button>
   <button id="t-pular" class="btn-toque" type="button">PULAR</button>
   <button id="t-empurrar" class="btn-toque" type="button">EMPURRAR</button>
+  <button id="t-agarrar" class="btn-toque" type="button">AGARRAR</button>
+  <button id="t-lanterna" class="btn-toque" type="button">LUZ</button>
 </div>
 
 <div id="menu">
@@ -145,12 +156,13 @@
     <div id="status" role="status"></div>
     <div class="mini-lista">
       <h2>Minigames da festa</h2>
-      <div class="mini"><span>1. Arena Knockback</span><span>jogável agora</span></div>
-      <div class="mini breve"><span>2. Caçada no Escuro</span><span>em breve</span></div>
-      <div class="mini breve"><span>3. Saque Rápido</span><span>em breve</span></div>
-      <div class="mini breve"><span>4. Ilha em Chamas</span><span>em breve</span></div>
+      <div class="mini"><span>1. Arena Knockback</span><span>jogável</span></div>
+      <div class="mini"><span>2. Corrida de Obstáculos</span><span>jogável</span></div>
+      <div class="mini"><span>3. Caçada no Escuro</span><span>jogável</span></div>
+      <div class="mini"><span>4. Saque Rápido</span><span>jogável</span></div>
+      <div class="mini"><span>5. Ilha em Chamas</span><span>jogável</span></div>
     </div>
-    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, <b>clique esquerdo</b> dispara a escopeta de ar comprimido — não tira vida, só joga o amigo longe — e <b>clique direito</b> é o empurrão corpo a corpo (recarga de 3s). <b>TAB</b> mostra o placar. O mouse gira a câmera sobre o ombro. No lobby flutuante tem rampas e trampolins pra treinar; na Arena Knockback, o último na plataforma vence a rodada. Partida de 5 rodadas de até 90s.</p>
+    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e <b>TAB</b> mostra o placar. O lobby é um playground estilo Fall Guys: atravesse esteira, barra giratória, portas e gangorra até o portal <b>PRONTO</b> — quando todos atravessarem, a rodada sorteada começa sozinha. Partida de 5 rodadas, um minigame diferente em cada uma.</p>
   </div>
 </div>
 
@@ -159,18 +171,31 @@
 <script>
 "use strict";
 /* ================================================================
-   CHAOTIC PARTY — entrega 1: Lobby + Minigame 1 (Arena Knockback)
-   Estrutura pronta p/ os próximos minigames: veja MINIGAMES e as
-   funções iniciarRodada()/terminarRodada() (o anfitrião comanda).
-   Rede: P2P via PeerJS (WebRTC). O anfitrião simula os bots e
-   manda retratos do mundo; cada jogador simula o próprio boneco.
+   CHAOTIC PARTY — lobby Fall Guys + 5 minigames no ciclo de rodadas:
+   Arena Knockback, Corrida de Obstáculos, Caçada no Escuro,
+   Saque Rápido e Ilha em Chamas. Obstáculos clássicos (barra
+   giratória, gangorra, portas falsas, esteira) vivem no lobby e
+   na corrida. Agarrar segurando E vale em tudo.
+   Rede: P2P via PeerJS (WebRTC), sala por código, sem IP/porta.
+   O anfitrião valida e simula bots/monstro/obstáculos; cada
+   jogador simula o próprio boneco e recebe retratos do mundo.
    ================================================================ */
 const $=id=>document.getElementById(id);
 const CORES=[0xff5d8f,0x35a7ff,0xffd23f,0x3ddc84,0xff8a3d,0xb06bff,0x2ee6d6,0xff4d4d];
 const NOMES_BOT=["Zé Bolha","Dona Pipa","Capitão Splash","Tio Gelatina","Lulu Molenga","Beto Boing","Nina Pula-Pula"];
-const MINIGAMES=[{id:"laje",nome:"Arena Knockback",pronto:true},{id:"escuro",nome:"Caçada no Escuro",pronto:false},{id:"duelo",nome:"Saque Rápido",pronto:false},{id:"jangada",nome:"Ilha em Chamas",pronto:false}];
+const MINIGAMES=[
+  {id:"laje",nome:"Arena Knockback",tempo:90,objetivo:"Jogue todo mundo pra fora da plataforma!"},
+  {id:"corrida",nome:"Corrida de Obstáculos",tempo:90,objetivo:"Corra até a linha de chegada! Cair volta ao checkpoint."},
+  {id:"escuro",nome:"Caçada no Escuro",tempo:90,objetivo:"Pegue 3 baterias e fuja pelo portal. Cuidado com o monstro!"},
+  {id:"duelo",nome:"Saque Rápido",tempo:35,objetivo:"Espere o ATIRE… quem atirar antes trava a arma!"},
+  {id:"jangada",nome:"Ilha em Chamas",tempo:90,objetivo:"Não caia na água! Clique esquerdo reconstrói o chão com o martelo."}];
+function mgInfo(id){return MINIGAMES.find(m=>m.id===id)||MINIGAMES[0];}
 const ARENA=new THREE.Vector3(0,30,-140);           // centro da laje
 const LOBBY_R=14, ARENA_X=13, ARENA_Z=9;
+const CORRIDA_X=150, CORRIDA_Y=6;                   // pista da corrida (corre p/ -Z)
+const LAB={x:-150,z:0,cel:4,n:11};                  // labirinto da Caçada
+const DUELO={x:-150,z:-140};                        // rua de velho oeste
+const JANGADA={x:0,z:150,y:1.1,n:7,tile:2.5};       // ilha de madeira
 const PONTOS_POSICAO=[100,60,40,25,15,10,5,5];
 
 /* ---------------- estado ---------------- */
@@ -189,6 +214,21 @@ let corEscolhida=0, proximoId=1, ultimoRetrato=0, ultimoEstadoEnviado=0;
 let avisoTimer=null;
 let estamina=100, cansado=false, semCorrerT=0, tabSegurado=false, placarFixo=false;
 let rampas=[], trampolins=[];
+/* minigame atual e sistemas novos */
+let mgAtual=null;                    // id do minigame da rodada
+let ordemMinigames=[];               // baralho sorteado da partida (5 rodadas)
+let plataformas=[];                  // chãos retangulares {x0,x1,z0,z1,y}
+let spinners=[], gangorras=[], portas=[], esteiras=[];
+let prontoT=0;                       // contagem p/ começar quando todos prontos
+let lanterna={ligada:true,bateria:100,spot:null,ponto:null};
+let luzes={hemi:null,sol:null};
+let monstro=null;                    // {pos,vel,yaw,visual,alvo,caminho,...}
+let labirinto={paredes:[],grupo:null,seed:0,portal:null,baterias:[]};
+let duelo={estado:"espera",t:0,sinalEm:0};
+let jangada={tiles:[],meteoros:[],proximoMeteoro:0};
+let chegadaOrdem=[], escuroOrdem=[];
+const SENS_MOUSE_X=0.0026, SENS_MOUSE_Y=0.0022;
+let capturaBloqueada=false, ultimoGesto=0, ultimoMouseX=null, ultimoMouseY=null, capturaPedidaAte=0;
 
 /* ---------------- som cômico (Web Audio) ---------------- */
 let audioCtx=null, mudo=false;
@@ -217,7 +257,23 @@ const SONS={
   valeu(){tom(880,1320,0.3,"square",0.16);},
   vitoria(){[523,659,784,1046,784,1046].forEach((f,i)=>tom(f,f,0.24,"triangle",0.22,i*0.14));},
   derrota(){[392,370,349,311].forEach((f,i)=>tom(f,f*0.97,0.3,"triangle",0.18,i*0.2));},
-  ponto(){tom(784,1175,0.16,"sine",0.16);}
+  ponto(){tom(784,1175,0.16,"sine",0.16);},
+  agarrar(){tom(300,520,0.12,"triangle",0.18); ruido(0.08,0.08,900);},
+  soltar(){tom(520,240,0.14,"triangle",0.16);},
+  barra(){tom(160,60,0.22,"square",0.20); ruido(0.18,0.16,600);},
+  portaQuebra(){ruido(0.4,0.34,380); tom(220,55,0.35,"triangle",0.24);},
+  portaSolida(){tom(110,80,0.16,"square",0.20); ruido(0.08,0.10,300);},
+  checkpoint(){tom(988,1319,0.18,"sine",0.18); tom(1319,1568,0.2,"sine",0.14,0.1);},
+  chegada(){[659,784,988,1319].forEach((f,i)=>tom(f,f,0.22,"triangle",0.22,i*0.12));},
+  bateria(){tom(1175,1760,0.16,"sine",0.18); tom(1760,2349,0.18,"sine",0.12,0.08);},
+  monstro(){tom(90,55,0.7,"sawtooth",0.16); tom(130,70,0.7,"square",0.07,0.05);},
+  atire(){tom(1568,1568,0.35,"square",0.22);},
+  tiroDuelo(){ruido(0.16,0.36,1800); tom(900,120,0.16,"square",0.20);},
+  trava(){tom(240,180,0.12,"square",0.16); tom(240,180,0.12,"square",0.16,0.16);},
+  meteoro(){tom(1400,300,0.8,"sine",0.10);},
+  explosao(){ruido(0.5,0.38,260); tom(140,40,0.5,"triangle",0.30);},
+  martelo(){tom(700,500,0.07,"square",0.14); ruido(0.06,0.12,2000);},
+  pronto(){tom(880,1319,0.2,"triangle",0.20);}
 };
 /* ---------------- cena / mundo ---------------- */
 function mat(cor,rough){return new THREE.MeshStandardMaterial({color:cor,roughness:rough==null?0.75:rough,metalness:0,flatShading:true});}
@@ -238,8 +294,9 @@ function montarMundo(){
   renderizador.shadowMap.enabled=true; renderizador.shadowMap.type=THREE.PCFShadowMap;
   renderizador.outputEncoding=THREE.sRGBEncoding;
   $("game").appendChild(renderizador.domElement);
-  cena.add(new THREE.HemisphereLight(0xcfefff,0x3f9e63,0.95));
-  const sol=new THREE.DirectionalLight(0xffffff,1.15);
+  luzes.hemi=new THREE.HemisphereLight(0xcfefff,0x3f9e63,0.95);
+  cena.add(luzes.hemi);
+  const sol=new THREE.DirectionalLight(0xffffff,1.15); luzes.sol=sol;
   sol.position.set(40,70,25); sol.castShadow=true;
   sol.shadow.mapSize.set(1024,1024);
   sol.shadow.camera.left=-45;sol.shadow.camera.right=45;sol.shadow.camera.top=45;sol.shadow.camera.bottom=-45;
@@ -255,23 +312,30 @@ function montarMundo(){
   ilha.position.y=-1.7; ilha.receiveShadow=true; cena.add(ilha);
   const grama=new THREE.Mesh(new THREE.CylinderGeometry(LOBBY_R-1.6,LOBBY_R-1.6,0.35,26),mat(0x58c94e));
   grama.position.y=0.05; grama.receiveShadow=true; cena.add(grama);
-  /* palmeiras + guarda-sol + caixas de treino */
-  [[-9,-6],[9.5,-4],[-6,9],[8,8.5],[0,-11]].forEach(p=>palmeira(p[0],p[1]));
-  caixaMesh(2,2,2,0xff8a3d,-4,1,3,cena,true);
-  caixaMesh(2,2,2,0x35a7ff,4.5,1,-2,cena,true);
-  caixaMesh(1.6,1.6,1.6,0xffd23f,4.5,2.8,-2,cena,true);
-  /* plataforma alta ao fundo + rampa pra subir treinando mira */
-  caixaMesh(9,0.6,4.4,0xffd23f,0,2.0,-9.2,cena,true);
-  criarRampa(0,-5.4,0,-1,4.6,3.4,2.3,0.22,0xff8a3d);
+  /* palmeiras e caixas de treino nas laterais (percurso livre no meio) */
+  [[-9.5,-7],[9.5,-6],[-8,10],[8.5,9.5],[-11,3],[11,4]].forEach(p=>palmeira(p[0],p[1]));
+  caixaMesh(2,2,2,0xff8a3d,-7,1.22,6,cena,true);
+  caixaMesh(2,2,2,0x35a7ff,7,1.22,6,cena,true);
+  caixaMesh(1.6,1.6,1.6,0xffd23f,7,3.02,6,cena,true);
+  caixaMesh(2,2,2,0xb06bff,-7.5,1.22,-3,cena,true);
   /* plataformas flutuantes laterais + trampolins */
   caixaMesh(4.6,0.55,4.6,0x35a7ff,-11.5,2.6,2.5,cena,true);
   caixaMesh(4.6,0.55,4.6,0xff5d8f,11.5,2.6,2.5,cena,true);
   criarTrampolim(-8.6,0.22,2.5,15.5);
   criarTrampolim(8.6,0.22,2.5,15.5);
-  criarTrampolim(0,0.22,10.5,17);
-  const letreiro=placa("ILHA DO LOBBY",0xff5d8f); letreiro.position.set(0,5.2,-11); cena.add(letreiro);
-  caixaMesh(0.35,5,0.35,0x8a5a33,-3.4,2.5,-11,cena,false);
-  caixaMesh(0.35,5,0.35,0x8a5a33,3.4,2.5,-11,cena,false);
+  /* ===== percurso Fall Guys do lobby: sul -> portal PRONTO no norte =====
+     esteira (empurra p/ frente) -> barra giratória -> 3 portas ->
+     gangorra -> portal quadriculado. Atravessar = estou pronto! */
+  criarEsteira(0,0.22,8.6,5,4.6,0,-1,4.6,0x35a7ff);
+  criarSpinner(0,0.22,3.4,9.5,1.55,0xff5d8f);
+  criarPortas(0,0.22,-1.8,"lobby");
+  criarGangorra(0,0.22,-6.9,4.6,7,0xffd23f);
+  criarPortalPronto(0,0.22,-11.2);
+  const letreiro=placa("ILHA DO LOBBY",0xff5d8f);
+  letreiro.scale.set(0.66,0.9,1); letreiro.position.set(-10.6,4.4,9.5);
+  letreiro.rotation.y=0.7; cena.add(letreiro);
+  caixaMesh(0.35,4.2,0.35,0x8a5a33,-12.6,2.1,8.2,cena,false);
+  caixaMesh(0.35,4.2,0.35,0x8a5a33,-8.6,2.1,10.8,cena,false);
   /* balões decorativos */
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2;
     const b=new THREE.Mesh(new THREE.SphereGeometry(0.55,10,8),mat(CORES[i%CORES.length],0.4));
@@ -311,6 +375,421 @@ function montarMundo(){
       s.position.set(j*2.2-2.2,j*0.4,0); s.scale.y=0.55; n.add(s);}
     n.position.set(-90+((i*47)%180),34+((i*31)%22),-190+((i*61)%220));
     n.userData.nuvem=0.4+((i*13)%10)/14; cena.add(n); nuvens.push(n);}
+  montarCorrida();
+  montarLabirintoBase();
+  montarDuelo();
+  montarJangada();
+  montarMonstro();
+  /* lanterna do jogador local (Caçada no Escuro) */
+  lanterna.spot=new THREE.SpotLight(0xfff2c4,0,34,0.62,0.45,1.2);
+  lanterna.ponto=new THREE.PointLight(0xffe9a8,0,9,1.6);
+  cena.add(lanterna.spot); cena.add(lanterna.spot.target); cena.add(lanterna.ponto);
+}
+/* ================= obstáculos clássicos (lobby + corrida) =================
+   Cada obstáculo é um objeto com estado próprio, atualizado em
+   atualizarObstaculos(). O anfitrião manda ângulos/portas no retrato. */
+function texturaQuadriculada(){
+  const cv=document.createElement("canvas"); cv.width=cv.height=128;
+  const cx=cv.getContext("2d");
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++){cx.fillStyle=(x+y)%2?"#20304a":"#ffffff";cx.fillRect(x*32,y*32,32,32);}
+  const t=new THREE.CanvasTexture(cv); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.encoding=THREE.sRGBEncoding; return t;
+}
+function criarSpinner(x,y,z,comprimento,velocidade,cor){
+  const grupo=new THREE.Group(); grupo.position.set(x,y,z); cena.add(grupo);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.8,0.35,18),mat(0xffffff,0.5));
+  base.position.y=0.18; base.receiveShadow=true; grupo.add(base);
+  const pilar=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.5,1.5,12),mat(cor,0.45));
+  pilar.position.y=0.85; pilar.castShadow=true; grupo.add(pilar);
+  const topo=new THREE.Mesh(new THREE.SphereGeometry(0.55,12,10),mat(0xffd23f,0.4));
+  topo.position.y=1.75; grupo.add(topo);
+  const barra=new THREE.Group(); barra.position.y=0.95; grupo.add(barra);
+  const cilindro=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,comprimento,14),mat(cor,0.4));
+  cilindro.rotation.z=Math.PI/2; cilindro.castShadow=true; barra.add(cilindro);
+  [-1,1].forEach(lado=>{
+    const ponta=new THREE.Mesh(new THREE.SphereGeometry(0.58,12,10),mat(0xffffff,0.4));
+    ponta.position.x=lado*comprimento/2; ponta.castShadow=true; barra.add(ponta);
+    for(let i=1;i<=2;i++){
+      const faixa=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.55,14),mat(0xffffff,0.4));
+      faixa.rotation.z=Math.PI/2; faixa.position.x=lado*comprimento*i/3.4; barra.add(faixa);
+    }
+  });
+  const s={x,y,z,len:comprimento,vel:velocidade,angulo:Math.random()*3,barra,grupo};
+  spinners.push(s); return s;
+}
+function criarGangorra(x,y,z,largura,comprimento,cor,mergulho){
+  /* plataforma presa no eixo central (eixo X), inclina no eixo Z,
+     no máximo ~35 graus, suave (slerp do ângulo) */
+  const grupo=new THREE.Group(); grupo.position.set(x,y,z); cena.add(grupo);
+  const apoio=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.85,0.84,10),mat(0x8a5a33,0.7));
+  apoio.position.y=0.42; apoio.castShadow=true; grupo.add(apoio);
+  const eixo=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,largura+0.6,10),mat(0x33415e,0.4));
+  eixo.rotation.z=Math.PI/2; eixo.position.y=0.84; grupo.add(eixo);
+  const prancha=new THREE.Group(); prancha.position.y=0.84; grupo.add(prancha);
+  const tabua=new THREE.Mesh(new THREE.BoxGeometry(largura,0.32,comprimento),mat(cor,0.55));
+  tabua.castShadow=true; tabua.receiveShadow=true; prancha.add(tabua);
+  [-1,1].forEach(lado=>{
+    const faixa=new THREE.Mesh(new THREE.BoxGeometry(largura+0.04,0.36,0.7),mat(0xffffff,0.5));
+    faixa.position.z=lado*(comprimento/2-0.45); prancha.add(faixa);
+  });
+  const g={x,y,z,larg:largura,comp:comprimento,angulo:0,alvo:0,prancha,grupo,alturaEixo:1.0,
+    angMax:Math.min(0.61,Math.asin(Math.min(0.95,(0.95+(mergulho||0))/(comprimento/2))))};
+  gangorras.push(g); return g;
+}
+function criarEsteira(x,y,z,largura,comprimento,dirX,dirZ,velocidade,cor){
+  const grupo=new THREE.Group(); grupo.position.set(x,y,z); cena.add(grupo);
+  const moldura=new THREE.Mesh(new THREE.BoxGeometry(largura+0.5,0.34,comprimento+0.5),mat(cor,0.5));
+  moldura.position.y=0.1; moldura.castShadow=true; moldura.receiveShadow=true; grupo.add(moldura);
+  const cv=document.createElement("canvas"); cv.width=64; cv.height=64;
+  const cx=cv.getContext("2d");
+  cx.fillStyle="#2b3a55"; cx.fillRect(0,0,64,64);
+  cx.fillStyle="#ffd23f"; cx.beginPath();
+  cx.moveTo(32,6); cx.lineTo(54,34); cx.lineTo(38,34); cx.lineTo(38,58);
+  cx.lineTo(26,58); cx.lineTo(26,34); cx.lineTo(10,34); cx.closePath(); cx.fill();
+  const tex=new THREE.CanvasTexture(cv);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.repeat.set(Math.max(1,Math.round(largura/1.6)),Math.max(1,Math.round(comprimento/1.6)));
+  tex.encoding=THREE.sRGBEncoding;
+  const cinta=new THREE.Mesh(new THREE.PlaneGeometry(largura,comprimento),
+    new THREE.MeshStandardMaterial({map:tex,roughness:0.6}));
+  cinta.rotation.x=-Math.PI/2; cinta.rotation.z=dirZ<0?0:Math.PI;
+  cinta.position.y=0.29; cinta.receiveShadow=true; grupo.add(cinta);
+  const e={x,y,z,larg:largura,comp:comprimento,dirX,dirZ,vel:velocidade,tex,grupo};
+  esteiras.push(e); return e;
+}
+let proximaPortaId=0;
+function criarPortas(cx,y,cz,grupoNome){
+  /* fileira de 3 portas: 2 sólidas (quicam) e 1 falsa (quebra ao
+     correr/pular contra). Passagem no sentido -Z. */
+  const cores=[0xff5d8f,0x35a7ff,0xffd23f];
+  const lista=[];
+  for(let i=0;i<3;i++){
+    const x=cx+(i-1)*2.3;
+    const moldura=new THREE.Group(); moldura.position.set(x,y,cz); cena.add(moldura);
+    [-1,1].forEach(lado=>{
+      const batente=new THREE.Mesh(new THREE.BoxGeometry(0.32,3.1,0.5),mat(0xffffff,0.5));
+      batente.position.set(lado*1.02,1.55,0); batente.castShadow=true; moldura.add(batente);
+    });
+    const topo=new THREE.Mesh(new THREE.BoxGeometry(2.36,0.4,0.5),mat(0xffffff,0.5));
+    topo.position.y=3.15; topo.castShadow=true; moldura.add(topo);
+    const pivo=new THREE.Group(); pivo.position.set(x,y,cz); cena.add(pivo);
+    const folha=new THREE.Mesh(new THREE.BoxGeometry(1.85,2.95,0.3),mat(cores[i],0.5));
+    folha.position.y=1.48; folha.castShadow=true; folha.receiveShadow=true; pivo.add(folha);
+    const janela=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.9,0.34),mat(0xffffff,0.35));
+    janela.position.y=2.15; pivo.add(janela);
+    const macaneta=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,8),mat(0x33415e,0.35));
+    macaneta.position.set(0.68,1.45,0.24); pivo.add(macaneta);
+    const colisor={min:new THREE.Vector3(x-0.95,y,cz-0.28),max:new THREE.Vector3(x+0.95,y+3,cz+0.28)};
+    caixas.push(colisor);
+    const porta={id:proximaPortaId++,x,y,z:cz,grupo:grupoNome,indice:i,falsa:false,
+      quebrada:false,renasceT:0,pivo,colisor,queda:0};
+    portas.push(porta); lista.push(porta);
+  }
+  /* muretinhas nas pontas da fileira (não dá pra atravessar a parede) */
+  [-1,1].forEach(lado=>{
+    caixaMesh(2.6,3.1,0.5,0xffffff,cx+lado*4.55,y+1.55,cz,cena,true);
+  });
+  return lista;
+}
+function sortearPortasFalsas(){
+  ["lobby","corrida"].forEach(nome=>{
+    const lista=portas.filter(p=>p.grupo===nome);
+    const falsa=Math.floor(Math.random()*lista.length);
+    lista.forEach((p,i)=>{p.falsa=(i===falsa);consertarPorta(p);});
+  });
+}
+function consertarPorta(p){
+  p.quebrada=false; p.queda=0; p.renasceT=0;
+  p.pivo.rotation.x=0; p.pivo.visible=true;
+  if(!caixas.includes(p.colisor))caixas.push(p.colisor);
+}
+function quebrarPorta(p,autor){
+  if(p.quebrada)return;
+  p.quebrada=true; p.renasceT=4.5; p.queda=0.001;
+  const i=caixas.indexOf(p.colisor); if(i>=0)caixas.splice(i,1);
+  respingos(new THREE.Vector3(p.x,p.y+1.4,p.z),0xffffff,16,3.2);
+  if(eu&&Math.hypot(eu.pos.x-p.x,eu.pos.z-p.z)<26)SONS.portaQuebra();
+  if(autor&&autor.tipo==="bot")autor.ia.portaTentada=-1;
+}
+function criarPortalPronto(x,y,z){
+  const grupo=new THREE.Group(); grupo.position.set(x,y,z); cena.add(grupo);
+  const quad=texturaQuadriculada();
+  const faixa=new THREE.Mesh(new THREE.PlaneGeometry(5.6,1.6),
+    new THREE.MeshStandardMaterial({map:quad,roughness:0.6}));
+  faixa.rotation.x=-Math.PI/2; faixa.position.y=0.04; faixa.receiveShadow=true; grupo.add(faixa);
+  [-1,1].forEach(lado=>{
+    const pilar=new THREE.Mesh(new THREE.BoxGeometry(0.8,4.4,0.8),
+      new THREE.MeshStandardMaterial({map:quad,roughness:0.55}));
+    pilar.position.set(lado*2.8,2.2,0); pilar.castShadow=true; grupo.add(pilar);
+    const bola=new THREE.Mesh(new THREE.SphereGeometry(0.55,12,10),mat(lado<0?0xff5d8f:0x35a7ff,0.4));
+    bola.position.set(lado*2.8,4.75,0); grupo.add(bola);
+  });
+  const viga=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.8,0.8),
+    new THREE.MeshStandardMaterial({map:quad,roughness:0.55}));
+  viga.position.y=4.4; viga.castShadow=true; grupo.add(viga);
+  const placaPronto=placa("PRONTO!",0x1c9d62);
+  placaPronto.scale.set(0.62,0.95,1); placaPronto.position.y=3.35; grupo.add(placaPronto);
+  return grupo;
+}
+function plataformaRet(x0,x1,z0,z1,y,cor,espessura){
+  plataformas.push({x0,x1,z0,z1,y});
+  const m=caixaMesh(x1-x0,espessura||1.1,z1-z0,cor,(x0+x1)/2,y-(espessura||1.1)/2,(z0+z1)/2,cena,false);
+  m.receiveShadow=true; return m;
+}
+/* ================= Corrida de Obstáculos ================= */
+const CHECKPOINTS=[
+  {z:36,pos:[CORRIDA_X,40]},{z:21,pos:[CORRIDA_X,18]},{z:7,pos:[CORRIDA_X,4.5]},
+  {z:-9,pos:[CORRIDA_X,-11]},{z:-23,pos:[CORRIDA_X,-25.5]},{z:-39,pos:[CORRIDA_X,-41.5]},
+  {z:-53,pos:[CORRIDA_X,-55]}];
+const CHEGADA_Z=-59;
+function montarCorrida(){
+  const X=CORRIDA_X,Y=CORRIDA_Y;
+  const faixas=[
+    [34,46,0xff8a3d],          // largada
+    [21,34,0x58c94e],          // esteira a favor
+    [7,21,0xffd23f],           // barra giratória
+    [-10,-23,0x35a7ff],        // portas (z0<z1 invertido abaixo)
+    [-39,-23,0xb06bff],        // esteira contra + barra
+    [-53,-39,0xff5d8f],        // gangorra + trampolins
+    [-68,-53,0x3ddc84]];       // chegada
+  faixas.forEach(f=>{
+    const z0=Math.min(f[0],f[1]),z1=Math.max(f[0],f[1]);
+    plataformaRet(X-6.5,X+6.5,z0,z1,Y,f[2],1.6);
+    /* bordas laterais baixinhas p/ enxergar o limite (sem prender) */
+    caixaMesh(0.35,0.5,z1-z0,0xffffff,X-6.5,Y+0.25,(z0+z1)/2,cena,false);
+    caixaMesh(0.35,0.5,z1-z0,0xffffff,X+6.5,Y+0.25,(z0+z1)/2,cena,false);
+  });
+  /* vão da gangorra entre z=7 e z=-10: só a prancha no meio */
+  criarEsteira(X,Y,27.5,9,12,0,-1,5.2,0x1c9d62);
+  criarSpinner(X,Y,14,11,1.7,0xff5d8f);
+  criarGangorra(X,Y-0.55,-1.5,6,15,0xff8a3d,1.7);
+  criarPortas(X,Y,-16.5,"corrida");
+  criarEsteira(X,Y,-31,10,14,0,1,4.4,0xff4d4d);       // contra o corredor
+  criarSpinner(X,Y,-31,10,-1.9,0x35a7ff);
+  criarGangorra(X,Y,-46,7,11,0xffd23f,0.3);
+  criarTrampolim(X-4.6,Y,-41.5,13.5);
+  criarTrampolim(X+4.6,Y,-41.5,13.5);
+  caixaMesh(2,2,2,0xffffff,X-4.4,Y+1,-56,cena,true);
+  caixaMesh(2,2,2,0xffffff,X+4.4,Y+1,-56,cena,true);
+  /* arco de chegada quadriculado + faixa no chão */
+  const quad=texturaQuadriculada();
+  const faixa=new THREE.Mesh(new THREE.PlaneGeometry(13,1.8),
+    new THREE.MeshStandardMaterial({map:quad,roughness:0.6}));
+  faixa.rotation.x=-Math.PI/2; faixa.position.set(X,Y+0.04,CHEGADA_Z); cena.add(faixa);
+  [-1,1].forEach(lado=>{
+    const pilar=new THREE.Mesh(new THREE.BoxGeometry(0.9,5.4,0.9),
+      new THREE.MeshStandardMaterial({map:quad,roughness:0.55}));
+    pilar.position.set(X+lado*6.2,Y+2.7,CHEGADA_Z); pilar.castShadow=true; cena.add(pilar);
+  });
+  const viga=new THREE.Mesh(new THREE.BoxGeometry(13.4,0.9,0.9),
+    new THREE.MeshStandardMaterial({map:quad,roughness:0.55}));
+  viga.position.set(X,Y+5.4,CHEGADA_Z); cena.add(viga);
+  const placaChegada=placa("CHEGADA",0xff5d8f);
+  placaChegada.position.set(X,Y+4.1,CHEGADA_Z); cena.add(placaChegada);
+  const placaLargada=placa("CORRIDA DE OBSTÁCULOS",0x35a7ff);
+  placaLargada.position.set(X,Y+4.6,44.5); cena.add(placaLargada);
+  /* balões ao longo da pista */
+  for(let i=0;i<12;i++){
+    const b=new THREE.Mesh(new THREE.SphereGeometry(0.7,10,8),mat(CORES[i%CORES.length],0.4));
+    b.position.set(X+(i%2?8.4:-8.4),Y+3.4+(i%3),40-i*9.5);
+    b.userData.yBase=b.position.y;
+    cena.add(b); baloes.push(b);
+  }
+}
+/* ================= Caçada no Escuro (labirinto) ================= */
+function montarLabirintoBase(){
+  const larg=LAB.n*LAB.cel;
+  plataformaRet(LAB.x-larg/2-2,LAB.x+larg/2+2,LAB.z-larg/2-2,LAB.z+larg/2+2,0.22,0x2b3350,1.2);
+  labirinto.grupo=new THREE.Group(); cena.add(labirinto.grupo);
+  const placaLab=placa("CAÇADA NO ESCURO",0x33415e);
+  placaLab.position.set(LAB.x,5.4,LAB.z+larg/2+4); cena.add(placaLab);
+}
+function celulaPos(cx,cz){
+  const larg=LAB.n*LAB.cel;
+  return new THREE.Vector3(LAB.x-larg/2+(cx+0.5)*LAB.cel,0.22,LAB.z-larg/2+(cz+0.5)*LAB.cel);
+}
+function gerarLabirinto(seed){
+  /* labirinto perfeito determinístico (mesma seed = mesmo mapa p/ todos) */
+  let s=seed>>>0||1;
+  const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+  const n=LAB.n, visitado=[], paredes=[];
+  for(let z=0;z<n;z++){visitado.push(new Array(n).fill(false));}
+  const pilha=[[0,n-1]]; visitado[n-1][0]=true;
+  const aberto=new Set();   // "x,z,dir" passagens abertas
+  while(pilha.length){
+    const [x,z]=pilha[pilha.length-1];
+    const vizinhos=[[x+1,z,"E"],[x-1,z,"W"],[x,z+1,"S"],[x,z-1,"N"]]
+      .filter(v=>v[0]>=0&&v[0]<n&&v[1]>=0&&v[1]<n&&!visitado[v[1]][v[0]]);
+    if(!vizinhos.length){pilha.pop();continue;}
+    const v=vizinhos[Math.floor(rnd()*vizinhos.length)];
+    aberto.add(x+","+z+","+v[2]);
+    aberto.add(v[0]+","+v[1]+","+({E:"W",W:"E",S:"N",N:"S"})[v[2]]);
+    visitado[v[1]][v[0]]=true; pilha.push([v[0],v[1]]);
+  }
+  /* abre alguns atalhos p/ não virar corredor único */
+  for(let i=0;i<n;i++){
+    const x=1+Math.floor(rnd()*(n-2)),z=1+Math.floor(rnd()*(n-2));
+    aberto.add(x+","+z+",E"); aberto.add((x+1)+","+z+",W");
+    aberto.add(x+","+z+",S"); aberto.add(x+","+(z+1)+",N");
+  }
+  labirinto.aberto=aberto; labirinto.seed=seed;
+  /* reconstrói paredes visuais + colisores */
+  while(labirinto.grupo.children.length)labirinto.grupo.remove(labirinto.grupo.children[0]);
+  caixas=caixas.filter(c=>!c.labirinto);
+  const larg=n*LAB.cel, alt=3.4;
+  function parede(x,z,w,d){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,alt,d),mat(0x46538a,0.85));
+    m.position.set(x,0.22+alt/2,z); m.castShadow=true; m.receiveShadow=true;
+    labirinto.grupo.add(m);
+    const topo=new THREE.Mesh(new THREE.BoxGeometry(w,0.28,d),mat(0xffd23f,0.6));
+    topo.position.set(x,0.22+alt+0.14,z); labirinto.grupo.add(topo);
+    caixas.push({min:new THREE.Vector3(x-w/2,0.22,z-d/2),
+                 max:new THREE.Vector3(x+w/2,0.22+alt,z+d/2),labirinto:true});
+  }
+  for(let cz=0;cz<n;cz++)for(let cx=0;cx<n;cx++){
+    const px=LAB.x-larg/2+cx*LAB.cel, pz=LAB.z-larg/2+cz*LAB.cel;
+    if(!aberto.has(cx+","+cz+",N"))parede(px+LAB.cel/2,pz,LAB.cel+0.5,0.55);
+    if(!aberto.has(cx+","+cz+",W"))parede(px,pz+LAB.cel/2,0.55,LAB.cel+0.5);
+    if(cz===n-1&&!aberto.has(cx+","+cz+",S"))parede(px+LAB.cel/2,pz+LAB.cel,LAB.cel+0.5,0.55);
+    if(cx===n-1&&!aberto.has(cx+","+cz+",E"))parede(px+LAB.cel,pz+LAB.cel/2,0.55,LAB.cel+0.5);
+  }
+  /* portal de saída no canto oposto à entrada */
+  if(labirinto.portal)labirinto.grupo.remove(labirinto.portal);
+  const pp=celulaPos(n-1,0);
+  const portal=new THREE.Group(); portal.position.copy(pp); labirinto.grupo.add(portal);
+  const anel=new THREE.Mesh(new THREE.TorusGeometry(1.5,0.22,10,26),
+    new THREE.MeshBasicMaterial({color:0xff4d4d}));
+  anel.position.y=1.8; portal.add(anel);
+  const disco=new THREE.Mesh(new THREE.CircleGeometry(1.42,26),
+    new THREE.MeshBasicMaterial({color:0xff4d4d,transparent:true,opacity:0.35,side:THREE.DoubleSide}));
+  disco.position.y=1.8; portal.add(disco);
+  const placaPortal=placa("SAÍDA",0x1c9d62);
+  placaPortal.scale.set(0.4,0.8,1); placaPortal.position.y=3.9; portal.add(placaPortal);
+  labirinto.portal=portal; labirinto.portalAnel=anel; labirinto.portalDisco=disco;
+  labirinto.portalPos=pp;
+  /* 3 baterias brilhantes espalhadas (renascem após pegar) */
+  labirinto.baterias.forEach(b=>{if(b.mesh&&b.mesh.parent)b.mesh.parent.remove(b.mesh);});
+  labirinto.baterias=[];
+  const celulasBateria=[[n-2,n-2],[Math.floor(n/2),Math.floor(n/2)],[1,1]];
+  celulasBateria.forEach((c,i)=>{
+    const pos=celulaPos(c[0],c[1]);
+    const grupo=new THREE.Group(); grupo.position.copy(pos); labirinto.grupo.add(grupo);
+    const corpoB=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.95,12),
+      new THREE.MeshBasicMaterial({color:0x3ddc84}));
+    corpoB.position.y=1.0; grupo.add(corpoB);
+    const polo=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.22,10),
+      new THREE.MeshBasicMaterial({color:0xffd23f}));
+    polo.position.y=1.58; grupo.add(polo);
+    const luz=new THREE.PointLight(0x3ddc84,0.9,7,1.8); luz.position.y=1.2; grupo.add(luz);
+    labirinto.baterias.push({id:i,pos:pos.clone(),ativa:true,renasceT:0,mesh:grupo});
+  });
+}
+function caminhoLabirinto(de,para){
+  /* BFS nas células — usado por bots e pelo monstro */
+  const n=LAB.n, chave=(x,z)=>x+","+z;
+  const anterior=new Map([[chave(de[0],de[1]),null]]);
+  const fila=[de];
+  while(fila.length){
+    const [x,z]=fila.shift();
+    if(x===para[0]&&z===para[1])break;
+    const dirs=[["E",x+1,z],["W",x-1,z],["S",x,z+1],["N",x,z-1]];
+    for(const d of dirs){
+      if(d[1]<0||d[1]>=n||d[2]<0||d[2]>=n)continue;
+      if(!labirinto.aberto.has(x+","+z+","+d[0]))continue;
+      const k=chave(d[1],d[2]);
+      if(anterior.has(k))continue;
+      anterior.set(k,[x,z]); fila.push([d[1],d[2]]);
+    }
+  }
+  if(!anterior.has(chave(para[0],para[1])))return [];
+  const caminho=[]; let atual=para;
+  while(atual){caminho.unshift(atual); atual=anterior.get(chave(atual[0],atual[1]));}
+  return caminho;
+}
+function celulaDe(pos){
+  const larg=LAB.n*LAB.cel;
+  const cx=Math.floor((pos.x-(LAB.x-larg/2))/LAB.cel);
+  const cz=Math.floor((pos.z-(LAB.z-larg/2))/LAB.cel);
+  return [THREE.MathUtils.clamp(cx,0,LAB.n-1),THREE.MathUtils.clamp(cz,0,LAB.n-1)];
+}
+function montarMonstro(){
+  const g=new THREE.Group(); cena.add(g);
+  const corpoM=new THREE.Mesh(new THREE.SphereGeometry(0.95,14,11),mat(0x2a2140,0.9));
+  corpoM.scale.set(1,1.25,0.9); corpoM.position.y=1.35; corpoM.castShadow=true; g.add(corpoM);
+  const cabecaM=new THREE.Mesh(new THREE.SphereGeometry(0.62,12,10),mat(0x3a2d5c,0.9));
+  cabecaM.position.y=2.75; g.add(cabecaM);
+  [-0.24,0.24].forEach(x=>{
+    const olho=new THREE.Mesh(new THREE.SphereGeometry(0.11,8,8),
+      new THREE.MeshBasicMaterial({color:0xff2e2e}));
+    olho.position.set(x,2.88,0.54); g.add(olho);
+  });
+  for(let i=0;i<5;i++){
+    const dente=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.3,6),mat(0xffffff,0.4));
+    dente.position.set(-0.28+i*0.14,2.42,0.55); dente.rotation.x=Math.PI; g.add(dente);
+  }
+  [-1,1].forEach(lado=>{
+    const chifre=new THREE.Mesh(new THREE.ConeGeometry(0.16,0.7,8),mat(0xffd23f,0.5));
+    chifre.position.set(lado*0.45,3.35,0); chifre.rotation.z=-lado*0.5; g.add(chifre);
+    const bracoM=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.14,1.5,8),mat(0x2a2140,0.9));
+    bracoM.position.set(lado*1.05,1.5,0.15); bracoM.rotation.z=lado*0.7; g.add(bracoM);
+  });
+  const luzOlhos=new THREE.PointLight(0xff2e2e,0.7,6,1.8);
+  luzOlhos.position.y=2.8; g.add(luzOlhos);
+  g.visible=false;
+  monstro={pos:new THREE.Vector3(LAB.x,0.22,LAB.z),vel:new THREE.Vector3(),yaw:0,
+    visual:g,alvo:null,caminho:[],recalcular:0,rosnadoT:0,animT:0};
+}
+/* ================= Saque Rápido (velho oeste) ================= */
+function montarDuelo(){
+  plataformaRet(DUELO.x-17,DUELO.x+17,DUELO.z-13,DUELO.z+13,0.22,0xe0b878,1.2);
+  /* rua de terra no meio */
+  const rua=caixaMesh(34,0.06,7,0xc98d54,DUELO.x,0.25,DUELO.z,cena,false); rua.receiveShadow=true;
+  const predios=[[-13,-10,0xffb3c8],[-6.5,-10.5,0xa0d8ff],[0,-10,0xffd9a0],[6.5,-10.5,0xb8f0c0],[13,-10,0xffb3c8],
+                 [-13,10,0xa0d8ff],[-6.5,10.5,0xffd9a0],[0,10,0xb8f0c0],[6.5,10.5,0xffb3c8],[13,10,0xa0d8ff]];
+  predios.forEach(p=>{
+    caixaMesh(5.6,5.2,3.4,p[2],DUELO.x+p[0],2.82,DUELO.z+p[1],cena,true);
+    caixaMesh(6.1,0.4,3.9,0x8a5a33,DUELO.x+p[0],5.6,DUELO.z+p[1],cena,false);
+    caixaMesh(1.2,1.6,0.15,0x33415e,DUELO.x+p[0],2.6,DUELO.z+p[1]+(p[1]<0?1.78:-1.78),cena,false);
+  });
+  [[-10,-5.5],[10,-5.5],[-10,5.5],[10,5.5],[-15,0],[15,0]].forEach(p=>{
+    const barril=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.15,12),mat(0x9c6a38,0.8));
+    barril.position.set(DUELO.x+p[0],0.8,DUELO.z+p[1]); barril.castShadow=true; cena.add(barril);
+    caixaixasColide(DUELO.x+p[0],0.8,DUELO.z+p[1],1.05,1.15,1.05);
+  });
+  [[-16,-8],[16,8],[-16,8],[16,-8]].forEach(p=>palmeira(DUELO.x+p[0],DUELO.z+p[1]));
+  const placaDuelo=placa("SAQUE RÁPIDO",0x8a5a33);
+  placaDuelo.position.set(DUELO.x,6.8,DUELO.z-10); cena.add(placaDuelo);
+}
+/* ================= Ilha em Chamas (jangada) ================= */
+function montarJangada(){
+  const n=JANGADA.n,tile=JANGADA.tile;
+  jangada.tiles=[];
+  for(let gz=0;gz<n;gz++)for(let gx=0;gx<n;gx++){
+    const x=JANGADA.x+(gx-(n-1)/2)*tile, z=JANGADA.z+(gz-(n-1)/2)*tile;
+    const cor=(gx+gz)%2?0xb07a45:0xc98d54;
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(tile-0.12,0.55,tile-0.12),mat(cor,0.85));
+    mesh.position.set(x,JANGADA.y-0.28,z); mesh.castShadow=true; mesh.receiveShadow=true; cena.add(mesh);
+    const poste=(gx===0||gx===n-1)&&(gz===0||gz===n-1);
+    if(poste){
+      const p=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,2.6,8),mat(0x8a5a33,0.8));
+      p.position.set(x,JANGADA.y+0.9,z); cena.add(p);
+      const lamparina=new THREE.Mesh(new THREE.SphereGeometry(0.26,10,8),
+        new THREE.MeshBasicMaterial({color:0xffd23f}));
+      lamparina.position.set(x,JANGADA.y+2.3,z); cena.add(lamparina);
+    }
+    jangada.tiles.push({id:gz*n+gx,gx,gz,x,z,inteiro:true,mesh});
+  }
+  const placaJangada=placa("ILHA EM CHAMAS",0xff8a3d);
+  placaJangada.position.set(JANGADA.x,JANGADA.y+5.6,JANGADA.z-11); cena.add(placaJangada);
+  caixaMesh(0.35,5,0.35,0x8a5a33,JANGADA.x-3.6,JANGADA.y+2.4,JANGADA.z-11,cena,false);
+  caixaMesh(0.35,5,0.35,0x8a5a33,JANGADA.x+3.6,JANGADA.y+2.4,JANGADA.z-11,cena,false);
+}
+function tileEm(x,z){
+  const n=JANGADA.n,tile=JANGADA.tile;
+  const gx=Math.round((x-JANGADA.x)/tile+(n-1)/2);
+  const gz=Math.round((z-JANGADA.z)/tile+(n-1)/2);
+  if(gx<0||gx>=n||gz<0||gz>=n)return null;
+  const t=jangada.tiles[gz*n+gx];
+  if(Math.abs(x-t.x)>tile/2||Math.abs(z-t.z)>tile/2)return null;
+  return t;
 }
 let baloes=[],nuvens=[];
 function caixaixasColide(x,y,z,w,h,d){caixas.push({min:new THREE.Vector3(x-w/2,y-h/2,z-d/2),max:new THREE.Vector3(x+w/2,y+h/2,z+d/2)});}
@@ -403,6 +882,20 @@ function criarBoneco(cor){
   cano.rotation.x=Math.PI/2; cano.position.z=0.66; pistola.add(cano);
   const tanqueP=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.3,8),mat(0x35a7ff,0.35));
   tanqueP.position.set(0,0.2,0.02); pistola.add(tanqueP);
+  /* martelo (Ilha em Chamas) e lanterna (Caçada) na mesma mão */
+  const martelo=new THREE.Group(); martelo.position.set(0,-0.66,0.05); bracoD.add(martelo);
+  const cabo=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.72,8),mat(0x8a5a33,0.7));
+  cabo.rotation.x=0.9; cabo.position.z=0.18; martelo.add(cabo);
+  const cabecaMartelo=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.3,0.3),mat(0xff8a3d,0.45));
+  cabecaMartelo.position.set(0,0.22,0.48); martelo.add(cabecaMartelo);
+  martelo.visible=false;
+  const lanternaMesh=new THREE.Group(); lanternaMesh.position.set(0,-0.66,0.1); bracoD.add(lanternaMesh);
+  const corpoL=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.13,0.34,10),mat(0x33415e,0.4));
+  corpoL.rotation.x=Math.PI/2; lanternaMesh.add(corpoL);
+  const lente=new THREE.Mesh(new THREE.CircleGeometry(0.1,12),
+    new THREE.MeshBasicMaterial({color:0xfff2c4}));
+  lente.position.z=0.18; lanternaMesh.add(lente);
+  lanternaMesh.visible=false;
   function perna(lado){
     const quadril=new THREE.Group(); quadril.position.set(0.22*lado,0.5,0); corpo.add(quadril);
     const p=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.13,0.5,8),mat(0x33415e,0.7));
@@ -412,8 +905,21 @@ function criarBoneco(cor){
     return quadril;
   }
   const pernaE=perna(-1), pernaD=perna(1);
+  /* selo de pronto: anel verde no chão + "✓" sobre a cabeça */
+  const anelPronto=new THREE.Mesh(new THREE.RingGeometry(0.55,0.78,22),
+    new THREE.MeshBasicMaterial({color:0x3ddc84,transparent:true,opacity:0.9,side:THREE.DoubleSide}));
+  anelPronto.rotation.x=-Math.PI/2; anelPronto.position.y=0.06; anelPronto.visible=false; g.add(anelPronto);
+  const cv=document.createElement("canvas"); cv.width=cv.height=128;
+  const cx=cv.getContext("2d");
+  cx.fillStyle="#1c9d62"; cx.beginPath(); cx.arc(64,64,56,0,Math.PI*2); cx.fill();
+  cx.strokeStyle="#fff"; cx.lineWidth=15; cx.lineCap="round"; cx.lineJoin="round";
+  cx.beginPath(); cx.moveTo(36,66); cx.lineTo(56,86); cx.lineTo(94,42); cx.stroke();
+  const texCheck=new THREE.CanvasTexture(cv); texCheck.encoding=THREE.sRGBEncoding;
+  const seloPronto=new THREE.Sprite(new THREE.SpriteMaterial({map:texCheck,transparent:true,depthTest:false}));
+  seloPronto.scale.set(0.62,0.62,1); seloPronto.position.set(0.85,2.62,0);
+  seloPronto.renderOrder=6; seloPronto.visible=false; g.add(seloPronto);
   cena.add(g);
-  return {grupo:g,corpo,cabeca,bracoE,bracoD,pernaE,pernaD,pistola};
+  return {grupo:g,corpo,cabeca,bracoE,bracoD,pernaE,pernaD,pistola,martelo,lanternaMesh,anelPronto,seloPronto};
 }
 function novoJogador(id,nome,cor,tipo){   // tipo: local | bot | remoto
   const visual=criarBoneco(cor);
@@ -421,17 +927,51 @@ function novoJogador(id,nome,cor,tipo){   // tipo: local | bot | remoto
     pos:new THREE.Vector3(),vel:new THREE.Vector3(),yaw:0,alvoPos:null,alvoYaw:0,
     vivo:true,score:0,acertos:0,noChao:false,caindo:false,
     cdTiro:0,cdEmpurrao:0,animT:Math.random()*10,giro:0,esmagar:0,bracoT:0,
-    ia:{alvo:null,decide:0,dirX:0,dirZ:0,pular:0}};
+    pronto:false,agarrando:null,agarradoPor:null,agarrarPose:false,cdBarra:0,cdPorta:0,
+    checkpoint:0,terminou:false,lugar:0,baterias:0,eliminado:false,progresso:0,
+    balaUsada:false,travadoAte:0,reacao:null,reparos:0,cdMartelo:0,pontuouRodada:false,
+    ia:{alvo:null,decide:0,dirX:0,dirZ:0,pular:0,esperaPronto:2+Math.random()*7,
+        portaEscolhida:Math.floor(Math.random()*3),portaTentada:-1,caminho:[],recalcular:0,
+        agarrarT:0,presoT:0,ultimaPos:new THREE.Vector3(),reacaoBot:0.4+Math.random()*0.8,
+        jaAtirouDuelo:false,correrT:0}};
   visual.grupo.add(spriteNome(nome,cor));
   jogadores.push(j); return j;
 }
 function removerJogador(j){ cena.remove(j.visual.grupo); jogadores=jogadores.filter(x=>x!==j); }
 function porId(id){return jogadores.find(j=>j.id===id);}
 /* ---------------- física leve ---------------- */
+function alturaGangorra(g,p){
+  const dz=p.z-g.z;
+  return g.y+g.alturaEixo-Math.tan(g.angulo)*dz;
+}
+function sobreGangorra(g,p){
+  return Math.abs(p.x-g.x)<=g.larg/2&&Math.abs(p.z-g.z)<=g.comp/2;
+}
 function alturaChao(p){
   let chao=-Infinity;
-  if(Math.hypot(p.x,p.z)<LOBBY_R)chao=Math.max(chao,0.22);
-  if(Math.abs(p.x-ARENA.x)<ARENA_X&&Math.abs(p.z-ARENA.z)<ARENA_Z)chao=Math.max(chao,ARENA.y);
+  if(Math.hypot(p.x,p.z)<LOBBY_R&&p.y>=-1)chao=Math.max(chao,0.22);
+  if(Math.abs(p.x-ARENA.x)<ARENA_X&&Math.abs(p.z-ARENA.z)<ARENA_Z&&p.y>=ARENA.y-1.2)
+    chao=Math.max(chao,ARENA.y);
+  for(const pl of plataformas){
+    if(p.x>=pl.x0&&p.x<=pl.x1&&p.z>=pl.z0&&p.z<=pl.z1&&p.y>=pl.y-1.2)
+      chao=Math.max(chao,pl.y);
+  }
+  for(const g of gangorras){
+    if(sobreGangorra(g,p)){
+      const alt=alturaGangorra(g,p);
+      /* só pisa se estiver perto da superfície (não teleporta de baixo) */
+      if(p.y>=alt-1.05)chao=Math.max(chao,alt);
+    }
+  }
+  for(const e of esteiras){
+    if(Math.abs(p.x-e.x)<=e.larg/2&&Math.abs(p.z-e.z)<=e.comp/2&&p.y>=e.y-0.4)
+      chao=Math.max(chao,e.y+0.3);
+  }
+  if(Math.abs(p.x-JANGADA.x)<JANGADA.n*JANGADA.tile/2+0.4&&
+     Math.abs(p.z-JANGADA.z)<JANGADA.n*JANGADA.tile/2+0.4){
+    const t=tileEm(p.x,p.z);
+    if(t&&t.inteiro&&p.y>=JANGADA.y-1.1)chao=Math.max(chao,JANGADA.y);
+  }
   for(const c of caixas){
     if(p.x>c.min.x-0.3&&p.x<c.max.x+0.3&&p.z>c.min.z-0.3&&p.z<c.max.z+0.3&&p.y>=c.max.y-0.55)
       chao=Math.max(chao,c.max.y);
@@ -461,14 +1001,17 @@ function colidirCaixas(j){
 }
 function moverJogador(j,dt,entrada){
   /* entrada: {x,z} direção desejada no mundo (-1..1), pular bool */
-  const velMax=entrada.velocidade||7.4, fantasma=!j.vivo&&fase!=="lobby"&&fase!=="menu";
-  if(fantasma){ /* espectador voando sobre a laje */
+  let velMax=entrada.velocidade||7.4;
+  const fantasma=!j.vivo&&fase!=="lobby"&&fase!=="menu";
+  if(fantasma){ /* espectador voando sobre a arena da rodada */
     j.vel.x=entrada.x*10; j.vel.z=entrada.z*10; j.vel.y=0;
     j.pos.addScaledVector(j.vel,dt);
-    j.pos.x=THREE.MathUtils.clamp(j.pos.x,ARENA.x-20,ARENA.x+20);
-    j.pos.z=THREE.MathUtils.clamp(j.pos.z,ARENA.z-16,ARENA.z+16);
-    j.pos.y=ARENA.y+7; return;
+    const c=centroMinigame();
+    j.pos.x=THREE.MathUtils.clamp(j.pos.x,c.x-24,c.x+24);
+    j.pos.z=THREE.MathUtils.clamp(j.pos.z,c.z-24,c.z+24);
+    j.pos.y=c.y+7; return;
   }
+  if(j.agarrando||j.agarradoPor)velMax*=0.5;   /* disputa de empurra-empurra */
   const acel=j.noChao?14:3.0; /* pouco controle no ar: knockback decide */
   j.vel.x+=(entrada.x*velMax-j.vel.x)*Math.min(1,acel*dt);
   j.vel.z+=(entrada.z*velMax-j.vel.z)*Math.min(1,acel*dt);
@@ -480,7 +1023,20 @@ function moverJogador(j,dt,entrada){
   if(j.vel.y<-34)j.vel.y=-34;
   const yAntes=j.pos.y;
   j.pos.addScaledVector(j.vel,dt);
+  interagirPortas(j,dt);
   colidirCaixas(j);
+  /* esteira rolante: empurra quem está pisando nela */
+  if(j.noChao)for(const e of esteiras){
+    if(Math.abs(j.pos.x-e.x)<=e.larg/2&&Math.abs(j.pos.z-e.z)<=e.comp/2&&
+       Math.abs(j.pos.y-(e.y+0.3))<0.8){
+      j.pos.x+=e.dirX*e.vel*dt; j.pos.z+=e.dirZ*e.vel*dt;
+    }
+  }
+  /* gangorra: escorrega pro lado baixo */
+  if(j.noChao)for(const g of gangorras){
+    if(sobreGangorra(g,j.pos)&&Math.abs(j.pos.y-alturaGangorra(g,j.pos))<0.35)
+      j.vel.z+=Math.sin(g.angulo)*9*dt;
+  }
   const chao=alturaChao(j.pos);
   if(j.pos.y<=chao&&j.vel.y<=0){
     if(!j.noChao&&j.vel.y<-7){j.esmagar=0.45; respingos(j.pos,0xffffff,7,2.4);}
@@ -497,6 +1053,7 @@ function moverJogador(j,dt,entrada){
   /* separação suave entre bonecos (empurra sem travar) */
   for(const o of jogadores){
     if(o===j||!o.vivo)continue;
+    if(j.agarrando===o.id||j.agarradoPor===o.id)continue;  /* agarrados ficam juntinhos */
     const dx=j.pos.x-o.pos.x,dz=j.pos.z-o.pos.z,d2=dx*dx+dz*dz;
     if(d2>0.0001&&d2<0.85&&Math.abs(j.pos.y-o.pos.y)<1.6){
       const d=Math.sqrt(d2),f=(0.92-d)*3.2*dt;
@@ -566,6 +1123,237 @@ function aplicarKnock(alvo,dir,forca,subida,autor){
   alvo.esmagar=-0.3;
   if(alvo===eu)SONS.pop();
 }
+function centroMinigame(){
+  switch(mgAtual){
+    case "corrida": return new THREE.Vector3(CORRIDA_X,CORRIDA_Y,-10);
+    case "escuro": return new THREE.Vector3(LAB.x,0.22,LAB.z);
+    case "duelo": return new THREE.Vector3(DUELO.x,0.22,DUELO.z);
+    case "jangada": return new THREE.Vector3(JANGADA.x,JANGADA.y,JANGADA.z);
+    default: return ARENA.clone();
+  }
+}
+/* portas: falsa quebra se correr/pular contra; sólida faz quicar */
+function interagirPortas(j,dt){
+  j.cdPorta=Math.max(0,(j.cdPorta||0)-dt);
+  for(const p of portas){
+    if(p.quebrada)continue;
+    if(Math.abs(j.pos.x-p.x)>1.05)continue;
+    const dz=j.pos.z-p.z;
+    if(Math.abs(dz)>1.15||j.pos.y>p.y+2.6||j.pos.y<p.y-1.2)continue;
+    const velocidadeContra=dz>0?-j.vel.z:j.vel.z;   // indo de encontro à porta
+    if(velocidadeContra<1.6)continue;
+    if(p.falsa&&(velocidadeContra>8.2||(!j.noChao&&velocidadeContra>2.5))){
+      if(j.tipo==="local"&&online&&!souAnfitriao){
+        quebrarPorta(p,j); enviar({t:"porta",id:p.id});   // otimista; anfitrião confirma
+      }else{
+        quebrarPorta(p,j);
+        if(online&&souAnfitriao)transmitir({t:"portaQuebrou",id:p.id});
+      }
+      avisarSePerto(j,"A porta era falsa! Quebrou tudo!");
+    }else if(j.cdPorta<=0){
+      j.cdPorta=0.55;
+      j.vel.z=(dz>0?1:-1)*3.4;                        // quica levemente pra trás
+      j.esmagar=0.35;
+      if(j===eu||(eu&&j.pos.distanceTo(eu.pos)<22))SONS.portaSolida();
+      if(j.tipo==="bot"&&!p.falsa)j.ia.portaTentada=p.indice;
+      if(j===eu)avisar(p.falsa?"Essa porta cede… corre ou pula contra ela!":"Porta sólida! Tente outra…");
+    }
+  }
+}
+function avisarSePerto(j,texto){
+  if(j===eu)avisar(texto);
+}
+/* ================= agarrar (segurar E) ================= */
+function alvoAgarrar(j){
+  const frente=new THREE.Vector3(Math.sin(j.yaw),0,Math.cos(j.yaw));
+  let melhor=null,md=2.15;
+  for(const o of jogadores){
+    if(o===j||!o.vivo||o.terminou)continue;
+    const d=o.pos.clone().sub(j.pos);
+    if(Math.abs(d.y)>1.7)continue;
+    const dist=Math.hypot(d.x,d.z);
+    if(dist>md||dist<0.01)continue;
+    if(d.setY(0).normalize().dot(frente)<0.25)continue;
+    melhor=o; md=dist;
+  }
+  return melhor;
+}
+function definirAgarrar(de,para){
+  /* anfitrião/solo: aplica o estado (sincroniza pelo retrato) */
+  if(de.agarrando&&de.agarrando!==(para&&para.id)){
+    const antigo=porId(de.agarrando);
+    if(antigo&&antigo.agarradoPor===de.id)antigo.agarradoPor=null;
+  }
+  de.agarrando=para?para.id:null;
+  de.agarrarPose=!!para||de.agarrarPose;
+  if(para)para.agarradoPor=de.id;
+}
+function soltarAgarrar(de){
+  const alvo=de.agarrando?porId(de.agarrando):null;
+  if(!alvo){de.agarrando=null;return;}
+  definirAgarrar(de,null);
+  /* impulso de separação: um pra trás, outro pra frente */
+  const dir=alvo.pos.clone().sub(de.pos); dir.y=0;
+  if(dir.lengthSq()<0.001)dir.set(Math.sin(de.yaw),0,Math.cos(de.yaw));
+  dir.normalize();
+  aplicarKnock(alvo,dir,4.6,2.2,null);
+  aplicarKnock(de,dir.clone().multiplyScalar(-1),4.2,2.0,null);
+  if(de===eu||alvo===eu||(eu&&de.pos.distanceTo(eu.pos)<20))SONS.soltar();
+}
+let agarrandoLocal=false;
+function atualizarAgarrarLocal(){
+  if(!eu||fase==="menu"||fase==="contagem"||fase==="fim"||!eu.vivo||eu.terminou){
+    if(agarrandoLocal){agarrandoLocal=false;eu.agarrarPose=false;
+      if(online&&!souAnfitriao)enviar({t:"soltar"}); else if(eu)soltarAgarrar(eu);}
+    return;
+  }
+  const quer=!!teclas["KeyE"];
+  eu.agarrarPose=quer;
+  if(quer&&!agarrandoLocal){
+    agarrandoLocal=true;
+    const alvo=alvoAgarrar(eu);
+    if(alvo){
+      SONS.agarrar();
+      if(online&&!souAnfitriao)enviar({t:"agarrar",alvo:alvo.id});
+      else definirAgarrar(eu,alvo);
+      avisar("Você agarrou "+alvo.nome+"! Solte o E pra empurrar.");
+    }
+  }else if(!quer&&agarrandoLocal){
+    agarrandoLocal=false;
+    if(online&&!souAnfitriao)enviar({t:"soltar"});
+    else soltarAgarrar(eu);
+  }else if(quer&&agarrandoLocal&&!eu.agarrando){
+    /* continua tentando enquanto segura E */
+    const alvo=alvoAgarrar(eu);
+    if(alvo){
+      SONS.agarrar();
+      if(online&&!souAnfitriao)enviar({t:"agarrar",alvo:alvo.id});
+      else definirAgarrar(eu,alvo);
+    }
+  }
+  /* se o alvo escapou pra longe, solta sozinho */
+  if(eu.agarrando){
+    const alvo=porId(eu.agarrando);
+    if(!alvo||!alvo.vivo||alvo.pos.distanceTo(eu.pos)>3.4){
+      if(online&&!souAnfitriao){enviar({t:"soltar"});eu.agarrando=null;}
+      else soltarAgarrar(eu);
+    }
+  }
+}
+function aplicarAmarraAgarrar(dt){
+  /* mantém a dupla juntinha: quem eu simulo é puxado pro parceiro */
+  for(const j of jogadores){
+    if(j.tipo==="remoto"||!j.vivo)continue;
+    const parceiroId=j.agarrando||j.agarradoPor;
+    if(!parceiroId)continue;
+    const o=porId(parceiroId); if(!o)continue;
+    const dx=o.pos.x-j.pos.x,dz=o.pos.z-j.pos.z;
+    const dist=Math.hypot(dx,dz);
+    if(dist>1.15){
+      const puxa=Math.min(dist-1.15,3.2*dt);
+      j.pos.x+=dx/dist*puxa; j.pos.z+=dz/dist*puxa;
+    }
+  }
+}
+/* ================= obstáculos em movimento ================= */
+function atualizarObstaculos(dt){
+  for(const s of spinners){
+    s.angulo+=s.vel*dt;
+    s.barra.rotation.y=-s.angulo;
+    /* colisão com a barra: empurrão forte no sentido do giro */
+    const dirBarra=new THREE.Vector3(Math.cos(s.angulo),0,Math.sin(s.angulo));
+    for(const j of jogadores){
+      if(j.tipo==="remoto"||!j.vivo||j.terminou)continue;
+      j.cdBarra=Math.max(0,(j.cdBarra||0)-dt);
+      const rel=j.pos.clone().sub(new THREE.Vector3(s.x,s.y,s.z));
+      if(Math.abs(rel.y-0.95)>1.9)continue;
+      const proj=THREE.MathUtils.clamp(rel.dot(dirBarra),-s.len/2,s.len/2);
+      const perto=new THREE.Vector3(s.x,s.y+0.95,s.z).addScaledVector(dirBarra,proj);
+      const dx=j.pos.x-perto.x,dz=j.pos.z-perto.z;
+      const dist=Math.hypot(dx,dz);
+      if(dist<0.95&&j.cdBarra<=0&&Math.abs(proj)>0.55){
+        j.cdBarra=0.55;
+        /* velocidade tangencial da barra naquele ponto */
+        const tangente=new THREE.Vector3(-Math.sin(s.angulo),0,Math.cos(s.angulo))
+          .multiplyScalar(Math.sign(s.vel)*Math.sign(proj));
+        const forca=11+Math.abs(proj)*1.5;
+        j.vel.x=tangente.x*forca+(dist>0.05?dx/dist*2.5:0);
+        j.vel.z=tangente.z*forca+(dist>0.05?dz/dist*2.5:0);
+        j.vel.y=Math.max(j.vel.y,4.6);        // voa, mas nunca atravessa o chão
+        j.noChao=false; j.giro=(Math.random()<0.5?-1:1)*3; j.esmagar=-0.3;
+        respingos(j.pos.clone().setY(j.pos.y+1),0xffd23f,10,2.6);
+        if(j===eu||(eu&&j.pos.distanceTo(eu.pos)<24))SONS.barra();
+        if(j===eu)avisar("A barra giratória te jogou longe!");
+        if(j.agarrando){
+          if(souAnfitriao)soltarAgarrar(j);
+          else if(j===eu){enviar({t:"soltar"});agarrandoLocal=false;}
+        }
+      }else if(dist<0.8&&Math.abs(proj)<=0.55){
+        /* pilar central: empurra pra fora, sem atravessar */
+        const d=Math.max(dist,0.05);
+        j.pos.x=perto.x+dx/d*0.85; j.pos.z=perto.z+dz/d*0.85;
+      }
+    }
+  }
+  for(const g of gangorras){
+    if(souAnfitriao){
+      /* inclina pro lado com mais peso (torque dos jogadores em cima) */
+      let torque=0;
+      for(const j of jogadores){
+        if(!j.vivo)continue;
+        if(sobreGangorra(g,j.pos)&&Math.abs(j.pos.y-alturaGangorra(g,j.pos))<0.6)
+          torque+=(j.pos.z-g.z)/(g.comp/2);
+      }
+      g.alvo=THREE.MathUtils.clamp(torque*0.34,-g.angMax,g.angMax);
+      g.angulo+=(g.alvo-g.angulo)*Math.min(1,2.6*dt);   // suave, tipo Slerp
+    }
+    g.prancha.rotation.x=g.angulo;
+  }
+  for(const e of esteiras){
+    e.tex.offset.y-=e.vel*dt/1.6*(e.dirZ<0?-1:1);
+  }
+  for(const p of portas){
+    if(p.quebrada){
+      if(p.queda>0&&p.queda<1){
+        p.queda=Math.min(1,p.queda+dt*2.4);
+        p.pivo.rotation.x=-p.queda*p.queda*Math.PI/2*0.92;   // cai pra frente
+      }
+      if(souAnfitriao){
+        p.renasceT-=dt;
+        if(p.renasceT<=0){
+          consertarPorta(p);
+          if(online)transmitir({t:"portaConsertou",id:p.id});
+        }
+      }
+    }
+  }
+}
+/* ================= portal PRONTO do lobby ================= */
+function naZonaPronto(j){
+  return Math.abs(j.pos.x)<2.7&&j.pos.z<-10.7&&j.pos.z>-13.4&&j.pos.y<2.2;
+}
+function marcarPronto(j){
+  if(j.pronto||fase!=="lobby")return;
+  j.pronto=true;
+  j.visual.anelPronto.visible=true;
+  j.visual.seloPronto.visible=true;
+  if(j===eu){SONS.pronto();avisar("Você está pronto! Esperando o resto da galera atravessar…");}
+  else if(eu&&j.pos.distanceTo(eu.pos)<26)SONS.pop();
+  atualizarHUD();
+}
+function atualizarProntos(dt){
+  if(fase!=="lobby")return;
+  for(const j of jogadores){
+    if(j.tipo!=="remoto"&&!j.pronto&&naZonaPronto(j)){
+      marcarPronto(j);
+      if(j===eu&&online&&!souAnfitriao)enviar({t:"pronto"});
+    }
+  }
+  if(souAnfitriao&&jogadores.length>0&&jogadores.every(j=>j.pronto)){
+    prontoT+=dt;
+    if(prontoT>1.0){prontoT=0;iniciarRodada();}
+  }else prontoT=0;
+}
 function atualizarTiros(dt){
   for(let i=tiros.length-1;i>=0;i--){
     const t=tiros[i]; t.vida-=dt;
@@ -609,9 +1397,221 @@ function atualizarParticulas(dt){
 }
 
 /* ---------------- IA dos bots ---------------- */
+function botAgarrar(j,dt){
+  /* bots também agarram de vez em quando (e soltam sozinhos) */
+  const ia=j.ia;
+  if(j.agarrando){
+    ia.agarrarT-=dt;
+    if(ia.agarrarT<=0)soltarAgarrar(j);
+    return;
+  }
+  if(Math.random()<dt*0.35){
+    const alvo=alvoAgarrar(j);
+    if(alvo&&!alvo.agarradoPor){definirAgarrar(j,alvo);ia.agarrarT=0.9+Math.random()*1.4;SONS.agarrar();}
+  }
+}
+function irPara(j,alvo,velocidade){
+  const dx=alvo.x-j.pos.x,dz=alvo.z-j.pos.z;
+  const d=Math.hypot(dx,dz)||1;
+  return {x:dx/d,z:dz/d,dist:d,velocidade:velocidade||7.4};
+}
+function botPreso(j,dt,querendoAndar){
+  const ia=j.ia;
+  if(querendoAndar&&j.noChao&&j.pos.distanceTo(ia.ultimaPos)<0.35*dt*10)ia.presoT+=dt;
+  else ia.presoT=0;
+  ia.ultimaPos.copy(j.pos);
+  return ia.presoT>0.7;
+}
 function entradaBot(j,dt){
+  if(fase==="lobby")return entradaBotLobby(j,dt);
+  if(fase!=="rodada"&&fase!=="contagem")return {x:0,z:0,pular:false};
+  switch(mgAtual){
+    case "corrida": return entradaBotCorrida(j,dt);
+    case "escuro": return entradaBotEscuro(j,dt);
+    case "duelo": return entradaBotDuelo(j,dt);
+    case "jangada": return entradaBotJangada(j,dt);
+    default: return entradaBotArena(j,dt);
+  }
+}
+function entradaBotLobby(j,dt){
+  const ia=j.ia;
+  botAgarrar(j,dt);
+  if(!j.pronto){
+    ia.esperaPronto-=dt;
+    if(ia.esperaPronto>0){
+      /* espera zoando perto da largada, cada um no seu ritmo */
+      ia.decide-=dt;
+      if(ia.decide<=0){ia.decide=0.8+Math.random();
+        const a=Math.random()*Math.PI*2; ia.dirX=Math.cos(a)*0.6; ia.dirZ=Math.sin(a)*0.6;}
+      if(j.pos.z<6)ia.dirZ=0.8;
+      return {x:ia.dirX,z:ia.dirZ,pular:Math.random()<dt*0.25&&j.noChao,velocidade:5.2};
+    }
+    /* atravessa o percurso: esteira -> barra -> porta -> gangorra -> portal */
+    let alvo;
+    const portasLobby=portas.filter(p=>p.grupo==="lobby");
+    if(j.pos.z>5.6)alvo=new THREE.Vector3((j.id.charCodeAt(1)%3-1)*1.2,0,4.2);
+    else if(j.pos.z>-3.4)alvo=new THREE.Vector3(portasLobby[ia.portaEscolhida].x,0,-4.6);
+    else if(j.pos.z>-9.6)alvo=new THREE.Vector3(0,0,-10.2);
+    else alvo=new THREE.Vector3(0,0,-11.6);
+    if(ia.portaTentada>=0&&j.pos.z>-3.4){
+      /* bateu numa sólida: tenta outra porta */
+      ia.portaEscolhida=(ia.portaTentada+1+Math.floor(Math.random()*2))%3;
+      ia.portaTentada=-1;
+    }
+    const e=irPara(j,alvo,9.6);
+    const preso=botPreso(j,dt,true);
+    return {x:e.x,z:e.z,pular:(preso||(j.pos.z<-2.6&&j.pos.z>-4.2&&Math.random()<dt*2))&&j.noChao,
+            velocidade:9.6};
+  }
+  /* já pronto: passeia e faz bagunça sem sair da ilha */
+  ia.decide-=dt;
+  if(ia.decide<=0){
+    ia.decide=0.7+Math.random()*0.9;
+    const a=Math.random()*Math.PI*2; ia.dirX=Math.cos(a); ia.dirZ=Math.sin(a);
+    let melhor=null,md=1e9;
+    for(const o of jogadores)if(o!==j&&o.vivo){const d=o.pos.distanceTo(j.pos);if(d<md){md=d;melhor=o;}}
+    ia.alvo=melhor;
+    if(melhor&&md<6&&Math.random()<0.55){ia.dirX=(melhor.pos.x-j.pos.x)/md;ia.dirZ=(melhor.pos.z-j.pos.z)/md;}
+  }
+  let dx=ia.dirX,dz=ia.dirZ;
+  const r=Math.hypot(j.pos.x,j.pos.z);
+  if(r>LOBBY_R-2.6){dx=-j.pos.x/r;dz=-j.pos.z/r;}
+  if(ia.alvo&&ia.alvo.vivo){
+    const o=ia.alvo,d=o.pos.distanceTo(j.pos);
+    if(d<8&&Math.random()<dt*0.25){
+      const mira=o.pos.clone(); mira.y+=1.1;
+      const origem=j.pos.clone(); origem.y+=1.45;
+      atirar(j,mira.sub(origem).normalize());
+    }
+    if(d<1.9&&j.cdEmpurrao<=0&&Math.random()<dt*1.2)
+      empurrar(j,new THREE.Vector3((o.pos.x-j.pos.x)/(d||1),0,(o.pos.z-j.pos.z)/(d||1)));
+  }
+  return {x:dx,z:dz,pular:Math.random()<dt*0.35&&j.noChao,velocidade:7.8};
+}
+function entradaBotCorrida(j,dt){
+  const ia=j.ia;
+  botAgarrar(j,dt);
+  if(j.terminou)return {x:0,z:0,pular:Math.random()<dt*1.6&&j.noChao};
+  const faixa=(parseInt(j.id.slice(1))||0)%5-2;
+  let alvoX=CORRIDA_X+faixa*1.7;
+  const z=j.pos.z;
+  const portasCorrida=portas.filter(p=>p.grupo==="corrida");
+  if(z<-11&&z>-18.5){
+    if(ia.portaTentada>=0){
+      ia.portaEscolhida=(ia.portaTentada+1+Math.floor(Math.random()*2))%3;
+      ia.portaTentada=-1;
+    }
+    alvoX=portasCorrida[ia.portaEscolhida].x;
+  }
+  if(z<8&&z>-9)alvoX=CORRIDA_X+faixa*0.9;          // gangorra estreita
+  if(z<-39&&z>-53)alvoX=CORRIDA_X+faixa*1.1;
+  const alvo=new THREE.Vector3(alvoX,0,z-9);
+  const e=irPara(j,alvo,8.7);
+  const preso=botPreso(j,dt,true);
+  let pular=preso&&j.noChao;
+  if(z<-39&&z>-44&&Math.abs(j.pos.x-CORRIDA_X)>3.4)pular=Math.random()<dt*2&&j.noChao;
+  return {x:e.x,z:e.z,pular,velocidade:8.7};
+}
+function entradaBotEscuro(j,dt){
+  const ia=j.ia; ia.recalcular-=dt;
+  let destino;
+  if(j.baterias>=3)destino=celulaDe(labirinto.portalPos);
+  else{
+    let melhor=null,md=1e9;
+    for(const b of labirinto.baterias){
+      if(!b.ativa)continue;
+      const d=b.pos.distanceTo(j.pos);
+      if(d<md){md=d;melhor=b;}
+    }
+    destino=melhor?celulaDe(melhor.pos):celulaDe(labirinto.portalPos);
+  }
+  if(ia.recalcular<=0||!ia.caminho.length){
+    ia.recalcular=0.8;
+    ia.caminho=caminhoLabirinto(celulaDe(j.pos),destino);
+  }
+  /* foge do monstro se ele estiver perto */
+  if(monstro&&monstro.visual.visible&&monstro.pos.distanceTo(j.pos)<6.5){
+    const dx=j.pos.x-monstro.pos.x,dz=j.pos.z-monstro.pos.z;
+    const d=Math.hypot(dx,dz)||1;
+    ia.caminho=[];
+    return {x:dx/d,z:dz/d,pular:false,velocidade:10.6};
+  }
+  const passo=ia.caminho[Math.min(1,ia.caminho.length-1)];
+  if(!passo)return {x:0,z:0,pular:false};
+  const alvo=celulaPos(passo[0],passo[1]);
+  const e=irPara(j,alvo,8.6);
+  if(e.dist<0.7&&ia.caminho.length>1)ia.caminho.shift();
+  return {x:e.x,z:e.z,pular:false,velocidade:8.6};
+}
+function entradaBotDuelo(j,dt){
+  const ia=j.ia;
+  if(j.vivo)j.yaw=lerpAngulo(j.yaw,Math.atan2(DUELO.x-j.pos.x,DUELO.z-j.pos.z),Math.min(1,6*dt));
+  if(fase==="rodada"&&duelo.estado==="sinal"&&j.vivo&&!j.balaUsada&&tempoGlobal>=j.travadoAte){
+    ia.reacaoBot-=dt;
+    if(ia.reacaoBot<=0){
+      const alvos=jogadores.filter(o=>o!==j&&o.vivo);
+      if(alvos.length){
+        const alvo=alvos[Math.floor(Math.random()*alvos.length)];
+        const dir=alvo.pos.clone(); dir.y+=1.1;
+        const origem=j.pos.clone(); origem.y+=1.45;
+        dir.sub(origem).normalize();
+        if(Math.random()>0.68){dir.x+=(Math.random()-0.5)*0.35;dir.z+=(Math.random()-0.5)*0.35;dir.normalize();}
+        atirarDuelo(j,dir,0.35+Math.random()*0.8);
+      }
+    }
+  }
+  /* alguns bots se afobam e atiram antes do sinal */
+  if(fase==="rodada"&&duelo.estado==="espera"&&j.vivo&&!j.balaUsada&&!ia.jaAtirouDuelo&&Math.random()<dt*0.05){
+    ia.jaAtirouDuelo=true;
+    const dir=new THREE.Vector3(Math.sin(j.yaw),0.05,Math.cos(j.yaw));
+    atirarDuelo(j,dir,null);
+  }
+  return {x:0,z:0,pular:false};
+}
+function entradaBotJangada(j,dt){
+  const ia=j.ia; ia.decide-=dt;
+  botAgarrar(j,dt);
+  /* foge de meteoro mirado perto */
+  for(const m of jangada.meteoros){
+    if(Math.hypot(j.pos.x-m.x,j.pos.z-m.z)<3.4){
+      const dx=j.pos.x-m.x,dz=j.pos.z-m.z,d=Math.hypot(dx,dz)||1;
+      return {x:dx/d,z:dz/d,pular:j.noChao&&Math.random()<dt*3,velocidade:10.2};
+    }
+  }
+  if(ia.decide<=0){
+    ia.decide=0.5+Math.random()*0.6;
+    /* escolhe um bloco inteiro e seguro pra ficar */
+    const seguros=jangada.tiles.filter(t=>t.inteiro);
+    if(seguros.length){
+      seguros.sort((a,b)=>{
+        const da=Math.hypot(a.x-j.pos.x,a.z-j.pos.z)+Math.hypot(a.x-JANGADA.x,a.z-JANGADA.z)*0.7;
+        const db=Math.hypot(b.x-j.pos.x,b.z-j.pos.z)+Math.hypot(b.x-JANGADA.x,b.z-JANGADA.z)*0.7;
+        return da-db;
+      });
+      ia.alvoTile=seguros[Math.floor(Math.random()*Math.min(4,seguros.length))];
+    }
+    /* conserta bloco destruído vizinho de vez em quando */
+    const quebrados=jangada.tiles.filter(t=>!t.inteiro&&
+      Math.hypot(t.x-j.pos.x,t.z-j.pos.z)<5.5);
+    if(quebrados.length&&Math.random()<0.32){martelar(j,quebrados[0]);j.cdMartelo=1.7;}
+    /* empurra amigo perto da borda */
+    let melhor=null,md=1e9;
+    for(const o of jogadores)if(o!==j&&o.vivo){const d=o.pos.distanceTo(j.pos);if(d<md){md=d;melhor=o;}}
+    ia.alvo=melhor;
+    if(melhor&&md<2&&j.cdEmpurrao<=0&&Math.random()<0.6)
+      empurrar(j,new THREE.Vector3((melhor.pos.x-j.pos.x)/(md||1),0,(melhor.pos.z-j.pos.z)/(md||1)));
+  }
+  const t=ia.alvoTile;
+  if(!t||!t.inteiro)return {x:0,z:0,pular:false};
+  const e=irPara(j,new THREE.Vector3(t.x,0,t.z),8.8);
+  if(e.dist<0.8)return {x:0,z:0,pular:Math.random()<dt*0.5&&j.noChao};
+  const preso=botPreso(j,dt,true);
+  return {x:e.x,z:e.z,pular:preso&&j.noChao,velocidade:8.8};
+}
+function entradaBotArena(j,dt){
   const ia=j.ia; ia.decide-=dt; ia.pular-=dt;
-  const naLaje=(fase==="rodada"||fase==="contagem");
+  botAgarrar(j,dt);
+  const naLaje=true;
   const centro=naLaje?ARENA:new THREE.Vector3(0,0,0);
   const limiteX=naLaje?ARENA_X-1.6:LOBBY_R-2.2, limiteZ=naLaje?ARENA_Z-1.6:LOBBY_R-2.2;
   if(ia.decide<=0){
@@ -665,11 +1665,43 @@ function entradaBot(j,dt){
   return {x:dx,z:dz,pular};
 }
 /* ---------------- fluxo da partida ---------------- */
-function posicoesLobby(n){const p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;p.push(new THREE.Vector3(Math.cos(a)*6,0.3,Math.sin(a)*6));}return p;}
+function posicoesLobby(n){
+  /* fileira na largada do percurso, olhando pro portal */
+  const p=[];
+  for(let i=0;i<n;i++)p.push(new THREE.Vector3((i-(n-1)/2)*1.9,0.3,11.6-Math.abs(i-(n-1)/2)*0.35));
+  return p;
+}
 function posicoesArena(n){const p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;p.push(new THREE.Vector3(ARENA.x+Math.cos(a)*9.5,ARENA.y+0.2,ARENA.z+Math.sin(a)*6));}return p;}
-function teleportar(j,pos){j.pos.copy(pos);j.vel.set(0,0,0);j.giro=0;j.caindo=false;
-  j.yaw=Math.atan2(-pos.x+(fase==="lobby"?0:ARENA.x),-pos.z+(fase==="lobby"?0:ARENA.z));
-  if(j.alvoPos)j.alvoPos.copy(pos); definirFantasma(j,false);}
+function posicoesMinigame(mg,n){
+  const p=[];
+  if(mg==="corrida"){
+    for(let i=0;i<n;i++)p.push(new THREE.Vector3(CORRIDA_X+(i%4-1.5)*2.6,CORRIDA_Y+0.2,42-Math.floor(i/4)*2.4));
+  }else if(mg==="escuro"){
+    for(let i=0;i<n;i++){
+      const c=celulaPos(i%3,LAB.n-1-Math.floor(i/3));
+      p.push(new THREE.Vector3(c.x,0.45,c.z));
+    }
+  }else if(mg==="duelo"){
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2;
+      p.push(new THREE.Vector3(DUELO.x+Math.cos(a)*6.5,0.45,DUELO.z+Math.sin(a)*6.5));}
+  }else if(mg==="jangada"){
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2;
+      p.push(new THREE.Vector3(JANGADA.x+Math.cos(a)*4.6,JANGADA.y+0.2,JANGADA.z+Math.sin(a)*4.6));}
+  }else return posicoesArena(n);
+  return p;
+}
+function yawInicial(mg,pos){
+  if(mg==="corrida")return Math.PI;                    // olhando p/ -Z
+  if(mg==="escuro")return Math.PI;
+  const c=centroMinigame();
+  return Math.atan2(c.x-pos.x,c.z-pos.z);
+}
+function teleportar(j,pos,yaw){
+  j.pos.copy(pos); j.vel.set(0,0,0); j.giro=0; j.caindo=false;
+  j.yaw=(yaw!=null)?yaw:Math.atan2(-pos.x,-pos.z);
+  if(j.alvoPos)j.alvoPos.copy(pos);
+  definirFantasma(j,false);
+}
 function definirFantasma(j,fantasma){
   j.visual.grupo.traverse(o=>{if(o.material){o.material.transparent=fantasma||o.isSprite;o.material.opacity=fantasma?0.4:1;}});
 }
@@ -680,14 +1712,78 @@ function montarSolo(){
   for(let i=0;i<5;i++)novoJogador("b"+i,NOMES_BOT[i],CORES[(corEscolhida+1+i)%CORES.length],"bot");
   entrarLobby(true);
 }
+function resetarJogadorRodada(j){
+  j.vivo=true; j.acertos=0; j.checkpoint=0; j.terminou=false; j.lugar=0;
+  j.baterias=0; j.eliminado=false; j.progresso=0; j.balaUsada=false;
+  j.travadoAte=0; j.reacao=null; j.reparos=0; j.pontuouRodada=false;
+  j.agarrando=null; j.agarradoPor=null; j.ia.caminho=[]; j.ia.jaAtirouDuelo=false;
+  j.ia.reacaoBot=0.35+Math.random()*0.85;
+  j.ia.portaEscolhida=Math.floor(Math.random()*3); j.ia.portaTentada=-1;
+}
 function entrarLobby(teleportarTodos){
-  fase="lobby"; rodada=rodada; tempoRodada=0;
+  fase="lobby"; mgAtual=null; tempoRodada=0; prontoT=0;
+  if(souAnfitriao)sortearPortasFalsas();
+  aplicarIluminacao(false);
+  if(monstro)monstro.visual.visible=false;
   const pos=posicoesLobby(jogadores.length);
-  jogadores.forEach((j,i)=>{j.vivo=true;if(teleportarTodos||j.tipo!=="remoto")teleportar(j,pos[i]);});
-  camYaw=eu?Math.atan2(eu.pos.x,eu.pos.z):0;
+  jogadores.forEach((j,i)=>{
+    j.vivo=true; j.pronto=false; j.agarrando=null; j.agarradoPor=null;
+    j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
+    j.ia.esperaPronto=2+Math.random()*7;
+    teleportar(j,pos[i],Math.PI);
+    definirFantasma(j,false);
+    atualizarFerramenta(j);
+  });
+  camYaw=0; camPitch=0.32;
   atualizarHUD();
 }
-function iniciarRodada(){
+function sortearOrdemMinigames(){
+  ordemMinigames=MINIGAMES.map(m=>m.id);
+  for(let i=ordemMinigames.length-1;i>0;i--){
+    const k=Math.floor(Math.random()*(i+1));
+    [ordemMinigames[i],ordemMinigames[k]]=[ordemMinigames[k],ordemMinigames[i]];
+  }
+}
+function prepararMinigame(mg,seed){
+  mgAtual=mg;
+  chegadaOrdem=[]; escuroOrdem=[];
+  sortearPortasFalsas();
+  aplicarIluminacao(mg==="escuro");
+  if(monstro)monstro.visual.visible=(mg==="escuro");
+  if(mg==="escuro"){
+    gerarLabirinto(seed||12345);
+    const centro=celulaPos(8,2);
+    monstro.pos.copy(centro); monstro.vel.set(0,0,0);
+    monstro.caminho=[]; monstro.alvo=null; monstro.recalcular=0;
+    lanterna.bateria=100; lanterna.ligada=true;
+  }
+  if(mg==="duelo"){duelo.estado="espera"; duelo.t=2.6+Math.random()*3.4; duelo.sinalEm=0;}
+  if(mg==="jangada"){
+    jangada.tiles.forEach(t=>{t.inteiro=true;t.mesh.visible=true;});
+    jangada.meteoros.forEach(m=>cena.remove(m.mesh));
+    jangada.meteoros=[]; jangada.proximoMeteoro=2.2;
+  }
+  jogadores.forEach(atualizarFerramenta);
+}
+function atualizarFerramenta(j){
+  const v=j.visual;
+  v.pistola.visible=(mgAtual!=="jangada"&&mgAtual!=="escuro"&&mgAtual!=="corrida");
+  v.martelo.visible=(mgAtual==="jangada");
+  v.lanternaMesh.visible=(mgAtual==="escuro");
+}
+function aplicarIluminacao(escuro){
+  if(!luzes.hemi)return;
+  if(escuro){
+    cena.background=new THREE.Color(0x0a1024);
+    cena.fog=new THREE.Fog(0x0a1024,6,42);
+    luzes.hemi.intensity=0.16; luzes.sol.intensity=0.05;
+  }else{
+    cena.background=new THREE.Color(0x7ed6ff);
+    cena.fog=new THREE.Fog(0x9fe3ff,90,300);
+    luzes.hemi.intensity=0.95; luzes.sol.intensity=1.15;
+  }
+}
+function iniciarRodada(mgForcado){
   if(!souAnfitriao||fase!=="lobby")return;
   /* completa com bots até 6 (mínimo p/ festa boa), teto 8 */
   if(online){
@@ -698,34 +1794,72 @@ function iniciarRodada(){
     }
     transmitirElenco();
   }
-  rodada++; fase="contagem"; contagemT=3.4; tempoRodada=90;
-  const pos=posicoesArena(jogadores.length);
-  jogadores.forEach((j,i)=>{j.vivo=true;j.acertos=0;teleportar(j,pos[i]);});
-  camYaw=Math.atan2(eu.pos.x-ARENA.x,eu.pos.z-ARENA.z);
+  if(rodada===0||ordemMinigames.length<5)sortearOrdemMinigames();
+  const mg=mgForcado||ordemMinigames[rodada%5];
+  rodada++; fase="contagem"; contagemT=3.4;
+  tempoRodada=mgInfo(mg).tempo;
+  const seed=Math.floor(Math.random()*1e9);
+  prepararMinigame(mg,seed);
+  const pos=posicoesMinigame(mg,jogadores.length);
+  jogadores.forEach((j,i)=>{
+    resetarJogadorRodada(j);
+    j.pronto=false; j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
+    teleportar(j,pos[i],yawInicial(mg,pos[i]));
+  });
+  camYaw=(mg==="corrida"||mg==="escuro")?0:Math.atan2(eu.pos.x-centroMinigame().x,eu.pos.z-centroMinigame().z);
   esconderAviso();
-  mostrarBanner("Arena Knockback","rodada "+rodada+" · jogue todo mundo pra fora!");
+  mostrarBanner(mgInfo(mg).nome,"rodada "+rodada+" de 5 · "+mgInfo(mg).objetivo);
   SONS.bip();
-  if(online)transmitir({t:"rodada",rodada:rodada,ordem:jogadores.map(j=>j.id)});
+  if(online)transmitir({t:"rodada",rodada:rodada,mg:mg,seed:seed,
+    ordem:jogadores.map(j=>j.id),
+    falsas:portas.map(p=>p.falsa?1:0).join("")});
   atualizarHUD();
 }
 function vivos(){return jogadores.filter(j=>j.vivo);}
+function limparAgarrar(j){
+  if(j.agarrando){const o=porId(j.agarrando);if(o&&o.agarradoPor===j.id)o.agarradoPor=null;j.agarrando=null;}
+  if(j.agarradoPor){const o=porId(j.agarradoPor);if(o&&o.agarrando===j.id)o.agarrando=null;j.agarradoPor=null;}
+  j.agarrarPose=false;
+}
 function registrarQueda(j){
+  limparAgarrar(j);
   if(fase==="lobby"||fase==="menu"){
     if(j===eu||(eu&&j.pos.distanceTo(eu.pos)<24)){SONS.grito();SONS.splash();}
     respingos(j.pos,0x9fe3ff,22,4);
-    teleportar(j,new THREE.Vector3((Math.random()-0.5)*4,2.5,(Math.random()-0.5)*4));
+    teleportar(j,new THREE.Vector3((Math.random()-0.5)*4,2.5,9+Math.random()*2),Math.PI);
     if(j===eu)avisar("Você caiu no mar! Voltou pra ilha, molhado e feliz.");
     return;
   }
-  if(!j.vivo)return;
-  const restantes=vivos().length;              // incluindo quem caiu
-  j.vivo=false; j.caindo=true;
+  if(!j.vivo||j.terminou)return;
+  if(mgAtual==="corrida"){
+    /* zona de queda: volta pro último checkpoint */
+    const cp=CHECKPOINTS[j.checkpoint];
+    if(j===eu){SONS.grito();avisar("Você caiu! De volta ao checkpoint "+(j.checkpoint+1)+".");}
+    else if(eu&&j.pos.distanceTo(eu.pos)<26)SONS.grito();
+    respingos(j.pos,0x9fe3ff,16,3.4);
+    teleportar(j,new THREE.Vector3(cp.pos[0]+(Math.random()-0.5)*3,CORRIDA_Y+0.4,cp.pos[1]),Math.PI);
+    return;
+  }
+  if(mgAtual==="escuro"||mgAtual==="duelo"){
+    /* sem queda nesses: só resgata pro centro da arena */
+    const pos=posicoesMinigame(mgAtual,jogadores.length)[jogadores.indexOf(j)]||centroMinigame();
+    teleportar(j,pos.clone().setY(pos.y+1),yawInicial(mgAtual,pos));
+    return;
+  }
+  /* Arena Knockback / Ilha em Chamas: caiu, está fora */
+  const restantes=vivos().length;
+  j.vivo=false; j.caindo=true; j.eliminado=true;
   const pontos=PONTOS_POSICAO[Math.min(7,restantes-1)]||5;
-  j.score+=pontos;
-  SONS.grito();
-  avisar(j.nome+" voou pra fora da plataforma! (+"+pontos+" pts)");
-  if(j===eu){definirFantasma(j,true);j.pos.set(ARENA.x,ARENA.y+7,ARENA.z);j.vel.set(0,0,0);
-    avisar("Você caiu! Agora é fantasma espectador até a próxima rodada.");}
+  if(!j.pontuouRodada){j.score+=pontos;j.pontuouRodada=true;}
+  j.lugar=restantes;
+  SONS.grito(); SONS.splash();
+  avisar(j.nome+(mgAtual==="jangada"?" caiu na água!":" voou pra fora da plataforma!")+" (+"+pontos+" pts)");
+  if(j===eu){
+    definirFantasma(j,true);
+    const c=centroMinigame();
+    j.pos.set(c.x,c.y+7,c.z); j.vel.set(0,0,0);
+    avisar("Você caiu! Agora é fantasma espectador até a próxima rodada.");
+  }
   if(online&&j===eu&&!souAnfitriao)enviar({t:"caiu"});
   if(souAnfitriao){
     if(online)transmitir({t:"caiu",id:j.id,pontos:pontos});
@@ -734,42 +1868,410 @@ function registrarQueda(j){
   }
   atualizarHUD();
 }
+function darPontos(j,pontos){
+  if(j.pontuouRodada)return;
+  j.score+=pontos; j.pontuouRodada=true;
+}
 function terminarRodada(vencedor,motivo){
-  if(!souAnfitriao||fase==="fim")return;
+  if(!souAnfitriao||fase==="fim"||fase==="lobby")return;
   fase="fim"; fimT=4.5;
-  /* quem sobrou vivo recebe pontos pela colocação (desempate: acertos) */
-  const restantes=vivos().sort((a,b)=>b.acertos-a.acertos);
-  restantes.forEach((j,i)=>{j.score+=PONTOS_POSICAO[i]||5;});
-  if(!vencedor)vencedor=restantes[0]||null;
-  anunciarFim(vencedor? vencedor.id:null);
-  if(online)transmitir({t:"fim",vencedor:vencedor?vencedor.id:null,
+  if(mgAtual==="corrida"){
+    /* quem não terminou pontua pelo progresso (checkpoint + distância) */
+    const restantes=jogadores.filter(j=>!j.terminou)
+      .sort((a,b)=>progressoCorrida(b)-progressoCorrida(a));
+    restantes.forEach((j,i)=>{
+      j.lugar=chegadaOrdem.length+i+1;
+      darPontos(j,PONTOS_POSICAO[Math.min(7,chegadaOrdem.length+i)]||5);
+    });
+    if(!vencedor)vencedor=chegadaOrdem[0]?porId(chegadaOrdem[0]):restantes[0]||null;
+  }else if(mgAtual==="escuro"){
+    const escapados=escuroOrdem.map(id=>porId(id)).filter(Boolean);
+    const restantes=jogadores.filter(j=>!j.terminou)
+      .sort((a,b)=>(b.baterias-a.baterias)||((a.eliminado?1:0)-(b.eliminado?1:0)));
+    restantes.forEach((j,i)=>{
+      j.lugar=escapados.length+i+1;
+      darPontos(j,Math.max(5,(PONTOS_POSICAO[Math.min(7,escapados.length+i)]||5)+j.baterias*5));
+    });
+    if(!vencedor)vencedor=escapados[0]||restantes[0]||null;
+  }else if(mgAtual==="duelo"){
+    const ranking=[...jogadores].sort((a,b)=>
+      (b.acertos-a.acertos)||
+      ((a.reacao==null?9:a.reacao)-(b.reacao==null?9:b.reacao))||
+      ((b.vivo?1:0)-(a.vivo?1:0)));
+    ranking.forEach((j,i)=>{j.lugar=i+1;darPontos(j,PONTOS_POSICAO[i]||5);});
+    if(!vencedor)vencedor=ranking[0]||null;
+  }else{
+    /* laje/jangada: quem sobrou vivo recebe pontos pela colocação */
+    const restantes=vivos().sort((a,b)=>(b.acertos+b.reparos)-(a.acertos+a.reparos));
+    restantes.forEach((j,i)=>{j.lugar=i+1;darPontos(j,PONTOS_POSICAO[i]||5);});
+    if(!vencedor)vencedor=restantes[0]||null;
+  }
+  anunciarFim(vencedor?vencedor.id:null);
+  if(online)transmitir({t:"fim",vencedor:vencedor?vencedor.id:null,mg:mgAtual,
     placar:jogadores.map(j=>[j.id,j.score])});
   atualizarHUD();
 }
 function anunciarFim(vencedorId){
   const v=vencedorId?porId(vencedorId):null;
-  if(v&&eu&&v.id===eu.id){mostrarBanner("VOCÊ VENCEU!","venceu a rodada na Arena Knockback · +100 pts");SONS.vitoria();}
-  else if(v){mostrarBanner(v.nome+" venceu!","venceu a rodada na Arena Knockback");SONS.derrota();}
+  const nomeMg=mgAtual?mgInfo(mgAtual).nome:"rodada";
+  if(v&&eu&&v.id===eu.id){mostrarBanner("VOCÊ VENCEU!","venceu "+nomeMg+" · rodada "+rodada+" de 5");SONS.vitoria();}
+  else if(v){mostrarBanner(v.nome+" venceu!","venceu "+nomeMg+" · rodada "+rodada+" de 5");SONS.derrota();}
   else{mostrarBanner("Empate molhado!","ninguém sobrou de pé");SONS.derrota();}
 }
 function voltarAoLobby(novaPartida){
-  fase="lobby";
-  if(rodada>=5||novaPartida){
+  const eraUltima=rodada>=5;
+  if(eraUltima||novaPartida){
     const campeao=[...jogadores].sort((a,b)=>b.score-a.score)[0];
+    entrarLobby(false);
     if(campeao)mostrarBanner(campeao.id===(eu&&eu.id)?"CAMPEÃO DA FESTA!":campeao.nome+" é o campeão!",
       "fim das 5 rodadas · "+campeao.score+" pts · placar zerado pra próxima partida");
     if(campeao&&eu&&campeao.id===eu.id)SONS.vitoria();
-    jogadores.forEach(j=>j.score=0); rodada=0;
+    jogadores.forEach(j=>j.score=0); rodada=0; ordemMinigames=[];
+  }else{
+    entrarLobby(false);
   }
-  const pos=posicoesLobby(jogadores.length);
-  jogadores.forEach((j,i)=>{j.vivo=true;if(j.tipo!=="remoto")teleportar(j,pos[i]);definirFantasma(j,false);});
-  camYaw=eu?Math.atan2(eu.pos.x,eu.pos.z):0;
-  if(online&&souAnfitriao)transmitir({t:"lobby",novaPartida:rodada===0});
-  avisar(souAnfitriao?"De volta à ilha! Empurre a galera e comece outra rodada quando quiser."
-                      :"De volta à ilha! Aguardando o anfitrião começar a próxima rodada.");
+  if(online&&souAnfitriao){transmitir({t:"lobby",novaPartida:rodada===0});transmitirElenco();}
+  if(!mouseCapturado()&&performance.now()-ultimoGesto<1200)capturarMouse();
+  atualizarBotaoCaptura();
+  avisar("Atravesse a ilha até o portal PRONTO para ficar pronto!"+
+    (souAnfitriao?" (ou comece pelo botão)":""));
   atualizarHUD();
 }
-
+/* ================= lógica de cada minigame ================= */
+function progressoCorrida(j){
+  return j.checkpoint*1000+(44-j.pos.z);
+}
+function atualizarCorrida(dt){
+  for(const j of jogadores){
+    if(j.tipo==="remoto"&&!souAnfitriao)continue;
+    if(!j.vivo||j.terminou)continue;
+    /* checkpoints invisíveis */
+    while(j.checkpoint<CHECKPOINTS.length-1&&j.pos.z<CHECKPOINTS[j.checkpoint+1].z){
+      j.checkpoint++;
+      if(j===eu){SONS.checkpoint();avisar("Checkpoint "+(j.checkpoint+1)+" de "+CHECKPOINTS.length+"!");}
+      else if(eu&&j.pos.distanceTo(eu.pos)<20)SONS.pop();
+    }
+    j.progresso=progressoCorrida(j);
+    if(j.pos.z<CHEGADA_Z&&j.pos.y>CORRIDA_Y-2){
+      if(souAnfitriao)registrarChegada(j);
+      else if(j===eu)enviar({t:"cheguei"});
+    }
+  }
+  if(souAnfitriao&&fase==="rodada"){
+    if(jogadores.every(j=>j.terminou))
+      terminarRodada(chegadaOrdem[0]?porId(chegadaOrdem[0]):null,"todos");
+    else if(jogadores.filter(j=>j.terminou).length>=jogadores.length-1&&tempoRodada>15){
+      tempoRodada=15; avisar("Quase todo mundo chegou! Últimos 15 segundos!");
+      if(online)transmitir({t:"aviso",texto:"Quase todo mundo chegou! Últimos 15 segundos!"});
+    }
+  }
+}
+function registrarChegada(j){
+  if(j.terminou||!souAnfitriao)return;
+  j.terminou=true;
+  chegadaOrdem.push(j.id);
+  j.lugar=chegadaOrdem.length;
+  const pontos=PONTOS_POSICAO[Math.min(7,j.lugar-1)]||5;
+  darPontos(j,pontos);
+  const medalha=["1º","2º","3º"][j.lugar-1]||(j.lugar+"º");
+  avisar(j.nome+" chegou em "+medalha+" lugar! (+"+pontos+" pts)");
+  if(j===eu)SONS.chegada(); else SONS.ponto();
+  respingos(j.pos.clone().setY(j.pos.y+1.6),0xffd23f,24,3.6);
+  if(online)transmitir({t:"chegada",id:j.id,lugar:j.lugar,pontos:pontos});
+  atualizarHUD();
+}
+function atualizarEscuro(dt){
+  /* lanterna do jogador local */
+  if(eu){
+    if(lanterna.ligada&&lanterna.bateria>0){
+      lanterna.bateria=Math.max(0,lanterna.bateria-dt*(100/55));
+      if(lanterna.bateria<=0){lanterna.ligada=false;avisar("A bateria da lanterna acabou! Pegue uma bateria verde.");}
+    }
+    const dir=dirCamera();
+    lanterna.spot.position.copy(eu.pos).y+=1.7;
+    lanterna.spot.target.position.copy(eu.pos).addScaledVector(dir,14);
+    lanterna.spot.intensity=lanterna.ligada?2.4:0;
+    lanterna.ponto.position.copy(eu.pos).y+=1.6;
+    lanterna.ponto.intensity=lanterna.ligada?0.55:0.22;
+    if(labirinto.portalAnel){
+      const aberto=eu.baterias>=3;
+      labirinto.portalAnel.material.color.set(aberto?0x3ddc84:0xff4d4d);
+      labirinto.portalDisco.material.color.set(aberto?0x3ddc84:0xff4d4d);
+      labirinto.portal.rotation.y+=dt*1.4;
+    }
+  }
+  /* baterias girando / renascendo */
+  for(const b of labirinto.baterias){
+    if(b.mesh){b.mesh.rotation.y+=dt*2.2;b.mesh.position.y=b.pos.y+Math.sin(tempoGlobal*3+b.id)*0.12;
+      b.mesh.visible=b.ativa;}
+    if(!b.ativa&&souAnfitriao){
+      b.renasceT-=dt;
+      if(b.renasceT<=0)b.ativa=true;
+    }
+  }
+  if(!souAnfitriao){
+    if(eu&&monstro&&monstro.visual.visible){
+      monstro.rosnadoT-=dt;
+      const d=monstro.pos.distanceTo(eu.pos);
+      if(d<26&&monstro.rosnadoT<=0){SONS.monstro();monstro.rosnadoT=2.2+Math.random()*2;
+        if(d<13)avisar("Você ouve o monstro rosnando bem perto…");}
+    }
+    return;
+  }
+  /* coleta de baterias + fuga pelo portal (anfitrião valida) */
+  for(const j of jogadores){
+    if(!j.vivo||j.terminou)continue;
+    for(const b of labirinto.baterias){
+      if(b.ativa&&j.pos.distanceTo(b.pos)<1.5){
+        b.ativa=false; b.renasceT=6;
+        j.baterias=Math.min(3,j.baterias+1);
+        if(j===eu){SONS.bateria();lanterna.bateria=100;
+          avisar(j.baterias>=3?"3 baterias! O portal abriu — corre pra SAÍDA!":
+            "Bateria "+j.baterias+" de 3! Lanterna recarregada.");}
+        else if(eu&&j.pos.distanceTo(eu.pos)<18)SONS.bateria();
+        respingos(b.pos.clone().setY(b.pos.y+1.1),0x3ddc84,14,2.6);
+        if(online)transmitir({t:"bateria",id:b.id,por:j.id,total:j.baterias});
+        atualizarHUD();
+      }
+    }
+    if(j.baterias>=3&&labirinto.portalPos&&j.pos.distanceTo(labirinto.portalPos)<1.7)
+      registrarFuga(j);
+  }
+  atualizarMonstro(dt);
+  if(fase==="rodada"){
+    if(jogadores.every(j=>j.terminou||j.eliminado))
+      terminarRodada(escuroOrdem[0]?porId(escuroOrdem[0]):null,"todos");
+    else if(jogadores.filter(j=>j.terminou||j.eliminado).length>=jogadores.length-1&&tempoRodada>15){
+      tempoRodada=15; avisar("Últimos 15 segundos no labirinto!");
+      if(online)transmitir({t:"aviso",texto:"Últimos 15 segundos no labirinto!"});
+    }
+  }
+}
+function registrarFuga(j){
+  if(j.terminou||!souAnfitriao)return;
+  j.terminou=true; j.vivo=false;
+  escuroOrdem.push(j.id);
+  j.lugar=escuroOrdem.length;
+  const pontos=PONTOS_POSICAO[Math.min(7,j.lugar-1)]||5;
+  darPontos(j,pontos);
+  avisar(j.nome+" escapou do labirinto em "+j.lugar+"º! (+"+pontos+" pts)");
+  if(j===eu){SONS.chegada();definirFantasma(j,true);
+    j.pos.set(LAB.x,9,LAB.z);j.vel.set(0,0,0);}
+  if(online)transmitir({t:"fuga",id:j.id,lugar:j.lugar,pontos:pontos});
+  atualizarHUD();
+}
+function atualizarMonstro(dt){
+  if(!monstro||fase!=="rodada")return;
+  monstro.animT+=dt;
+  monstro.recalcular-=dt;
+  monstro.rosnadoT-=dt;
+  /* alvo: jogador vivo mais perto */
+  let alvo=null,md=1e9;
+  for(const j of jogadores){
+    if(!j.vivo||j.terminou)continue;
+    const d=j.pos.distanceTo(monstro.pos);
+    if(d<md){md=d;alvo=j;}
+  }
+  monstro.alvo=alvo;
+  if(eu&&monstro.rosnadoT<=0){
+    const d=monstro.pos.distanceTo(eu.pos);
+    if(d<26){SONS.monstro();monstro.rosnadoT=2.2+Math.random()*2;
+      if(d<13)avisar("Você ouve o monstro rosnando bem perto…");}
+  }
+  if(alvo&&monstro.recalcular<=0){
+    monstro.recalcular=0.7;
+    monstro.caminho=caminhoLabirinto(celulaDe(monstro.pos),celulaDe(alvo.pos));
+  }
+  let destino=null;
+  if(alvo&&md<5.5&&monstro.caminho.length<=2)destino=alvo.pos;
+  else if(monstro.caminho.length>1){
+    const passo=monstro.caminho[1];
+    destino=celulaPos(passo[0],passo[1]);
+    if(monstro.pos.distanceTo(destino)<0.8)monstro.caminho.shift();
+  }
+  if(destino){
+    const dx=destino.x-monstro.pos.x,dz=destino.z-monstro.pos.z;
+    const d=Math.hypot(dx,dz)||1;
+    const velocidade=6.9;               // rápido, mas dá pra fugir correndo
+    monstro.pos.x+=dx/d*velocidade*dt;
+    monstro.pos.z+=dz/d*velocidade*dt;
+    monstro.yaw=lerpAngulo(monstro.yaw,Math.atan2(dx,dz),Math.min(1,8*dt));
+  }
+  monstro.pos.y=0.22+Math.abs(Math.sin(monstro.animT*7))*0.14;
+  monstro.visual.position.copy(monstro.pos);
+  monstro.visual.rotation.y=monstro.yaw;
+  monstro.visual.rotation.z=Math.sin(monstro.animT*7)*0.07;
+  /* encostou = eliminado */
+  for(const j of jogadores){
+    if(!j.vivo||j.terminou)continue;
+    if(j.pos.distanceTo(monstro.pos)<1.45){
+      j.vivo=false; j.eliminado=true;
+      SONS.grito(); SONS.monstro();
+      avisar("O monstro pegou "+j.nome+"! ("+j.baterias+" bateria(s))");
+      respingos(j.pos.clone().setY(j.pos.y+1.2),0xb06bff,20,3.2);
+      if(j===eu){definirFantasma(j,true);j.pos.set(LAB.x,9,LAB.z);j.vel.set(0,0,0);
+        avisar("O monstro te pegou! Agora é fantasma espectador.");}
+      if(online)transmitir({t:"monstroPegou",id:j.id});
+      atualizarHUD();
+    }
+  }
+}
+function atualizarDuelo(dt){
+  if(!souAnfitriao||fase!=="rodada")return;
+  duelo.t-=dt;
+  if(duelo.estado==="espera"&&duelo.t<=0){
+    duelo.estado="sinal"; duelo.t=4.5; duelo.sinalEm=tempoGlobal;
+    mostrarBanner("ATIRE!","quem acertar primeiro leva!");
+    SONS.atire();
+    if(online)transmitir({t:"dueloSinal"});
+  }else if(duelo.estado==="sinal"){
+    const restam=jogadores.filter(j=>j.vivo&&!j.balaUsada);
+    if(duelo.t<=0||restam.length===0||vivos().length<=1)
+      terminarRodada(null,"duelo");
+  }
+}
+function atirarDuelo(j,dir,reacao){
+  /* anfitrião valida: bala única, trava por tiro precoce, acerto */
+  if(!souAnfitriao||fase!=="rodada"||mgAtual!=="duelo"||!j.vivo)return;
+  if(j.balaUsada||tempoGlobal<j.travadoAte){
+    if(j===eu){SONS.trava();avisar("Arma travada! Espere…");}
+    return;
+  }
+  j.bracoT=0.35;
+  dispararVisual(j,dir,j===eu);
+  SONS.tiroDuelo();
+  if(duelo.estado!=="sinal"){
+    j.travadoAte=tempoGlobal+3;
+    if(j===eu){SONS.trava();avisar("Atirar antes do ATIRE trava a arma por 3 segundos!");}
+    else avisar(j.nome+" atirou antes da hora e travou a arma!");
+    if(online)transmitir({t:"dueloTrava",id:j.id});
+    return;
+  }
+  j.balaUsada=true;
+  j.reacao=(reacao!=null)?reacao:Math.max(0,tempoGlobal-duelo.sinalEm);
+  /* acerto: raio do centro da mira contra os bonecos */
+  const origem=j.pos.clone(); origem.y+=1.45;
+  let alvo=null,melhorT=1e9;
+  for(const o of jogadores){
+    if(o===j||!o.vivo)continue;
+    const centro=o.pos.clone(); centro.y+=1.05;
+    const rel=centro.clone().sub(origem);
+    const t=rel.dot(dir);
+    if(t<0.5||t>34)continue;
+    const perto=origem.clone().addScaledVector(dir,t);
+    if(perto.distanceTo(centro)<0.95&&t<melhorT){alvo=o;melhorT=t;}
+  }
+  if(alvo){
+    j.acertos++;
+    alvo.vivo=false; alvo.eliminado=true;
+    const queda=alvo.pos.clone().sub(j.pos); queda.y=0; queda.normalize();
+    alvo.vel.set(queda.x*5,4.5,queda.z*5); alvo.giro=4; alvo.noChao=false;
+    if(j===eu)mostrarHitmarker();
+    avisar(j.nome+" acertou "+alvo.nome+" em "+j.reacao.toFixed(2)+"s!");
+    respingos(alvo.pos.clone().setY(alvo.pos.y+1.2),0xffd23f,18,3);
+    if(online)transmitir({t:"dueloAcerto",id:j.id,alvo:alvo.id,reacao:j.reacao});
+  }else{
+    avisar(j.nome+" errou o tiro! ("+j.reacao.toFixed(2)+"s)");
+    if(online)transmitir({t:"dueloErro",id:j.id,reacao:j.reacao});
+  }
+  atualizarHUD();
+}
+function atualizarJangada(dt){
+  /* meteoros caindo (anfitrião sorteia, todos veem) */
+  if(souAnfitriao&&fase==="rodada"){
+    jangada.proximoMeteoro-=dt;
+    if(jangada.proximoMeteoro<=0){
+      const vivosTiles=jangada.tiles.filter(t=>t.inteiro);
+      if(vivosTiles.length>7){
+        /* mira mais perto de quem está vivo, pra dar emoção */
+        let tile;
+        const alvos=vivos();
+        if(alvos.length&&Math.random()<0.65){
+          const alvo=alvos[Math.floor(Math.random()*alvos.length)];
+          const perto=vivosTiles.filter(t=>Math.hypot(t.x-alvo.pos.x,t.z-alvo.pos.z)<5);
+          tile=perto.length?perto[Math.floor(Math.random()*perto.length)]
+                           :vivosTiles[Math.floor(Math.random()*vivosTiles.length)];
+        }else tile=vivosTiles[Math.floor(Math.random()*vivosTiles.length)];
+        lancarMeteoro(tile);
+        if(online)transmitir({t:"meteoro",tile:tile.id});
+      }
+      const ritmo=THREE.MathUtils.clamp(2.4-(90-tempoRodada)*0.016,0.85,2.4);
+      jangada.proximoMeteoro=ritmo*(0.7+Math.random()*0.6);
+    }
+  }
+  for(let i=jangada.meteoros.length-1;i>=0;i--){
+    const m=jangada.meteoros[i];
+    m.t-=dt;
+    m.mesh.position.y=JANGADA.y+1+m.t*16;
+    m.mesh.rotation.x+=dt*7; m.mesh.rotation.z+=dt*5;
+    if(m.anel)m.anel.material.opacity=0.35+0.4*Math.abs(Math.sin(tempoGlobal*10));
+    if(Math.random()<0.8)respingos(m.mesh.position,0xff8a3d,1,0.6);
+    if(m.t<=0){
+      cena.remove(m.mesh); if(m.anel)cena.remove(m.anel);
+      jangada.meteoros.splice(i,1);
+      const tile=jangada.tiles[m.tile];
+      if(tile&&tile.inteiro){
+        tile.inteiro=false; tile.mesh.visible=false;
+        if(Math.random()<0.45){
+          const vizinhos=jangada.tiles.filter(t=>t.inteiro&&
+            Math.abs(t.gx-tile.gx)+Math.abs(t.gz-tile.gz)===1);
+          if(vizinhos.length){
+            const v=vizinhos[Math.floor(Math.random()*vizinhos.length)];
+            v.inteiro=false; v.mesh.visible=false;
+          }
+        }
+        respingos(new THREE.Vector3(tile.x,JANGADA.y+0.5,tile.z),0xff8a3d,22,4);
+        respingos(new THREE.Vector3(tile.x,JANGADA.y+0.3,tile.z),0x9fe3ff,14,3);
+        if(eu&&Math.hypot(eu.pos.x-tile.x,eu.pos.z-tile.z)<30)SONS.explosao();
+        /* empurrão da explosão em quem estiver do lado */
+        for(const j of jogadores){
+          if(j.tipo==="remoto"||!j.vivo)continue;
+          const dx=j.pos.x-tile.x,dz=j.pos.z-tile.z,d=Math.hypot(dx,dz);
+          if(d<3.2&&d>0.05){
+            j.vel.x+=dx/d*6.5; j.vel.z+=dz/d*6.5;
+            j.vel.y=Math.max(j.vel.y,4.2); j.noChao=false; j.giro=3;
+          }
+        }
+      }
+    }
+  }
+}
+function lancarMeteoro(tile){
+  const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(0.75,0),
+    new THREE.MeshStandardMaterial({color:0x6b4a3a,roughness:0.9,flatShading:true,
+      emissive:0xff5a1f,emissiveIntensity:0.55}));
+  mesh.position.set(tile.x,JANGADA.y+15,tile.z); mesh.castShadow=true; cena.add(mesh);
+  const anel=new THREE.Mesh(new THREE.RingGeometry(0.8,1.15,22),
+    new THREE.MeshBasicMaterial({color:0xff2e2e,transparent:true,opacity:0.7,side:THREE.DoubleSide}));
+  anel.rotation.x=-Math.PI/2; anel.position.set(tile.x,JANGADA.y+0.06,tile.z); cena.add(anel);
+  jangada.meteoros.push({tile:tile.id,x:tile.x,z:tile.z,t:0.95,mesh,anel});
+  if(eu&&Math.hypot(eu.pos.x-tile.x,eu.pos.z-tile.z)<30)SONS.meteoro();
+}
+function martelar(j,tile){
+  /* clique esquerdo reconstrói o bloco destruído mirado */
+  if(!tile||tile.inteiro||j.cdMartelo>0||!j.vivo)return false;
+  if(Math.hypot(tile.x-j.pos.x,tile.z-j.pos.z)>6.5)return false;
+  if(j.tipo==="local"&&online&&!souAnfitriao){
+    enviar({t:"martelo",tile:tile.id});
+    j.cdMartelo=0.7; j.bracoT=0.35; SONS.martelo();
+    return true;
+  }
+  tile.inteiro=true; tile.mesh.visible=true;
+  j.cdMartelo=0.7; j.bracoT=0.35; j.reparos++;
+  respingos(new THREE.Vector3(tile.x,JANGADA.y+0.6,tile.z),0xffd23f,12,2.4);
+  if(j===eu||(eu&&j.pos.distanceTo(eu.pos)<24))SONS.martelo();
+  if(online&&souAnfitriao)transmitir({t:"tileConsertou",tile:tile.id});
+  return true;
+}
+function tileMirado(j,dir){
+  /* raio da mira até o plano da jangada */
+  const origem=j.pos.clone(); origem.y+=1.6;
+  if(Math.abs(dir.y)<0.03)return null;
+  const t=(JANGADA.y-origem.y)/dir.y;
+  if(t<0||t>14)return null;
+  const ponto=origem.clone().addScaledVector(dir,t);
+  return tileEm(ponto.x,ponto.z);
+}
 /* ---------------- HUD ---------------- */
 function mostrarBanner(html,sub){
   const b=$("banner"); b.innerHTML=html+(sub?"<small>"+sub+"</small>":"");
@@ -786,18 +2288,47 @@ function esconderAviso(){const a=$("aviso");a.classList.remove("mostra");a.textC
 function atualizarHUD(){
   const ordenados=[...jogadores].sort((a,b)=>b.score-a.score);
   $("placar-linhas").innerHTML=ordenados.map(j=>
-    '<div class="linha'+(j.vivo?"":" fora")+'"><span class="bolinha" style="background:#'+
+    '<div class="linha'+(j.vivo||j.terminou?"":" fora")+'"><span class="bolinha" style="background:#'+
     j.cor.toString(16).padStart(6,"0")+'"></span>'+escapar(j.nome)+(j.tipo==="bot"?" (bot)":"")+
+    (fase==="lobby"&&j.pronto?" ✓":"")+
     '<span class="pts">'+j.score+'</span></div>').join("");
-  const rotulos={menu:"",lobby:"Ilha do Lobby",contagem:"Arena Knockback",rodada:"Arena Knockback",fim:"Fim da rodada"};
-  $("fase").textContent=rotulos[fase]||"";
+  const nomeMg=mgAtual?mgInfo(mgAtual).nome:"";
+  $("fase").textContent=
+    fase==="lobby"?"Ilha do Lobby":
+    fase==="fim"?"Fim da rodada — "+nomeMg:
+    (fase==="contagem"||fase==="rodada")?nomeMg:"";
   $("placar").style.display=(tabSegurado||placarFixo||fase==="lobby"||fase==="fim")?"block":"none";
-  $("cronometro").textContent=
-    fase==="contagem"?"rodada "+rodada+" de 5 · "+Math.max(1,Math.ceil(contagemT-0.4)):
-    fase==="rodada"?"rodada "+rodada+" de 5 · "+Math.ceil(tempoRodada)+"s · "+vivos().length+" na plataforma":
-    fase==="lobby"&&rodada>0?"rodada "+rodada+" de 5 jogada":"partida de 5 rodadas";
+  let crono="";
+  if(fase==="contagem")crono="rodada "+rodada+" de 5 · "+Math.max(1,Math.ceil(contagemT-0.4));
+  else if(fase==="rodada"){
+    crono="rodada "+rodada+" de 5 · "+Math.ceil(Math.max(0,tempoRodada))+"s";
+    if(mgAtual==="laje"||mgAtual==="jangada")crono+=" · "+vivos().length+" de pé";
+    if(mgAtual==="corrida")crono+=" · "+chegadaOrdem.length+" chegaram";
+    if(mgAtual==="escuro")crono+=" · "+escuroOrdem.length+" escaparam";
+  }
+  else if(fase==="lobby")crono=rodada>0?("rodada "+rodada+" de 5 jogada"):"partida de 5 rodadas · minigame sorteado";
+  $("cronometro").textContent=crono;
+  let objetivo="";
+  if(fase==="lobby")objetivo="Atravesse a ilha até o portal para ficar pronto";
+  else if((fase==="rodada"||fase==="contagem")&&mgAtual){
+    objetivo=mgInfo(mgAtual).objetivo;
+    if(eu&&mgAtual==="corrida")objetivo=eu.terminou?("Você chegou em "+eu.lugar+"º! Torça (ou agarre) os outros"):
+      "Checkpoint "+(eu.checkpoint+1)+" de "+CHECKPOINTS.length+" · corra pra CHEGADA!";
+    if(eu&&mgAtual==="escuro")objetivo="Baterias: "+eu.baterias+"/3 · lanterna (F): "+
+      Math.ceil(lanterna.bateria)+"%"+(eu.baterias>=3?" · portal ABERTO!":"");
+    if(eu&&mgAtual==="duelo")objetivo=duelo.estado==="sinal"?"ATIRE!":
+      (tempoGlobal<eu.travadoAte?"Arma travada…":"Espere o ATIRE… 1 bala só!");
+    if(eu&&mgAtual==="jangada")objetivo="Blocos consertados por você: "+eu.reparos+" · não caia na água!";
+  }
+  $("objetivo").textContent=objetivo;
+  const prontos=jogadores.filter(j=>j.pronto).length;
+  $("prontos").style.display=fase==="lobby"?"block":"none";
+  $("prontos").innerHTML="Prontos: <b>"+prontos+"/"+jogadores.length+"</b>"+
+    (prontos===jogadores.length&&jogadores.length?" · começando!":"");
   $("btn-rodada").hidden=!(souAnfitriao&&fase==="lobby");
-  $("btn-rodada").textContent=(rodada===0?"Começar rodada 1 de 5: Arena Knockback":"Próxima rodada ("+(rodada+1)+" de 5): Arena Knockback");
+  $("btn-rodada").textContent=rodada===0?"Começar rodada 1 de 5":
+    "Próxima rodada ("+(rodada+1)+" de 5)";
+  atualizarBotaoCaptura();
   $("sala-info").style.display=online?"block":"none";
   if(online){$("sala-codigo").textContent=codigoSala;
     $("sala-gente").textContent=jogadores.length+" na festa"+(souAnfitriao?" · você é o anfitrião":"");}
@@ -809,20 +2340,25 @@ function statusMenu(texto,erro){const s=$("status");s.textContent=texto;s.classN
 function enviar(msg){ if(connAnfitriao&&connAnfitriao.open)connAnfitriao.send(msg); }
 function enviarPara(id,msg){ const c=conexoes.get(id); if(c&&c.open)c.send(msg); }
 function transmitir(msg){ conexoes.forEach(c=>{if(c.open)c.send(msg);}); }
-function elencoMsg(){return {t:"elenco",fase:fase,rodada:rodada,
-  lista:jogadores.map(j=>({id:j.id,nome:j.nome,cor:j.cor,bot:j.tipo==="bot",score:j.score,vivo:j.vivo}))};}
+function elencoMsg(){return {t:"elenco",fase:fase,rodada:rodada,mg:mgAtual,
+  falsas:portas.map(p=>p.falsa?"1":"0").join(""),
+  lista:jogadores.map(j=>({id:j.id,nome:j.nome,cor:j.cor,bot:j.tipo==="bot",score:j.score,vivo:j.vivo,pronto:j.pronto}))};}
 function transmitirElenco(){ if(souAnfitriao&&online)transmitir(elencoMsg()); }
 function aplicarElenco(msg,meuId){
+  if(msg.falsas)portas.forEach((p,i)=>{p.falsa=msg.falsas[i]==="1";});
   const idsNovos=new Set(msg.lista.map(x=>x.id));
   [...jogadores].forEach(j=>{if(j!==eu&&!idsNovos.has(j.id))removerJogador(j);});
   msg.lista.forEach((info,i)=>{
-    if(info.id===meuId){eu.score=info.score;return;}
+    if(info.id===meuId){if(eu)eu.score=info.score;return;}
     let j=porId(info.id);
     if(!j){j=novoJogador(info.id,info.nome,info.cor,"remoto");
-      j.alvoPos=new THREE.Vector3(); 
-      const p=(msg.fase==="lobby"||msg.fase==="menu")?posicoesLobby(msg.lista.length)[i]:posicoesArena(msg.lista.length)[i];
-      j.pos.copy(p); j.alvoPos.copy(p);}
+      j.alvoPos=new THREE.Vector3();
+      const p=(msg.fase==="lobby"||msg.fase==="menu")?posicoesLobby(msg.lista.length)[i]
+        :posicoesMinigame(msg.mg||"laje",msg.lista.length)[i];
+      if(p){j.pos.copy(p); j.alvoPos.copy(p);}
+      atualizarFerramenta(j);}
     j.nome=info.nome; j.score=info.score; j.vivo=info.vivo;
+    if(info.pronto&&!j.pronto){j.pronto=true;j.visual.anelPronto.visible=true;j.visual.seloPronto.visible=true;}
   });
   atualizarHUD();
 }
@@ -843,7 +2379,7 @@ function criarSala(){
     eu=novoJogador("h",nomeEscolhido(),CORES[corEscolhida],"local");
     entrarLobby(true); mostrarJogo();
     statusMenu("");
-    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos entrarem. Sozinho? Comece a rodada que os bots completam.");
+    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. Atravessem a ilha até o portal PRONTO pra começar.");
   });
   peer.on("connection",conn=>{
     conn.on("open",()=>{});
@@ -884,6 +2420,7 @@ function erroRede(err,criando){
   if(tipo==="unavailable-id"&&criando){ /* código colidiu: tenta outro */
     try{peer.destroy();}catch(e){} criarSala(); return;
   }
+  if(fase==="menu"&&document.pointerLockElement)document.exitPointerLock();
   if(fase!=="menu"){avisar("Problema de conexão: "+(tipo||"desconhecido")+". Se cair de vez, volte ao menu e entre de novo.");return;}
   const msgs={
     "peer-unavailable":"Sala não encontrada. Confira o código e se o anfitrião já criou a sala.",
@@ -901,17 +2438,30 @@ function receberComoAnfitriao(conn,msg){
     conn._jogadorId=id; conexoes.set(id,conn);
     const j=novoJogador(id,String(msg.nome||"Jogador").slice(0,14),msg.cor||CORES[jogadores.length%CORES.length],"remoto");
     j.alvoPos=new THREE.Vector3();
-    if(fase==="lobby"||fase==="menu"){j.vivo=true;teleportar(j,posicoesLobby(jogadores.length)[jogadores.length-1]);}
-    else{j.vivo=false;j.pos.set(ARENA.x,ARENA.y+7,ARENA.z);definirFantasma(j,true);}
-    conn.send({t:"bemvindo",seuId:id,fase:fase,rodada:rodada});
+    if(fase==="lobby"||fase==="menu"){j.vivo=true;teleportar(j,posicoesLobby(jogadores.length)[jogadores.length-1],Math.PI);}
+    else{j.vivo=false;const c=centroMinigame();j.pos.set(c.x,c.y+7,c.z);definirFantasma(j,true);}
+    conn.send({t:"bemvindo",seuId:id,fase:fase,rodada:rodada,mg:mgAtual});
     transmitirElenco(); atualizarHUD();
     avisar(j.nome+" entrou na festa!");
     return;
   }
   const j=porId(conn._jogadorId); if(!j)return;
   if(msg.t==="estado"){
+    if(!j.alvoPos)j.alvoPos=new THREE.Vector3();
     j.alvoPos.set(msg.p[0],msg.p[1],msg.p[2]); j.alvoYaw=msg.yaw;
-    if(fase==="rodada"&&j.vivo&&msg.p[1]<ARENA.y-9)registrarQueda(j);
+    j.pos.lerp(j.alvoPos,0.65);      // posição p/ validações do anfitrião
+    if(fase==="lobby"&&!j.pronto&&naZonaPronto(j))marcarPronto(j);
+    if(fase==="rodada"&&j.vivo&&!j.terminou){
+      if(mgAtual==="laje"&&msg.p[1]<ARENA.y-9)registrarQueda(j);
+      else if(mgAtual==="jangada"&&msg.p[1]<-1.6)registrarQueda(j);
+      else if(mgAtual==="corrida"&&msg.p[1]<CORRIDA_Y-6){
+        /* caiu da pista: anfitrião manda voltar ao checkpoint dele */
+        const cp=CHECKPOINTS[j.checkpoint];
+        enviarPara(j.id,{t:"checkpoint",x:cp.pos[0],z:cp.pos[1]});
+        j.pos.set(cp.pos[0],CORRIDA_Y+0.4,cp.pos[1]);
+        if(j.alvoPos)j.alvoPos.copy(j.pos);
+      }
+    }
   }
   else if(msg.t==="tiro"||msg.t==="empurrao"){
     const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]);
@@ -927,6 +2477,31 @@ function receberComoAnfitriao(conn,msg){
     respingos(alvo.pos.clone().setY(alvo.pos.y+1.1),0xffffff,14,3.2);
   }
   else if(msg.t==="caiu"){ registrarQueda(j); }
+  else if(msg.t==="pronto"){ if(fase==="lobby")marcarPronto(j); }
+  else if(msg.t==="agarrar"){
+    /* anfitrião valida: alvo perto e na frente */
+    const alvo=porId(msg.alvo);
+    if(alvo&&alvo.vivo&&j.vivo&&j.pos.distanceTo(alvo.pos)<3.2&&!alvo.agarradoPor){
+      definirAgarrar(j,alvo); j.agarrarPose=true;
+    }
+  }
+  else if(msg.t==="soltar"){ j.agarrarPose=false; soltarAgarrar(j); }
+  else if(msg.t==="porta"){
+    const p=portas.find(x=>x.id===msg.id);
+    if(p&&p.falsa&&!p.quebrada&&j.pos.distanceTo(new THREE.Vector3(p.x,p.y,p.z))<4){
+      quebrarPorta(p,j); transmitir({t:"portaQuebrou",id:p.id});
+    }
+  }
+  else if(msg.t==="cheguei"){ if(mgAtual==="corrida")registrarChegada(j); }
+  else if(msg.t==="dueloTiro"){
+    const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]).normalize();
+    j.yaw=Math.atan2(dir.x,dir.z);
+    atirarDuelo(j,dir,msg.reacao);
+  }
+  else if(msg.t==="martelo"){
+    const tile=jangada.tiles[msg.tile];
+    if(tile)martelar(j,tile);
+  }
 }
 function atirarVisual(j,dir){ dispararVisual(j,dir,false); }
 function receberComoConvidado(msg){
@@ -936,34 +2511,78 @@ function receberComoConvidado(msg){
     online=true; souAnfitriao=false;
     limparJogadores();
     eu=novoJogador(msg.seuId,nomeEscolhido(),CORES[corEscolhida],"local");
-    fase=msg.fase==="menu"?"lobby":msg.fase; rodada=msg.rodada||0;
-    if(fase==="lobby")teleportar(eu,posicoesLobby(4)[1]);
-    else{eu.vivo=false;eu.pos.set(ARENA.x,ARENA.y+7,ARENA.z);definirFantasma(eu,true);}
+    fase=msg.fase==="menu"?"lobby":msg.fase; rodada=msg.rodada||0; mgAtual=msg.mg||null;
+    if(fase==="lobby"){mgAtual=null;teleportar(eu,posicoesLobby(4)[1],Math.PI);camYaw=0;}
+    else{eu.vivo=false;const c=centroMinigame();eu.pos.set(c.x,c.y+7,c.z);definirFantasma(eu,true);}
     mostrarJogo(); statusMenu("");
-    avisar("Você entrou na sala "+codigoSala+"! O anfitrião começa a rodada.");
+    avisar("Você entrou na sala "+codigoSala+"! Atravesse a ilha até o portal PRONTO.");
     atualizarHUD();
   }
   else if(msg.t==="elenco"){aplicarElenco(msg,eu?eu.id:null);}
   else if(msg.t==="rodada"){
-    rodada=msg.rodada; fase="contagem"; contagemT=3.4; tempoRodada=90;
+    rodada=msg.rodada; fase="contagem"; contagemT=3.4;
+    tempoRodada=mgInfo(msg.mg).tempo;
+    prepararMinigame(msg.mg,msg.seed);
+    if(msg.falsas)portas.forEach((p,i)=>{p.falsa=msg.falsas[i]==="1";consertarPorta(p);});
     const idx=msg.ordem.indexOf(eu.id);
-    eu.vivo=true; eu.acertos=0;
-    teleportar(eu,posicoesArena(msg.ordem.length)[Math.max(0,idx)]);
-    camYaw=Math.atan2(eu.pos.x-ARENA.x,eu.pos.z-ARENA.z);
+    resetarJogadorRodada(eu);
+    eu.pronto=false; eu.visual.anelPronto.visible=false; eu.visual.seloPronto.visible=false;
+    const pos=posicoesMinigame(msg.mg,msg.ordem.length)[Math.max(0,idx)];
+    teleportar(eu,pos,yawInicial(msg.mg,pos));
+    jogadores.forEach(j=>{if(j!==eu){resetarJogadorRodada(j);j.pronto=false;
+      j.visual.anelPronto.visible=false;j.visual.seloPronto.visible=false;}});
+    camYaw=(msg.mg==="corrida"||msg.mg==="escuro")?0:
+      Math.atan2(eu.pos.x-centroMinigame().x,eu.pos.z-centroMinigame().z);
     esconderAviso();
-    mostrarBanner("Arena Knockback","rodada "+rodada+" · jogue todo mundo pra fora!"); SONS.bip();
+    mostrarBanner(mgInfo(msg.mg).nome,"rodada "+rodada+" de 5 · "+mgInfo(msg.mg).objetivo);
+    SONS.bip();
     atualizarHUD();
   }
   else if(msg.t==="snap"){
     if(msg.fase!==fase&&(msg.fase==="rodada"||msg.fase==="contagem"))fase=msg.fase;
     tempoRodada=msg.tempo;
     msg.lista.forEach(item=>{
-      const j=porId(item[0]); if(!j||j===eu)return;
+      const j=porId(item[0]); if(!j)return;
+      if(j===eu){
+        eu.pronto=fase==="lobby"?(eu.pronto||!!item[7]):!!item[7];
+        eu.agarrando=item[8]||null;
+        eu.agarradoPor=null;
+        jogadores.forEach(o=>{if(o.agarrando===eu.id)eu.agarradoPor=o.id;});
+        eu.baterias=item[9]||0; eu.terminou=!!item[10];
+        return;
+      }
       if(!j.alvoPos)j.alvoPos=new THREE.Vector3();
       j.alvoPos.set(item[1],item[2],item[3]); j.alvoYaw=item[4];
       j.vivo=item[5]; j.score=item[6];
-      definirFantasma(j,!j.vivo&&(fase==="rodada"||fase==="contagem"||fase==="fim"));
+      j.pronto=!!item[7];
+      j.visual.anelPronto.visible=j.pronto&&fase==="lobby";
+      j.visual.seloPronto.visible=j.pronto&&fase==="lobby";
+      j.agarrando=item[8]||null; j.agarrarPose=!!item[8];
+      j.baterias=item[9]||0; j.terminou=!!item[10];
+      definirFantasma(j,!j.vivo&&!j.terminou&&(fase==="rodada"||fase==="contagem"||fase==="fim"));
     });
+    if(msg.obs){
+      const [angSpinners,angGangorras,mascaraPortas]=msg.obs;
+      spinners.forEach((s,i)=>{if(angSpinners[i]!=null&&Math.abs(s.angulo-angSpinners[i])>0.35)s.angulo=angSpinners[i];});
+      gangorras.forEach((g,i)=>{if(angGangorras[i]!=null)g.angulo+=(angGangorras[i]-g.angulo)*0.5;});
+      portas.forEach((p,i)=>{
+        const quebrada=mascaraPortas[i]==="1";
+        if(quebrada&&!p.quebrada)quebrarPorta(p,null);
+        if(!quebrada&&p.quebrada)consertarPorta(p);
+      });
+    }
+    if(msg.monstro&&monstro){
+      monstro.pos.set(msg.monstro[0],msg.monstro[1],msg.monstro[2]);
+      monstro.yaw=msg.monstro[3];
+      monstro.visual.visible=true;
+      monstro.visual.position.copy(monstro.pos);
+      monstro.visual.rotation.y=monstro.yaw;
+    }
+    if(msg.tiles)jangada.tiles.forEach((t,i)=>{
+      t.inteiro=msg.tiles[i]==="1"; t.mesh.visible=t.inteiro;
+    });
+    if(msg.baterias)labirinto.baterias.forEach((b,i)=>{b.ativa=msg.baterias[i]==="1";});
+    if(msg.duelo)duelo.estado=msg.duelo;
   }
   else if(msg.t==="tiroDe"){const j=porId(msg.id);if(j&&j!==eu)atirarVisual(j,new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]));}
   else if(msg.t==="empurraoDe"){const j=porId(msg.id);if(j){j.bracoT=0.35;if(j.pos.distanceTo(eu.pos)<24)SONS.empurrao();}}
@@ -972,15 +2591,91 @@ function receberComoConvidado(msg){
   }
   else if(msg.t==="caiu"){
     const j=porId(msg.id);
-    if(j&&j!==eu){j.vivo=false;j.score+=msg.pontos||0;SONS.grito();
-      avisar(j.nome+" voou pra fora da plataforma! (+"+(msg.pontos||0)+" pts)");}
+    if(j&&j!==eu){j.vivo=false;j.eliminado=true;SONS.grito();
+      avisar(j.nome+" caiu! (+"+(msg.pontos||0)+" pts)");}
     atualizarHUD();
   }
+  else if(msg.t==="portaQuebrou"){const p=portas.find(x=>x.id===msg.id);if(p)quebrarPorta(p,null);}
+  else if(msg.t==="portaConsertou"){const p=portas.find(x=>x.id===msg.id);if(p)consertarPorta(p);}
+  else if(msg.t==="checkpoint"){
+    teleportar(eu,new THREE.Vector3(msg.x,CORRIDA_Y+0.4,msg.z),Math.PI);
+    SONS.grito(); avisar("Você caiu! De volta ao checkpoint.");
+  }
+  else if(msg.t==="chegada"){
+    const j=porId(msg.id);
+    if(j){j.terminou=true;j.lugar=msg.lugar;
+      if(!chegadaOrdem.includes(j.id))chegadaOrdem.push(j.id);
+      avisar(j.nome+" chegou em "+msg.lugar+"º lugar! (+"+msg.pontos+" pts)");
+      if(j===eu)SONS.chegada();}
+    atualizarHUD();
+  }
+  else if(msg.t==="bateria"){
+    const b=labirinto.baterias[msg.id]; if(b)b.ativa=false;
+    const j=porId(msg.por);
+    if(j){j.baterias=msg.total;
+      if(j===eu){SONS.bateria();lanterna.bateria=100;
+        avisar(j.baterias>=3?"3 baterias! O portal abriu — corre pra SAÍDA!":
+          "Bateria "+j.baterias+" de 3! Lanterna recarregada.");}}
+    atualizarHUD();
+  }
+  else if(msg.t==="fuga"){
+    const j=porId(msg.id);
+    if(j){j.terminou=true;j.vivo=false;j.lugar=msg.lugar;
+      if(!escuroOrdem.includes(j.id))escuroOrdem.push(j.id);
+      avisar(j.nome+" escapou do labirinto em "+msg.lugar+"º! (+"+msg.pontos+" pts)");
+      if(j===eu){SONS.chegada();definirFantasma(j,true);j.pos.set(LAB.x,9,LAB.z);j.vel.set(0,0,0);}}
+    atualizarHUD();
+  }
+  else if(msg.t==="monstroPegou"){
+    const j=porId(msg.id);
+    if(j){j.vivo=false;j.eliminado=true;SONS.grito();SONS.monstro();
+      avisar("O monstro pegou "+j.nome+"!");
+      if(j===eu){definirFantasma(j,true);j.pos.set(LAB.x,9,LAB.z);j.vel.set(0,0,0);
+        avisar("O monstro te pegou! Agora é fantasma espectador.");}}
+    atualizarHUD();
+  }
+  else if(msg.t==="dueloSinal"){
+    duelo.estado="sinal"; duelo.sinalEm=tempoGlobal;
+    mostrarBanner("ATIRE!","quem acertar primeiro leva!");
+    SONS.atire();
+  }
+  else if(msg.t==="dueloTrava"){
+    const j=porId(msg.id);
+    if(j){j.travadoAte=tempoGlobal+3;
+      if(j===eu){SONS.trava();avisar("Atirar antes do ATIRE trava a arma por 3 segundos!");}
+      else avisar(j.nome+" atirou antes da hora e travou a arma!");}
+  }
+  else if(msg.t==="dueloAcerto"){
+    const j=porId(msg.id),alvo=porId(msg.alvo);
+    if(j){j.acertos++;j.balaUsada=true;j.reacao=msg.reacao;j.bracoT=0.35;
+      dispararVisual(j,new THREE.Vector3(Math.sin(j.yaw),0,Math.cos(j.yaw)),j===eu);}
+    if(alvo){alvo.vivo=false;alvo.eliminado=true;alvo.giro=4;
+      if(alvo===eu)avisar(j?j.nome+" te acertou!":"Você foi acertado!");}
+    if(j&&alvo)avisar(j.nome+" acertou "+alvo.nome+" em "+(msg.reacao||0).toFixed(2)+"s!");
+    SONS.tiroDuelo();
+    atualizarHUD();
+  }
+  else if(msg.t==="dueloErro"){
+    const j=porId(msg.id);
+    if(j){j.balaUsada=true;j.reacao=msg.reacao;j.bracoT=0.35;
+      avisar(j.nome+" errou o tiro! ("+(msg.reacao||0).toFixed(2)+"s)");}
+    SONS.tiroDuelo();
+  }
+  else if(msg.t==="meteoro"){
+    const tile=jangada.tiles[msg.tile];
+    if(tile)lancarMeteoro(tile);
+  }
+  else if(msg.t==="tileConsertou"){
+    const tile=jangada.tiles[msg.tile];
+    if(tile){tile.inteiro=true;tile.mesh.visible=true;
+      respingos(new THREE.Vector3(tile.x,JANGADA.y+0.6,tile.z),0xffd23f,10,2.2);}
+  }
   else if(msg.t==="fim"){
-    fase="fim"; fimT=4.5;
+    fase="fim"; fimT=4.5; mgAtual=msg.mg||mgAtual;
     msg.placar.forEach(par=>{const j=porId(par[0]);if(j)j.score=par[1];});
     anunciarFim(msg.vencedor); atualizarHUD();
   }
+  else if(msg.t==="aviso"){ avisar(msg.texto); }
   else if(msg.t==="lobby"){ voltarAoLobby(msg.novaPartida); }
 }
 function aplicarKnockLocal(dir,forca,subida){
@@ -1021,10 +2716,39 @@ function entradaLocal(){
           velocidade:(querCorrer&&!cansado&&estamina>0)?10.8:7.4};
 }
 function atirarLocal(){
-  if(!eu||fase==="menu"||fase==="fim"||fase==="contagem")return;
+  if(!eu||fase==="menu"||fase==="fim"||fase==="contagem"||!eu.vivo)return;
   const dir=dirCamera();
   eu.yaw=Math.atan2(dir.x,dir.z);
+  if(fase==="rodada"&&mgAtual==="duelo"){
+    if(online&&!souAnfitriao){
+      const reacao=duelo.estado==="sinal"?Math.max(0,tempoGlobal-duelo.sinalEm):null;
+      enviar({t:"dueloTiro",dir:[dir.x,dir.y,dir.z],reacao:reacao});
+      eu.bracoT=0.35;
+    }else atirarDuelo(eu,dir,null);
+    return;
+  }
+  if(fase==="rodada"&&mgAtual==="jangada"){
+    const tile=tileMirado(eu,dir);
+    if(tile&&!tile.inteiro){martelar(eu,tile);return;}
+    /* martelada no ar / bloco inteiro */
+    eu.bracoT=0.35; eu.cdMartelo=Math.max(eu.cdMartelo,0.35); SONS.martelo();
+    if(tile)avisar("Esse bloco está inteiro! Mire num bloco destruído (buraco).");
+    return;
+  }
+  if(fase==="rodada"&&(mgAtual==="corrida"||mgAtual==="escuro")){
+    if(mgAtual==="escuro")alternarLanterna();
+    return;
+  }
   atirar(eu,dir);
+}
+function alternarLanterna(){
+  if(mgAtual!=="escuro")return;
+  if(!lanterna.ligada&&lanterna.bateria<=0){
+    avisar("Sem bateria! Pegue uma bateria verde brilhante."); SONS.trava(); return;
+  }
+  lanterna.ligada=!lanterna.ligada;
+  SONS.pop();
+  avisar(lanterna.ligada?"Lanterna ligada (F).":"Lanterna desligada (F) — economiza bateria.");
 }
 function empurrarLocal(){
   if(!eu||fase==="menu"||fase==="fim"||fase==="contagem")return;
@@ -1032,42 +2756,99 @@ function empurrarLocal(){
   eu.yaw=Math.atan2(dir.x,dir.z);
   empurrar(eu,dir);
 }
+/* ===== contrato do mouse: um controlador p/ todos os ambientes =====
+   Só mover o mouse gira câmera/mira. A captura engata no clique que
+   já entra no jogo; se cair, botão de recapturar; se o ambiente
+   bloquear, reserva pelo deslocamento real do cursor (sem borda). */
+function mouseCapturado(){
+  return !!(renderizador&&document.pointerLockElement===renderizador.domElement);
+}
+function atualizarBotaoCaptura(){
+  const b=$("btn-capturar"); if(!b)return;
+  const mostrar=fase!=="menu"&&!mouseCapturado()&&
+    performance.now()>capturaPedidaAte&&
+    !document.body.classList.contains("toque");
+  b.hidden=!mostrar;
+  if(mostrar)b.textContent=capturaBloqueada?
+    "Captura bloqueada aqui — mova o mouse na tela p/ girar (clique p/ tentar de novo)":
+    "Clique para capturar o mouse";
+}
+function capturarMouse(){
+  if(!renderizador||mouseCapturado()){atualizarBotaoCaptura();return;}
+  if(document.body.classList.contains("toque"))return;
+  capturaPedidaAte=performance.now()+900;
+  const b=$("btn-capturar"); if(b)b.hidden=true;
+  try{
+    const pedido=renderizador.domElement.requestPointerLock&&
+      renderizador.domElement.requestPointerLock();
+    if(pedido&&pedido.catch)pedido.catch(()=>{});
+  }catch(e){/* pointerlockerror cuida do aviso/reserva */}
+}
+function girarCamera(dx,dy){
+  /* movimento RELATIVO (movementX/Y), nunca posição absoluta:
+     horizontal sem limite (voltas completas), vertical limitado
+     pra não virar de cabeça para baixo. Mesma sensibilidade em
+     janela e tela cheia. Mouse p/ cima = olhar p/ cima. */
+  camYaw-=dx*SENS_MOUSE_X;
+  camPitch=THREE.MathUtils.clamp(camPitch+dy*SENS_MOUSE_Y,-0.45,1.05);
+}
 function ligarEntrada(){
   addEventListener("keydown",e=>{
     if(e.target&&e.target.tagName==="INPUT")return;
     teclas[e.code]=true;
     if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Tab"].includes(e.code))e.preventDefault();
     if(e.code==="Tab"){tabSegurado=true;atualizarHUD();}
+    if(e.code==="KeyF"&&!e.repeat)alternarLanterna();
     audio();
   });
   addEventListener("keyup",e=>{teclas[e.code]=false;
     if(e.code==="Tab"){tabSegurado=false;atualizarHUD();}});
+  addEventListener("blur",()=>{
+    teclas={}; joyVec.x=0; joyVec.y=0;
+    if(tabSegurado){tabSegurado=false;atualizarHUD();}
+  });
   const tela=renderizador.domElement;
-  let arrastando=false,ultimoX=0,ultimoY=0;
+  addEventListener("pointerdown",()=>{ultimoGesto=performance.now();},true);
+  addEventListener("keydown",()=>{ultimoGesto=performance.now();},true);
+  document.addEventListener("pointerlockchange",()=>{
+    if(mouseCapturado())capturaBloqueada=false;
+    ultimoMouseX=null; ultimoMouseY=null;
+    atualizarBotaoCaptura();
+  });
+  document.addEventListener("pointerlockerror",()=>{
+    capturaBloqueada=true;
+    atualizarBotaoCaptura();
+    if(fase!=="menu")avisar("Este ambiente bloqueou a captura do mouse. Sem problema: mova o mouse dentro da tela do jogo para girar a câmera.");
+  });
+  document.addEventListener("fullscreenchange",()=>{
+    /* tela cheia pode derrubar a captura: tenta de novo na hora */
+    if(fase!=="menu"&&!mouseCapturado())capturarMouse();
+    atualizarBotaoCaptura();
+  });
   tela.addEventListener("mousedown",e=>{
     audio();
     if(fase==="menu")return;
     if(e.button===2){empurrarLocal();return;}
     if(e.button!==0)return;
-    if(document.pointerLockElement===tela){atirarLocal();}
-    else{
-      arrastando=true; ultimoX=e.clientX; ultimoY=e.clientY;
-      if(!document.body.classList.contains("toque")){
-        const p=tela.requestPointerLock&&tela.requestPointerLock();
-        if(p&&p.catch)p.catch(()=>{});
-      }
-    }
+    if(mouseCapturado()||capturaBloqueada){atirarLocal();}
+    else capturarMouse();
   });
-  addEventListener("mouseup",()=>{arrastando=false;});
   addEventListener("mousemove",e=>{
     if(fase==="menu")return;
-    if(document.pointerLockElement===tela){
-      camYaw-=e.movementX*0.0026;
-      camPitch=THREE.MathUtils.clamp(camPitch+e.movementY*0.0022,-0.45,1.05);
-    }else if(arrastando){
-      camYaw-=(e.clientX-ultimoX)*0.006;
-      camPitch=THREE.MathUtils.clamp(camPitch+(e.clientY-ultimoY)*0.005,-0.45,1.05);
-      ultimoX=e.clientX; ultimoY=e.clientY;
+    if(mouseCapturado()){
+      /* sem limite de borda: vale o deslocamento, em janela ou tela cheia */
+      girarCamera(e.movementX||0,e.movementY||0);
+      ultimoMouseX=null; ultimoMouseY=null;
+    }else if(capturaBloqueada){
+      /* reserva: deslocamento real do cursor dentro da área do jogo.
+         Mouse parado ou encostado na borda = câmera parada. */
+      let dx=e.movementX,dy=e.movementY;
+      if(dx==null||dy==null){
+        dx=ultimoMouseX==null?0:e.clientX-ultimoMouseX;
+        dy=ultimoMouseY==null?0:e.clientY-ultimoMouseY;
+      }
+      ultimoMouseX=e.clientX; ultimoMouseY=e.clientY;
+      girarCamera(dx,dy);
     }
   });
   tela.addEventListener("contextmenu",e=>e.preventDefault());
@@ -1110,6 +2891,16 @@ function ligarEntrada(){
     b.addEventListener("mousedown",e=>{e.preventDefault();audio();fn();});};
   segurar("t-atirar",atirarLocal);
   segurar("t-empurrar",empurrarLocal);
+  segurar("t-lanterna",alternarLanterna);
+  const btnAgarrar=$("t-agarrar");
+  const agarrarLiga=e=>{e.preventDefault();audio();teclas["KeyE"]=true;};
+  const agarrarDesliga=e=>{e.preventDefault();teclas["KeyE"]=false;};
+  btnAgarrar.addEventListener("touchstart",agarrarLiga,{passive:false});
+  btnAgarrar.addEventListener("touchend",agarrarDesliga,{passive:false});
+  btnAgarrar.addEventListener("touchcancel",agarrarDesliga,{passive:false});
+  btnAgarrar.addEventListener("mousedown",agarrarLiga);
+  btnAgarrar.addEventListener("mouseup",agarrarDesliga);
+  btnAgarrar.addEventListener("mouseleave",()=>{teclas["KeyE"]=false;});
   segurar("t-pular",()=>{teclas["Space"]=true;setTimeout(()=>teclas["Space"]=false,180);});
   if(matchMedia("(pointer:coarse)").matches)document.body.classList.add("toque");
 }
@@ -1130,7 +2921,17 @@ function animarBoneco(j,dt){
   v.cabeca.rotation.z=Math.sin(j.animT*0.9+1)*(andando?0.18:0.07);
   v.cabeca.rotation.x=j.noChao?Math.sin(j.animT*1.3)*0.06:-0.25;
   const giroBraco=andando?Math.sin(j.animT)*0.85:Math.sin(j.animT*0.6)*0.12;
-  if(j.bracoT>0){j.bracoT-=dt;v.bracoD.rotation.x=-1.45;v.bracoE.rotation.x=0.7;}
+  if(j.agarrarPose||j.agarrando){
+    /* braços esticados pra frente, agarrando */
+    v.bracoD.rotation.x=-1.5+Math.sin(tempoGlobal*16+j.animT)*0.12;
+    v.bracoE.rotation.x=-1.5+Math.cos(tempoGlobal*15+j.animT)*0.12;
+    v.corpo.rotation.x=0.22;
+  }
+  else if(j.terminou){
+    v.bracoD.rotation.x=-2.9+Math.sin(tempoGlobal*9+j.animT)*0.4;
+    v.bracoE.rotation.x=-2.9+Math.cos(tempoGlobal*9+j.animT)*0.4;
+  }
+  else if(j.bracoT>0){j.bracoT-=dt;v.bracoD.rotation.x=-1.45;v.bracoE.rotation.x=0.7;}
   else if(!j.noChao){ /* braços pro alto, desespero cômico */
     v.bracoD.rotation.x=-2.7+Math.sin(tempoGlobal*18+j.animT)*0.5;
     v.bracoE.rotation.x=-2.7+Math.cos(tempoGlobal*17+j.animT)*0.5;
@@ -1165,15 +2966,27 @@ function quadro(agora){
     renderizador.render(cena,camera);
   }catch(err){ console.error(err); }
 }
+function checarQueda(j){
+  if(!j.vivo||j.terminou)return;
+  if(fase==="lobby"){if(j.pos.y<-4)registrarQueda(j);return;}
+  if(fase!=="rodada"&&fase!=="contagem")return;
+  if(mgAtual==="laje"&&j.pos.y<ARENA.y-9)registrarQueda(j);
+  else if(mgAtual==="corrida"&&j.pos.y<CORRIDA_Y-6)registrarQueda(j);
+  else if(mgAtual==="jangada"&&j.pos.y<-1.6)registrarQueda(j);
+  else if((mgAtual==="escuro"||mgAtual==="duelo")&&j.pos.y<-4)registrarQueda(j);
+}
 function atualizar(dt){
   /* relógios da rodada (anfitrião manda; convidado acompanha) */
   if(fase==="contagem"){
     contagemT-=dt;
     const n=Math.ceil(contagemT-0.4);
-    if(n!==bipContagem&&n>=1){bipContagem=n;SONS.bip();mostrarBanner(String(n),"prepare a escopeta de ar…");}
+    if(n!==bipContagem&&n>=1){bipContagem=n;SONS.bip();
+      mostrarBanner(String(n),mgAtual?mgInfo(mgAtual).objetivo:"prepare-se…");}
     if(contagemT<=0.4&&fase==="contagem"){
       fase="rodada"; bipContagem=9;
-      mostrarBanner("VALENDO!","jogue todo mundo pra fora da plataforma"); SONS.valeu();
+      mostrarBanner(mgAtual==="duelo"?"PREPARE-SE…":"VALENDO!",
+        mgAtual?mgInfo(mgAtual).objetivo:"");
+      SONS.valeu();
       atualizarHUD();
     }
   }
@@ -1188,7 +3001,8 @@ function atualizar(dt){
   }
   /* jogador local */
   if(eu&&fase!=="menu"){
-    const congelado=fase==="contagem";
+    const congelado=fase==="contagem"||eu.terminou||
+      (fase==="rodada"&&mgAtual==="duelo");
     const entrada=congelado?{x:0,z:0,pular:false}:entradaLocal();
     if(entrada.correr&&!cansado&&estamina>0){
       estamina=Math.max(0,estamina-30*dt); semCorrerT=0;
@@ -1202,25 +3016,31 @@ function atualizar(dt){
     cheia.style.width=estamina+"%";
     cheia.classList.toggle("cansado",cansado);
     const rec=$("recarga");
-    if(eu.cdEmpurrao<=0){rec.textContent="Empurrão (botão direito): pronto!";rec.className="pronto";}
-    else{rec.textContent="Empurrão recarregando… "+eu.cdEmpurrao.toFixed(1)+"s";rec.className="";}
+    if(eu.agarrando){const alvo=porId(eu.agarrando);
+      rec.textContent="Agarrando "+(alvo?alvo.nome:"")+"! Solte o E pra empurrar";rec.className="pronto";}
+    else if(eu.agarradoPor){const quem=porId(eu.agarradoPor);
+      rec.textContent=(quem?quem.nome:"Alguém")+" te agarrou! Ande pra se soltar";rec.className="";}
+    else if(eu.cdEmpurrao<=0){rec.textContent="Empurrão (botão direito): pronto! · segurar E agarra";rec.className="pronto";}
+    else{rec.textContent="Empurrão recarregando… "+eu.cdEmpurrao.toFixed(1)+"s · segurar E agarra";rec.className="";}
     moverJogador(eu,dt,entrada);
-    if(eu.pos.y<-4&&fase==="lobby")registrarQueda(eu);
-    if(eu.pos.y<ARENA.y-9&&(fase==="rodada"||fase==="contagem")&&eu.vivo)registrarQueda(eu);
+    /* corpo vira junto com a câmera/mira: giro horizontal livre
+       (360° quantas voltas quiser), tiros saem pela mira central */
+    eu.yaw=camYaw+Math.PI;
+    checarQueda(eu);
   }
   /* bots (só o anfitrião simula) */
-  if(souAnfitriao){
+  if(souAnfitriao&&fase!=="menu"){
     for(const j of jogadores){
       if(j.tipo!=="bot")continue;
       const congelado=fase==="contagem"||fase==="fim";
       moverJogador(j,dt,congelado?{x:0,z:0,pular:false}:entradaBot(j,dt));
-      if(j.pos.y<-4&&fase==="lobby")registrarQueda(j);
-      if(j.pos.y<ARENA.y-9&&(fase==="rodada"||fase==="contagem")&&j.vivo)registrarQueda(j);
+      checarQueda(j);
     }
   }
   /* remotos: interpola pro retrato recebido */
   for(const j of jogadores){
     if(j.tipo!=="remoto"||!j.alvoPos)continue;
+    if(souAnfitriao)continue;      // anfitrião já posiciona pelo estado
     const antes=j.pos.clone();
     j.pos.lerp(j.alvoPos,Math.min(1,14*dt));
     if(j.pos.distanceTo(j.alvoPos)>14)j.pos.copy(j.alvoPos);   /* teleporte */
@@ -1228,20 +3048,41 @@ function atualizar(dt){
     j.vel.copy(j.pos).sub(antes).divideScalar(Math.max(dt,0.001));
     j.noChao=Math.abs(j.vel.y)<2.5;
   }
+  /* sistemas do mundo */
+  atualizarAgarrarLocal();
+  aplicarAmarraAgarrar(dt);
+  atualizarObstaculos(dt);
+  atualizarProntos(dt);
+  if(fase==="rodada"||fase==="contagem"){
+    if(mgAtual==="corrida"&&fase==="rodada")atualizarCorrida(dt);
+    if(mgAtual==="escuro")atualizarEscuro(dt);
+    if(mgAtual==="duelo")atualizarDuelo(dt);
+    if(mgAtual==="jangada")atualizarJangada(dt);
+  }
   for(const j of jogadores){
     j.cdTiro=Math.max(0,j.cdTiro-dt);
     j.cdEmpurrao=Math.max(0,j.cdEmpurrao-dt);
+    j.cdMartelo=Math.max(0,j.cdMartelo-dt);
+    if(j.tipo!=="local"&&j.agarrarPose&&!j.agarrando)j.agarrarPose=false;
     animarBoneco(j,dt);
   }
   atualizarTiros(dt);
   atualizarParticulas(dt);
-  baloes.forEach((b,i)=>{b.position.y=2.6+Math.sin(tempoGlobal*1.6+i*2.3)*0.35;});
+  baloes.forEach((b,i)=>{b.position.y=(b.userData.yBase||2.6)+Math.sin(tempoGlobal*1.6+i*2.3)*0.35;});
   nuvens.forEach(n=>{n.position.x+=n.userData.nuvem*dt;if(n.position.x>130)n.position.x=-130;});
   /* rede: retratos */
   if(online&&souAnfitriao&&tempoGlobal-ultimoRetrato>0.08){
     ultimoRetrato=tempoGlobal;
     transmitir({t:"snap",fase:fase,tempo:Math.max(0,tempoRodada),
-      lista:jogadores.map(j=>[j.id,+j.pos.x.toFixed(2),+j.pos.y.toFixed(2),+j.pos.z.toFixed(2),+j.yaw.toFixed(2),j.vivo,j.score])});
+      lista:jogadores.map(j=>[j.id,+j.pos.x.toFixed(2),+j.pos.y.toFixed(2),+j.pos.z.toFixed(2),
+        +j.yaw.toFixed(2),j.vivo,j.score,j.pronto?1:0,j.agarrando||"",j.baterias,j.terminou?1:0]),
+      obs:[spinners.map(s=>+s.angulo.toFixed(2)),gangorras.map(g=>+g.angulo.toFixed(3)),
+           portas.map(p=>p.quebrada?"1":"0").join("")],
+      monstro:(mgAtual==="escuro"&&monstro)?
+        [+monstro.pos.x.toFixed(2),+monstro.pos.y.toFixed(2),+monstro.pos.z.toFixed(2),+monstro.yaw.toFixed(2)]:null,
+      tiles:jangada.tiles.map(t=>t.inteiro?"1":"0").join(""),
+      baterias:labirinto.baterias.map(b=>b.ativa?"1":"0").join(""),
+      duelo:duelo.estado});
   }
   if(online&&!souAnfitriao&&eu&&tempoGlobal-ultimoEstadoEnviado>0.066){
     ultimoEstadoEnviado=tempoGlobal;
@@ -1253,14 +3094,27 @@ function atualizar(dt){
     camera.position.set(Math.cos(a)*21,9.5,Math.sin(a)*21);
     camera.lookAt(0,1.2,0);
   }else{
-    const dist=7.2;
+    const dist=mgAtual==="escuro"?5.6:7.2;
     const alvo=eu.pos.clone(); alvo.y+=1.75;
     const desloc=new THREE.Vector3(
       Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch)+0.2,Math.cos(camYaw)*Math.cos(camPitch)
     ).multiplyScalar(dist);
     const direita=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
-    const desejada=alvo.clone().add(desloc).addScaledVector(direita,1.55);
-    if(desejada.y<alturaChao(desejada)+0.6)desejada.y=alturaChao(desejada)+0.6;
+    let desejada=alvo.clone().add(desloc).addScaledVector(direita,1.55);
+    /* não atravessa parede: encurta a câmera se o caminho bater numa caixa */
+    for(let passo=1;passo>=0.25;passo-=0.15){
+      const teste=alvo.clone().lerp(desejada,passo);
+      let dentro=false;
+      for(const c of caixas){
+        if(teste.x>c.min.x-0.25&&teste.x<c.max.x+0.25&&
+           teste.y>c.min.y-0.25&&teste.y<c.max.y+0.25&&
+           teste.z>c.min.z-0.25&&teste.z<c.max.z+0.25){dentro=true;break;}
+      }
+      if(!dentro){desejada=teste;break;}
+      if(passo<=0.3)desejada=teste;
+    }
+    const chaoCam=alturaChao(desejada);
+    if(isFinite(chaoCam)&&desejada.y<chaoCam+0.6)desejada.y=chaoCam+0.6;
     camera.position.lerp(desejada,Math.min(1,20*dt));
     camera.lookAt(alvo.clone().addScaledVector(dirCamera(),7));
     const fovAlvo=(teclas["ShiftLeft"]||teclas["ShiftRight"])&&!cansado&&estamina>0?68:62;
@@ -1280,7 +3134,9 @@ function montarPreview(){
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
   for(let i=0;i<5;i++)novoJogador("b"+i,NOMES_BOT[i],CORES[(corEscolhida+1+i)%CORES.length],"bot");
   const pos=posicoesLobby(jogadores.length);
-  jogadores.forEach((j,i)=>{j.vivo=true;teleportar(j,pos[i]);});
+  jogadores.forEach((j,i)=>{j.vivo=true;j.pronto=false;teleportar(j,pos[i],Math.PI);});
+  aplicarIluminacao(false);
+  if(monstro)monstro.visual.visible=false;
 }
 function iniciar(){
   montarMundo();
@@ -1296,12 +3152,25 @@ function iniciar(){
     caixaCores.appendChild(b);
   });
   $("nome").addEventListener("change",()=>{if(fase==="menu")montarPreview();});
-  $("btn-solo").onclick=()=>{audio();SONS.vitoria();montarSolo();mostrarJogo();
-    avisar("Você e 5 bots na ilha! Treine o empurrão e comece a rodada quando quiser.");};
-  $("btn-criar").onclick=criarSala;
-  $("btn-entrar").onclick=entrarSala;
+  $("btn-solo").onclick=()=>{audio();SONS.vitoria();montarSolo();mostrarJogo();capturarMouse();
+    avisar("Atravesse a ilha até o portal PRONTO! Os bots vão atravessar também — quando todos estiverem prontos, a rodada começa.");};
+  $("btn-criar").onclick=()=>{capturarMouse();criarSala();};
+  $("btn-entrar").onclick=()=>{
+    if($("codigo").value.trim().length>=4)capturarMouse();
+    entrarSala();
+  };
+  $("btn-capturar").onclick=()=>{audio();capturarMouse();};
+  $("btn-tela-cheia").onclick=()=>{
+    audio();
+    try{
+      if(document.fullscreenElement)document.exitFullscreen();
+      else if(document.documentElement.requestFullscreen)
+        document.documentElement.requestFullscreen();
+    }catch(e){}
+    capturarMouse();
+  };
   $("codigo").addEventListener("keydown",e=>{if(e.key==="Enter")entrarSala();});
-  $("btn-rodada").onclick=()=>{audio();iniciarRodada();};
+  $("btn-rodada").onclick=()=>{audio();capturarMouse();iniciarRodada();};
   $("btn-sair").onclick=sairParaMenu;
   $("btn-placar").onclick=()=>{placarFixo=!placarFixo;atualizarHUD();};
   $("btn-som").onclick=()=>{mudo=!mudo;$("btn-som").textContent=mudo?"Som: desligado":"Som: ligado";if(!mudo){audio();SONS.pop();}};
@@ -1314,7 +3183,16 @@ function iniciar(){
   requestAnimationFrame(quadro);
   /* gancho de teste (leitura) */
   window.__festa={get fase(){return fase;},get jogadores(){return jogadores;},
-    get eu(){return eu;},iniciarRodada,montarSolo,registrarQueda};
+    get eu(){return eu;},get mg(){return mgAtual;},get rodada(){return rodada;},
+    get portas(){return portas;},get spinners(){return spinners;},
+    get gangorras(){return gangorras;},get esteiras(){return esteiras;},
+    get monstro(){return monstro;},get jangada(){return jangada;},
+    get labirinto(){return labirinto;},get duelo(){return duelo;},
+    iniciarRodada,montarSolo,registrarQueda,marcarPronto,teleportar,
+    definirAgarrar,soltarAgarrar,alturaChao,martelar,atirarDuelo,
+    get camYaw(){return camYaw;},get camPitch(){return camPitch;},
+    get lanterna(){return lanterna;},get estamina(){return estamina;},
+    setCam(yaw,pitch){camYaw=yaw;camPitch=pitch;}};
 }
 addEventListener("error",e=>{console.error(e.message);});
 iniciar();
