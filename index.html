@@ -26,11 +26,13 @@
   #placar .bolinha{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.7)}
   #placar .pts{margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
   #placar .fora{opacity:.45;text-decoration:line-through}
+  #placar .linha.pronto-linha{color:#3ddc84}
+  #placar .linha.espectador-linha{opacity:.55;font-style:italic}
   #topo{position:absolute;top:10px;left:50%;transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
   #fase{font-size:clamp(18px,3.4vw,30px);font-weight:900;letter-spacing:.02em}
   #cronometro{font-size:clamp(15px,2.6vw,22px);font-weight:800;font-variant-numeric:tabular-nums}
   #objetivo{font-size:clamp(13px,2.2vw,17px);font-weight:800;color:#ffd23f}
-  #prontos{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(16,30,54,.68);color:#fff;border-radius:999px;padding:7px 18px;font-weight:900;font-size:17px;display:none;white-space:nowrap}
+  #prontos{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(16,30,54,.78);color:#fff;border:2px solid #3ddc84;border-radius:999px;padding:8px 20px;font-weight:900;font-size:19px;display:none;white-space:nowrap}
   #prontos b{color:#3ddc84}
   #banner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(1);font-size:clamp(34px,8vw,76px);font-weight:900;color:#fff;text-shadow:0 4px 0 #ff5d8f,0 8px 24px rgba(0,0,0,.4);text-align:center;opacity:0;transition:opacity .18s;white-space:nowrap}
   #banner.mostra{opacity:1}
@@ -77,6 +79,15 @@
   .fileira>*{flex:1}
   .fileira input{flex:1.2;text-transform:uppercase;letter-spacing:.2em;text-align:center}
   #btn-solo{width:100%;font-size:20px;padding:15px;margin-top:18px;border-radius:16px}
+  #medalha-info{margin-top:12px;background:#fff7d6;border:2px dashed #ffd23f;border-radius:14px;
+    padding:9px 13px;font-weight:800;font-size:14px;color:#6b5200}
+  #revelacao{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 40%,rgba(120,220,255,.92),rgba(20,40,90,.95));text-align:center;padding:20px}
+  #revelacao.mostra{display:flex}
+  #revelacao .caixa{color:#fff;max-width:520px}
+  #revelacao .gema{font-size:110px;line-height:1;text-shadow:0 10px 34px rgba(0,0,0,.4)}
+  #revelacao h2{font-size:clamp(30px,7vw,52px);margin:8px 0;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+  #revelacao p{font-weight:800;font-size:17px;line-height:1.5}
   #status{margin-top:12px;font-weight:700;font-size:14px;min-height:20px;color:#1c74bd}
   #status.erro{color:#d92b4f}
   .mini-lista{margin-top:16px;border-top:2px dashed #d7e3f2;padding-top:12px}
@@ -98,7 +109,15 @@
   #t-empurrar{right:22px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#ff5d8f;color:#fff;box-shadow:0 4px 0 #c93a68}
   #t-agarrar{right:108px;bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#3ddc84;color:#0b3d22;box-shadow:0 4px 0 #1c9d62}
   #t-lanterna{left:22px;top:150px;width:64px;height:64px;background:#ffd23f;color:#4a3200;box-shadow:0 4px 0 #d9a400}
-  @media (max-width:640px){#placar{min-width:118px;padding:6px 9px}#placar .linha{font-size:12px}#dica{display:none}}
+  @media (max-width:640px){
+    #placar{min-width:118px;padding:6px 9px}#placar .linha{font-size:12px}#dica{display:none}
+    #topo{top:122px;width:94vw}
+    #fase{font-size:17px}#cronometro{font-size:13px}#objetivo{font-size:12px}
+    #prontos{top:216px;font-size:16px;padding:6px 14px}
+    #barras{width:46vw}#recarga{white-space:normal;font-size:11px}
+    #btn-rodada{font-size:16px;padding:11px 18px}
+    #yt-final{width:112px!important;height:63px!important}
+  }
 </style>
 </head>
 <body>
@@ -107,7 +126,7 @@
 <div id="hud" hidden>
   <div id="placar"><h3>Placar</h3><div id="placar-linhas"></div></div>
   <div id="topo"><div id="fase">Ilha do Lobby</div><div id="cronometro"></div><div id="objetivo"></div></div>
-  <div id="prontos">Prontos: <b>0/0</b></div>
+  <div id="prontos">Classificados: <b>0/0</b></div>
   <div id="banner"></div>
   <div id="mira"></div><div id="hitmarker"></div>
   <div id="canto">
@@ -145,6 +164,7 @@
     <input id="nome" type="text" maxlength="14" value="Fernando" autocomplete="off">
     <label>Sua cor</label>
     <div id="cores"></div>
+    <div id="medalha-info"></div>
     <button id="btn-solo" class="btn-pink" type="button">Jogar sozinho (com bots)</button>
     <div class="fileira">
       <button id="btn-criar" class="btn-blue" type="button">Criar sala online</button>
@@ -156,13 +176,21 @@
     <div id="status" role="status"></div>
     <div class="mini-lista">
       <h2>Minigames da festa</h2>
-      <div class="mini"><span>1. Arena Knockback</span><span>jogável</span></div>
-      <div class="mini"><span>2. Corrida de Obstáculos</span><span>jogável</span></div>
-      <div class="mini"><span>3. Caçada no Escuro</span><span>jogável</span></div>
-      <div class="mini"><span>4. Saque Rápido</span><span>jogável</span></div>
-      <div class="mini"><span>5. Ilha em Chamas</span><span>jogável</span></div>
+      <div class="mini"><span>Fase 1: Classificação no Lobby</span><span>metade passa</span></div>
+      <div class="mini"><span>Fase 2: Pista Gigante</span><span>corrida comprida</span></div>
+      <div class="mini"><span>Fase 3: Tiro ao Alvo</span><span>metade passa</span></div>
+      <div class="mini"><span>Fase 4: Duelo Final 1x1</span><span>melhor de 7 rounds</span></div>
     </div>
-    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e <b>TAB</b> mostra o placar. O lobby é um playground estilo Fall Guys: atravesse esteira, barra giratória, portas e gangorra até o portal <b>PRONTO</b> — quando todos atravessarem, a rodada sorteada começa sozinha. Partida de 5 rodadas, um minigame diferente em cada uma.</p>
+    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e <b>TAB</b> mostra o placar. <b>Fase 1</b> é o lobby de classificação, um playground estilo Fall Guys para zoar, bater e empurrar os amigos: atravesse a <b>LINHA DO PRONTO</b> — a faixa quadriculada que corta a ilha inteira — mas corra, só a primeira metade se classifica — e desvie das <b>bombas</b>, elas quebram o chão e quem cai no buraco renasce no início! Quem ficar de fora especta translúcido. <b>Fase 2</b> é a <b>Pista Gigante</b>, uma corrida de obstáculos bem comprida só com os classificados. <b>Fase 3</b> é o <b>Tiro ao Alvo</b>: acerte os alvos com a mira central, o dourado vale mais e combo dá bônus — os 2 melhores passam para a <b>Fase 4</b>, o duelo final 1x1 numa arena caótica — melhor de 7 rounds, e o vencedor é o <b>CAMPEÃO DOS CAMPEÕES</b> e ganha a medalha de ouro junto do nome!</p>
+  </div>
+</div>
+
+<div id="revelacao" role="dialog" aria-label="Medalha especial conquistada">
+  <div class="caixa">
+    <div class="gema">💎</div>
+    <h2>MEDALHA DE DIAMANTE!</h2>
+    <p id="revelacao-texto"></p>
+    <button id="btn-revelacao" class="btn-pink" type="button">Mostrar pra todo mundo!</button>
   </div>
 </div>
 
@@ -171,9 +199,11 @@
 <script>
 "use strict";
 /* ================================================================
-   CHAOTIC PARTY — lobby Fall Guys + 5 minigames no ciclo de rodadas:
-   Arena Knockback, Corrida de Obstáculos, Caçada no Escuro,
-   Saque Rápido e Ilha em Chamas. Obstáculos clássicos (barra
+   CHAOTIC PARTY — partida em fases estilo Fall Guys:
+   Fase 1 classificação no lobby (metade passa), Fase 2 Pista
+   Gigante, Fase 3 Tiro ao Alvo (2 finalistas), Fase 4 duelo
+   final 1x1 pelo título de CAMPEÃO DOS CAMPEÕES e medalha.
+   Obstáculos clássicos (barra
    giratória, gangorra, portas falsas, esteira) vivem no lobby e
    na corrida. Agarrar segurando E vale em tudo.
    Rede: P2P via PeerJS (WebRTC), sala por código, sem IP/porta.
@@ -184,6 +214,9 @@ const $=id=>document.getElementById(id);
 const CORES=[0xff5d8f,0x35a7ff,0xffd23f,0x3ddc84,0xff8a3d,0xb06bff,0x2ee6d6,0xff4d4d];
 const NOMES_BOT=["Zé Bolha","Dona Pipa","Capitão Splash","Tio Gelatina","Lulu Molenga","Beto Boing","Nina Pula-Pula"];
 const MINIGAMES=[
+  {id:"pista",nome:"Pista Gigante",tempo:120,objetivo:"Corrida gigante de obstáculos: chegue em 1º! Cair volta ao checkpoint."},
+  {id:"tiro",nome:"Tiro ao Alvo",tempo:20,objetivo:"3 rounds de tiro: acerte os alvos, dourado vale mais, combo dá bônus!"},
+  {id:"final",nome:"Duelo Final 1x1",tempo:300,objetivo:"Melhor de 7 rounds: zere a vida do rival ou jogue ele pra fora!"},
   {id:"laje",nome:"Arena Knockback",tempo:90,objetivo:"Jogue todo mundo pra fora da plataforma!"},
   {id:"corrida",nome:"Corrida de Obstáculos",tempo:90,objetivo:"Corra até a linha de chegada! Cair volta ao checkpoint."},
   {id:"escuro",nome:"Caçada no Escuro",tempo:90,objetivo:"Pegue 3 baterias e fuja pelo portal. Cuidado com o monstro!"},
@@ -192,7 +225,16 @@ const MINIGAMES=[
 function mgInfo(id){return MINIGAMES.find(m=>m.id===id)||MINIGAMES[0];}
 const ARENA=new THREE.Vector3(0,30,-140);           // centro da laje
 const LOBBY_R=14, ARENA_X=13, ARENA_Z=9;
+/* LINHA DO PRONTO: faixa quadriculada que corta a ilha do lobby de
+   ponta a ponta (z = LINHA_PRONTO_Z). Cruzar para frente (z menor)
+   em QUALQUER ponto da largura — centro, bordas, pulando, voando
+   de empurrão ou arrastado agarrado — marca o jogador como pronto
+   na hora, e pronto não desmarca voltando para trás. */
+const LINHA_PRONTO_Z=-10.8;
 const CORRIDA_X=150, CORRIDA_Y=6;                   // pista da corrida (corre p/ -Z)
+const PISTA_X=260, PISTA_Y=8;                       // Pista Gigante (bem mais comprida, corre p/ -Z)
+const TIRO={x:-260,z:0,y:2};                        // estande do Tiro ao Alvo (Fase 3)
+const FINAL={x:0,z:270,y:6};                        // arena caótica do duelo final (Fase 4)
 const LAB={x:-150,z:0,cel:4,n:11};                  // labirinto da Caçada
 const DUELO={x:-150,z:-140};                        // rua de velho oeste
 const JANGADA={x:0,z:150,y:1.1,n:7,tile:2.5};       // ilha de madeira
@@ -216,10 +258,11 @@ let estamina=100, cansado=false, semCorrerT=0, tabSegurado=false, placarFixo=fal
 let rampas=[], trampolins=[];
 /* minigame atual e sistemas novos */
 let mgAtual=null;                    // id do minigame da rodada
-let ordemMinigames=[];               // baralho sorteado da partida (5 rodadas)
+let ordemMinigames=[];               // legado: fluxo atual é Fase 1 -> 2 -> 3 -> final
 let plataformas=[];                  // chãos retangulares {x0,x1,z0,z1,y}
 let spinners=[], gangorras=[], portas=[], esteiras=[];
-let prontoT=0;                       // contagem p/ começar quando todos prontos
+let prontoT=0;                       // contagem p/ começar quando as vagas enchem
+let linhaProntoBrilho=null;          // material pulsante das bordas da linha
 let lanterna={ligada:true,bateria:100,spot:null,ponto:null};
 let luzes={hemi:null,sol:null};
 let monstro=null;                    // {pos,vel,yaw,visual,alvo,caminho,...}
@@ -227,6 +270,9 @@ let labirinto={paredes:[],grupo:null,seed:0,portal:null,baterias:[]};
 let duelo={estado:"espera",t:0,sinalEm:0};
 let jangada={tiles:[],meteoros:[],proximoMeteoro:0};
 let chegadaOrdem=[], escuroOrdem=[];
+let alvosTiro=[], proximoAlvoId=1, spawnAlvoT=0;   // alvos da Fase 3
+let roundTiro=1;                                  // Fase 3: 3 rounds, pontos somados
+let finalTiles=[], finalTileT=0, confeteT=0;       // plataformas da Fase 4
 const SENS_MOUSE_X=0.0026, SENS_MOUSE_Y=0.0022;
 let capturaBloqueada=false, ultimoGesto=0, ultimoMouseX=null, ultimoMouseY=null, capturaPedidaAte=0;
 
@@ -273,8 +319,208 @@ const SONS={
   meteoro(){tom(1400,300,0.8,"sine",0.10);},
   explosao(){ruido(0.5,0.38,260); tom(140,40,0.5,"triangle",0.30);},
   martelo(){tom(700,500,0.07,"square",0.14); ruido(0.06,0.12,2000);},
-  pronto(){tom(880,1319,0.2,"triangle",0.20);}
+  pronto(){tom(880,1319,0.2,"triangle",0.20);},
+  fanfarra(){[523,659,784,1046,784,1046,1319,1568].forEach((f,i)=>tom(f,f,0.34,"square",0.16,i*0.16));
+    [262,330,392,523].forEach((f,i)=>tom(f,f,0.5,"triangle",0.18,i*0.16));}
 };
+
+/* ---------------- trilha sonora por fase (sintetizada, em loop) ----------------
+   Cada fase tem seu tema: lobby alegre e leve, Fase 2 corrida
+   animada, Fase 3 tensão de mira, Fase 4 batalha épica original
+   (reserva se o player oficial do YouTube não tocar). Transições
+   com crossfade e volume equilibrado abaixo dos efeitos. */
+const TEMAS={
+  lobby:{bpm:112,onda:"triangle",vol:0.055,pad:0.020,
+    acordes:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
+    melodia:[72,0,76,79,76,0,72,0,69,0,72,76,72,0,0,0,
+             77,0,76,72,74,0,71,74,79,0,76,74,72,0,0,0],
+    baixo:[48,55,57,55]},
+  pista:{bpm:142,onda:"square",vol:0.040,pad:0.014,
+    acordes:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
+    melodia:[69,72,76,72,81,76,72,76,77,72,69,72,76,72,69,0,
+             72,76,79,76,84,79,76,79,83,79,74,71,74,79,76,0],
+    baixo:[45,53,48,55]},
+  tiro:{bpm:94,onda:"sine",vol:0.060,pad:0.026,
+    acordes:[[50,53,57],[46,50,53],[53,57,60],[45,49,52]],
+    melodia:[74,0,0,72,0,0,69,0,70,0,0,69,0,0,65,0,
+             69,0,0,72,0,0,74,0,73,0,0,69,0,0,0,0],
+    baixo:[38,34,41,33]},
+  final:{bpm:132,onda:"sawtooth",vol:0.042,pad:0.030,
+    acordes:[[50,53,57],[46,50,53],[53,57,60],[45,49,52]],
+    melodia:[74,74,0,77,74,0,72,74,70,70,0,74,70,0,69,70,
+             72,72,0,77,81,0,79,77,76,73,0,76,73,0,74,0],
+    baixo:[38,34,41,33]}
+};
+let musicaTema=null,musicaGain=null,musicaTimer=null;
+let musicaPasso=0,musicaProximaNota=0,musicaCheckT=0;
+let ytPlayer=null,ytTocando=false,ytFalhou=false,ytTimeout=null;
+let ytTempoAtual=0,ytVolumeAtual=50;
+/* "Elden Ring Main Theme (The Final Battle) | EPIC VERSION"
+   (Samuel Kim Music, 5:34): janelas de clímax do tema principal
+   para a automação de volume — 50% no calmo, 100% no pico */
+const YT_CLIMAX=[[48,95],[125,175],[215,275],[300,334]];
+function freqMidi(m){return 440*Math.pow(2,(m-69)/12);}
+function notaMusica(midi,quando,dur,tipo,vol){
+  const ac=audioCtx; if(!ac||!musicaGain)return;
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=tipo; o.frequency.value=freqMidi(midi);
+  g.gain.setValueAtTime(0.0001,quando);
+  g.gain.exponentialRampToValueAtTime(vol,quando+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,quando+dur);
+  o.connect(g).connect(musicaGain);
+  o.start(quando); o.stop(quando+dur+0.05);
+}
+function agendarPasso(passo,quando){
+  const tema=TEMAS[musicaTema]; if(!tema)return;
+  const passoDur=60/tema.bpm/2;
+  const compasso=Math.floor(passo/8)%4;
+  const acorde=tema.acordes[compasso];
+  if(passo%8===0)acorde.forEach(m=>notaMusica(m,quando,passoDur*8,"triangle",tema.pad));
+  const mel=tema.melodia[passo%32];
+  if(mel)notaMusica(mel,quando,passoDur*1.7,tema.onda,tema.vol);
+  if(passo%2===0)notaMusica(tema.baixo[compasso]+(passo%8===4?7:0),quando,passoDur*1.6,"triangle",0.075);
+  if(musicaTema==="pista"||musicaTema==="final"){
+    if(passo%4===0)notaMusica(36,quando,0.16,"sine",0.16);          // bumbo
+    if(passo%4===2)ruido(0.05,0.045,5200,Math.max(0,quando-audioCtx.currentTime)); // caixa/hat
+  }else if(passo%4===2){
+    ruido(0.04,0.022,6400,Math.max(0,quando-audioCtx.currentTime));  // shaker leve
+  }
+}
+function temaDesejado(){
+  if(fase==="menu"||fase==="lobby")return "lobby";
+  if(mgAtual==="tiro")return "tiro";
+  if(mgAtual==="final")return "final";
+  return "pista";
+}
+function ehMatchPoint(){
+  return mgAtual==="final"&&participantesRodada().some(j=>j.quedas>=3);
+}
+function volumeAlvoFinal(){
+  if(ehMatchPoint())return 100;
+  if(ytTocando)return YT_CLIMAX.some(j=>ytTempoAtual>=j[0]&&ytTempoAtual<=j[1])?100:50;
+  return musicaPasso>=16?100:50;   // refrão da trilha de reserva (2ª metade do loop)
+}
+function ganhoAlvoMusica(){
+  if(mudo||(musicaTema==="final"&&ytTocando))return 0;
+  return musicaTema==="final"?volumeAlvoFinal()/100:1;
+}
+function atualizarMusica(){
+  const ac=audioCtx; if(!ac)return;
+  if(!musicaGain){
+    musicaGain=ac.createGain();
+    musicaGain.gain.value=0;
+    musicaGain.connect(ac.destination);
+  }
+  const desejado=temaDesejado();
+  const ytNoAr=desejado==="final"&&ytTocando;
+  if(desejado!==musicaTema){
+    musicaTema=desejado;
+    musicaPasso=0;
+    musicaProximaNota=Math.max(musicaProximaNota,ac.currentTime+0.06);
+    /* crossfade suave entre fases */
+    musicaGain.gain.cancelScheduledValues(ac.currentTime);
+    musicaGain.gain.setTargetAtTime(0.25,ac.currentTime,0.18);
+    musicaGain.gain.setTargetAtTime(ganhoAlvoMusica(),ac.currentTime+0.45,0.35);
+  }else{
+    musicaGain.gain.setTargetAtTime(ganhoAlvoMusica(),ac.currentTime,0.45);
+  }
+  /* automação de volume do player oficial: 50% -> 100% suave */
+  if(ytTocando&&!mudo){
+    const alvo=volumeAlvoFinal();
+    const novo=ytVolumeAtual+Math.max(-9,Math.min(9,alvo-ytVolumeAtual));
+    if(Math.abs(novo-ytVolumeAtual)>0.5){
+      ytVolumeAtual=novo;
+      comandoYoutube("setVolume",[Math.round(ytVolumeAtual)]);
+    }
+  }
+  if(!musicaTimer){
+    musicaProximaNota=ac.currentTime+0.08;
+    musicaTimer=setInterval(()=>{
+      if(!audioCtx||!musicaTema)return;
+      const passoDur=60/TEMAS[musicaTema].bpm/2;
+      while(musicaProximaNota<audioCtx.currentTime+0.28){
+        if(!mudo&&!(musicaTema==="final"&&ytTocando))
+          agendarPasso(musicaPasso,musicaProximaNota);
+        musicaPasso=(musicaPasso+1)%32;
+        musicaProximaNota+=passoDur;
+      }
+    },90);
+  }
+  gerenciarYoutubeFinal(desejado);
+  if(ytPlayer&&ytPlayer.contentWindow){
+    try{ytPlayer.contentWindow.postMessage(JSON.stringify(
+      {event:"listening",id:"yt-final"}),"https://www.youtube.com");}catch(e){}
+  }
+}
+/* ---- Fase 4: player oficial incorporado do YouTube ----
+   Pequeno, sem roubar foco nem Pointer Lock. Se incorporação/
+   autoplay falhar, cai para a trilha épica sintetizada acima.
+   Nunca baixa nem extrai o áudio: só o embed oficial. */
+function comandoYoutube(func,args){
+  if(!ytPlayer||!ytPlayer.contentWindow)return;
+  try{ytPlayer.contentWindow.postMessage(JSON.stringify(
+    {event:"command",func:func,args:args||[]}),"https://www.youtube.com");}catch(e){}
+}
+function pararYoutubeFinal(){
+  if(ytTimeout){clearTimeout(ytTimeout);ytTimeout=null;}
+  if(ytPlayer){try{ytPlayer.src="about:blank";}catch(e){} ytPlayer.remove(); ytPlayer=null;}
+  ytTocando=false;
+}
+function falharYoutubeFinal(){
+  ytFalhou=true;
+  pararYoutubeFinal();
+  if(musicaGain&&audioCtx)
+    musicaGain.gain.setTargetAtTime(ganhoAlvoMusica(),audioCtx.currentTime,0.3);
+}
+function gerenciarYoutubeFinal(desejado){
+  if(desejado!=="final"){
+    if(ytPlayer)pararYoutubeFinal();
+    ytFalhou=false;
+    return;
+  }
+  if(ytPlayer||ytFalhou)return;
+  const iframe=document.createElement("iframe");
+  iframe.id="yt-final";
+  iframe.title="Trilha da batalha final";
+  iframe.setAttribute("aria-hidden","true");
+  iframe.tabIndex=-1;
+  iframe.allow="autoplay; encrypted-media";
+  iframe.style.cssText="position:fixed;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));"+
+    "width:168px;height:95px;border:2px solid rgba(255,255,255,.7);border-radius:12px;"+
+    "z-index:4;pointer-events:none;opacity:.92;background:#000";
+  iframe.src="https://www.youtube.com/embed/N2p_JFF4lR0?autoplay=1&mute="+(mudo?1:0)+
+    "&controls=0&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=N2p_JFF4lR0";
+  document.body.appendChild(iframe);
+  ytPlayer=iframe;
+  ytTempoAtual=0; ytVolumeAtual=50;
+  iframe.addEventListener("load",()=>{
+    try{iframe.contentWindow.postMessage(JSON.stringify(
+      {event:"listening",id:"yt-final"}),"https://www.youtube.com");}catch(e){}
+  });
+  if(document.activeElement&&document.activeElement!==document.body)
+    document.activeElement.blur();
+  /* sem sinal de reprodução em 7s = autoplay/embed bloqueado: reserva */
+  ytTimeout=setTimeout(()=>{if(ytPlayer&&!ytTocando)falharYoutubeFinal();},7000);
+}
+addEventListener("message",e=>{
+  if(!ytPlayer||e.origin!=="https://www.youtube.com")return;
+  let dados=null;
+  try{dados=typeof e.data==="string"?JSON.parse(e.data):e.data;}catch(err){return;}
+  if(!dados)return;
+  if(dados.event==="onError"){falharYoutubeFinal();return;}
+  if(dados.info&&typeof dados.info.currentTime==="number")
+    ytTempoAtual=dados.info.currentTime;
+  const estado=dados.info&&dados.info.playerState;
+  if(dados.event==="infoDelivery"&&estado===1&&!ytTocando){
+    ytTocando=true;
+    if(ytTimeout){clearTimeout(ytTimeout);ytTimeout=null;}
+    ytVolumeAtual=50;
+    comandoYoutube("setVolume",[50]);
+    if(mudo)comandoYoutube("mute");
+    if(musicaGain&&audioCtx)
+      musicaGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.4);
+  }
+});
 /* ---------------- cena / mundo ---------------- */
 function mat(cor,rough){return new THREE.MeshStandardMaterial({color:cor,roughness:rough==null?0.75:rough,metalness:0,flatShading:true});}
 function caixaMesh(w,h,d,cor,x,y,z,grupo,colide){
@@ -283,6 +529,195 @@ function caixaMesh(w,h,d,cor,x,y,z,grupo,colide){
   if(colide)caixas.push({min:new THREE.Vector3(x-w/2,y-h/2,z-d/2),max:new THREE.Vector3(x+w/2,y+h/2,z+d/2)});
   return m;
 }
+
+/* ================= chão quebrável + bombas do lobby (Fase 1) =================
+   O chão da ilha é feito de blocos. Bombas caem com sombra/alerta,
+   explodem abrindo buracos reais (sem colisão): quem pisar ou for
+   jogado no buraco cai e renasce no início, perdendo o progresso.
+   Blocos regeneram em alguns segundos. Linha de classificação e
+   área de renascimento são protegidas: sempre há caminho até a linha.
+   Anfitrião sorteia/sincroniza bombas, buracos e regeneração. */
+let blocosLobby=[], bombasLobby=[], proximaBombaId=1, bombaT=3.5;
+function montarChaoLobby(){
+  blocosLobby=[];
+  let id=0;
+  for(let gx=-6;gx<=6;gx++)for(let gz=-6;gz<=6;gz++){
+    const x=gx*2, z=gz*2;
+    if(Math.hypot(x,z)>12.2)continue;
+    const protegido=(z<=-9||z>=10);   // linha do pronto + renascimento
+    const cor=((gx+gz)%2===0)?0x58c94e:0x4cb944;
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(1.94,0.35,1.94),mat(cor,0.8));
+    mesh.position.set(x,0.05,z);
+    mesh.receiveShadow=true; mesh.castShadow=false;
+    cena.add(mesh);
+    blocosLobby.push({id:id++,x:x,z:z,ativo:true,protegido:protegido,regenT:0,mesh:mesh});
+  }
+  /* fundo escuro da ilha, visível pelos buracos */
+  const fundo=new THREE.Mesh(new THREE.CircleGeometry(LOBBY_R-1.4,26),
+    new THREE.MeshBasicMaterial({color:0x14324a}));
+  fundo.rotation.x=-Math.PI/2; fundo.position.y=-1.6; cena.add(fundo);
+}
+function blocoLobbyEm(x,z){
+  const gx=Math.round(x/2), gz=Math.round(z/2);
+  return blocosLobby.find(b=>b.x===gx*2&&b.z===gz*2)||null;
+}
+function chaoLobbyEm(p){
+  if(Math.hypot(p.x,p.z)>=LOBBY_R)return -Infinity;
+  if(p.z<=-9||p.z>=10)return 0.22;              // faixas protegidas
+  const bloco=blocoLobbyEm(p.x,p.z);
+  if(!bloco)return 0.22;                        // borda de areia da ilha
+  return bloco.ativo?0.22:-Infinity;            // buraco: sem chão!
+}
+function definirBlocoLobby(bloco,ativo){
+  bloco.ativo=ativo;
+  bloco.mesh.visible=ativo;
+  if(!ativo)bloco.regenT=9;
+}
+function sincronizarBuracos(mascara){
+  blocosLobby.forEach((b,i)=>{
+    const ativo=mascara[i]!=="0";
+    if(b.ativo!==ativo)definirBlocoLobby(b,ativo);
+  });
+}
+function criarBombaVisual(bomba){
+  const g=new THREE.Group();
+  const corpo=new THREE.Mesh(new THREE.SphereGeometry(0.55,14,11),mat(0x20304a,0.35));
+  corpo.castShadow=true; g.add(corpo);
+  const pavio=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.5,6),mat(0xff8a3d,0.5));
+  pavio.position.y=0.62; pavio.rotation.z=0.5; g.add(pavio);
+  const faisca=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,7),
+    new THREE.MeshBasicMaterial({color:0xffd23f}));
+  faisca.position.set(0.16,0.86,0); g.add(faisca);
+  g.position.set(bomba.x,bomba.y,bomba.z);
+  cena.add(g);
+  bomba.mesh=g;
+  /* sombra/alerta no chão: anel vermelho + disco que cresce */
+  const anel=new THREE.Mesh(new THREE.RingGeometry(2.15,2.55,30),
+    new THREE.MeshBasicMaterial({color:0xff4d4d,transparent:true,opacity:0.9,side:THREE.DoubleSide}));
+  anel.rotation.x=-Math.PI/2; anel.position.set(bomba.x,0.3,bomba.z);
+  cena.add(anel);
+  const sombra=new THREE.Mesh(new THREE.CircleGeometry(1,24),
+    new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.4}));
+  sombra.rotation.x=-Math.PI/2; sombra.position.set(bomba.x,0.29,bomba.z);
+  cena.add(sombra);
+  bomba.anel=anel; bomba.sombra=sombra;
+}
+function removerBombaVisual(bomba){
+  if(bomba.mesh)cena.remove(bomba.mesh);
+  if(bomba.anel)cena.remove(bomba.anel);
+  if(bomba.sombra)cena.remove(bomba.sombra);
+}
+function lancarBomba(x,z){
+  const bomba={id:proximaBombaId++,x:x,z:z,y:17,vel:0,mesh:null,anel:null,sombra:null};
+  bombasLobby.push(bomba);
+  criarBombaVisual(bomba);
+  if(eu&&Math.hypot(eu.pos.x-x,eu.pos.z-z)<24)SONS.meteoro();
+  return bomba;
+}
+function explodirBomba(bomba){
+  removerBombaVisual(bomba);
+  bombasLobby=bombasLobby.filter(b=>b!==bomba);
+  respingos(new THREE.Vector3(bomba.x,0.7,bomba.z),0xff8a3d,30,6);
+  respingos(new THREE.Vector3(bomba.x,0.7,bomba.z),0x20304a,18,4.5);
+  respingos(new THREE.Vector3(bomba.x,0.7,bomba.z),0xffd23f,16,5);
+  if(eu&&Math.hypot(eu.pos.x-bomba.x,eu.pos.z-bomba.z)<28)SONS.explosao();
+  /* destrói os blocos ao redor (nunca os protegidos) */
+  const destruidos=[];
+  for(const bloco of blocosLobby){
+    if(bloco.ativo&&!bloco.protegido&&
+       Math.hypot(bloco.x-bomba.x,bloco.z-bomba.z)<2.7){
+      definirBlocoLobby(bloco,false);
+      destruidos.push(bloco.id);
+    }
+  }
+  if(souAnfitriao){
+    /* empurra quem estiver perto — pode jogar no buraco! */
+    for(const j of jogadores){
+      if(!j.vivo||j.tipo==="remoto")continue;
+      const dx=j.pos.x-bomba.x,dz=j.pos.z-bomba.z;
+      const d=Math.hypot(dx,dz);
+      if(d<4.6&&j.pos.y<3){
+        const dir=new THREE.Vector3(d>0.1?dx/d:1,0,d>0.1?dz/d:0);
+        aplicarKnock(j,dir,11-d*1.2,6.5,null);
+      }
+    }
+    for(const j of jogadores){
+      if(j.tipo!=="remoto"||!j.vivo)continue;
+      const dx=j.pos.x-bomba.x,dz=j.pos.z-bomba.z;
+      const d=Math.hypot(dx,dz);
+      if(d<4.6&&j.pos.y<3)
+        enviarPara(j.id,{t:"knock",dir:[d>0.1?dx/d:1,0,d>0.1?dz/d:0],f:11-d*1.2,s:6.5});
+    }
+    if(online)transmitir({t:"bombaExplodiu",id:bomba.id,x:bomba.x,z:bomba.z,blocos:destruidos});
+  }
+  if(eu&&Math.hypot(eu.pos.x-bomba.x,eu.pos.z-bomba.z)<5)
+    avisar("💣 A bomba abriu um buraco no chão! Cuidado pra não cair!");
+  atualizarHUD();
+}
+function atualizarBombas(dt){
+  /* bombas caindo (visual igual em todas as telas) */
+  for(const bomba of [...bombasLobby]){
+    bomba.vel+=17*dt;
+    bomba.y-=bomba.vel*dt;
+    if(bomba.mesh){
+      bomba.mesh.position.y=bomba.y;
+      bomba.mesh.rotation.z+=dt*3;
+    }
+    const altura=Math.max(0,bomba.y);
+    if(bomba.sombra){
+      const escala=THREE.MathUtils.clamp(2.6-altura*0.11,0.5,2.6);
+      bomba.sombra.scale.set(escala,escala,1);
+      bomba.sombra.material.opacity=THREE.MathUtils.clamp(0.65-altura*0.025,0.15,0.65);
+    }
+    if(bomba.anel)bomba.anel.material.opacity=0.55+0.4*Math.sin(tempoGlobal*14);
+    if(bomba.y<=0.55){
+      if(souAnfitriao)explodirBomba(bomba);
+      else{removerBombaVisual(bomba);bombasLobby=bombasLobby.filter(b=>b!==bomba);}
+    }
+  }
+  if(!souAnfitriao||fase!=="lobby")return;
+  /* regeneração dos blocos destruídos */
+  const regenerados=[];
+  for(const bloco of blocosLobby){
+    if(!bloco.ativo){
+      bloco.regenT-=dt;
+      if(bloco.regenT<=0){definirBlocoLobby(bloco,true);regenerados.push(bloco.id);
+        respingos(new THREE.Vector3(bloco.x,0.5,bloco.z),0x58c94e,6,2);}
+    }
+  }
+  if(regenerados.length&&online)transmitir({t:"blocosRegeneraram",blocos:regenerados});
+  /* próxima bomba: periódica, sem destruir a ilha inteira */
+  bombaT-=dt;
+  if(bombaT<=0){
+    bombaT=4.2+Math.random()*3.2;
+    const destruidos=blocosLobby.filter(b=>!b.ativo).length;
+    if(destruidos<blocosLobby.length*0.32){
+      let x=0,z=0,tentativas=0;
+      do{
+        const a=Math.random()*Math.PI*2, r=Math.sqrt(Math.random())*10;
+        x=Math.cos(a)*r; z=Math.sin(a)*r; tentativas++;
+      }while((z<=-8.5||z>=9)&&tentativas<12);
+      z=THREE.MathUtils.clamp(z,-8,8.5);
+      const bomba=lancarBomba(x,z);
+      if(online)transmitir({t:"bomba",id:bomba.id,x:x,z:z});
+    }
+  }
+}
+function desviarBuracos(j,entrada){
+  /* bots desviam dos buracos à frente (nem sempre: caos é caos) */
+  if(j.tipo!=="bot"||fase!=="lobby")return entrada;
+  const frenteX=j.pos.x+entrada.x*1.9, frenteZ=j.pos.z+entrada.z*1.9;
+  if(frenteZ<=-9||frenteZ>=10)return entrada;
+  const bloco=blocoLobbyEm(frenteX,frenteZ);
+  if(bloco&&!bloco.ativo&&Math.random()<0.85){
+    const lado=(j.id.charCodeAt(1)%2)?1:-1;
+    return {x:entrada.x+(-entrada.z)*lado*1.4,
+            z:entrada.z+(entrada.x)*lado*1.4,
+            pular:entrada.pular||j.noChao,velocidade:entrada.velocidade};
+  }
+  return entrada;
+}
+
 function montarMundo(){
   cena=new THREE.Scene();
   cena.background=new THREE.Color(0x7ed6ff);
@@ -309,9 +744,8 @@ function montarMundo(){
 
   /* ---- ilha do lobby ---- */
   const ilha=new THREE.Mesh(new THREE.CylinderGeometry(LOBBY_R,LOBBY_R-3.5,3.4,26),mat(0xf2d38a));
-  ilha.position.y=-1.7; ilha.receiveShadow=true; cena.add(ilha);
-  const grama=new THREE.Mesh(new THREE.CylinderGeometry(LOBBY_R-1.6,LOBBY_R-1.6,0.35,26),mat(0x58c94e));
-  grama.position.y=0.05; grama.receiveShadow=true; cena.add(grama);
+  ilha.position.y=-2.3; ilha.receiveShadow=true; cena.add(ilha);
+  montarChaoLobby();   // chão de blocos quebráveis (bombas abrem buracos!)
   /* palmeiras e caixas de treino nas laterais (percurso livre no meio) */
   [[-9.5,-7],[9.5,-6],[-8,10],[8.5,9.5],[-11,3],[11,4]].forEach(p=>palmeira(p[0],p[1]));
   caixaMesh(2,2,2,0xff8a3d,-7,1.22,6,cena,true);
@@ -323,14 +757,16 @@ function montarMundo(){
   caixaMesh(4.6,0.55,4.6,0xff5d8f,11.5,2.6,2.5,cena,true);
   criarTrampolim(-8.6,0.22,2.5,15.5);
   criarTrampolim(8.6,0.22,2.5,15.5);
-  /* ===== percurso Fall Guys do lobby: sul -> portal PRONTO no norte =====
+  /* ===== percurso Fall Guys do lobby: sul -> LINHA DO PRONTO no norte =====
      esteira (empurra p/ frente) -> barra giratória -> 3 portas ->
-     gangorra -> portal quadriculado. Atravessar = estou pronto! */
+     gangorra -> linha quadriculada de ponta a ponta da ilha.
+     Cruzar a linha para frente em qualquer ponto = estou pronto!
+     (dá pra zoar, bater e empurrar no lobby o quanto quiser antes) */
   criarEsteira(0,0.22,8.6,5,4.6,0,-1,4.6,0x35a7ff);
   criarSpinner(0,0.22,3.4,9.5,1.55,0xff5d8f);
   criarPortas(0,0.22,-1.8,"lobby");
   criarGangorra(0,0.22,-6.9,4.6,7,0xffd23f);
-  criarPortalPronto(0,0.22,-11.2);
+  criarPortalPronto(0,0.22,LINHA_PRONTO_Z);
   const letreiro=placa("ILHA DO LOBBY",0xff5d8f);
   letreiro.scale.set(0.66,0.9,1); letreiro.position.set(-10.6,4.4,9.5);
   letreiro.rotation.y=0.7; cena.add(letreiro);
@@ -376,6 +812,9 @@ function montarMundo(){
     n.position.set(-90+((i*47)%180),34+((i*31)%22),-190+((i*61)%220));
     n.userData.nuvem=0.4+((i*13)%10)/14; cena.add(n); nuvens.push(n);}
   montarCorrida();
+  montarPista();
+  montarTiro();
+  montarFinal();
   montarLabirintoBase();
   montarDuelo();
   montarJangada();
@@ -490,7 +929,7 @@ function criarPortas(cx,y,cz,grupoNome){
   return lista;
 }
 function sortearPortasFalsas(){
-  ["lobby","corrida"].forEach(nome=>{
+  ["lobby","corrida","pista1","pista2"].forEach(nome=>{
     const lista=portas.filter(p=>p.grupo===nome);
     const falsa=Math.floor(Math.random()*lista.length);
     lista.forEach((p,i)=>{p.falsa=(i===falsa);consertarPorta(p);});
@@ -510,23 +949,49 @@ function quebrarPorta(p,autor){
   if(autor&&autor.tipo==="bot")autor.ia.portaTentada=-1;
 }
 function criarPortalPronto(x,y,z){
+  /* LINHA DO PRONTO de ponta a ponta: faixa quadriculada atravessando
+     a largura inteira da ilha nessa altura (corda da ilha em
+     z=LINHA_PRONTO_Z tem ~17,8 de largura), bordas verdes pulsantes
+     e portal por cima. Não é um pontinho no meio: cruzou em qualquer
+     lugar da faixa, está pronto. */
   const grupo=new THREE.Group(); grupo.position.set(x,y,z); cena.add(grupo);
-  const quad=texturaQuadriculada();
-  const faixa=new THREE.Mesh(new THREE.PlaneGeometry(5.6,1.6),
-    new THREE.MeshStandardMaterial({map:quad,roughness:0.6}));
-  faixa.rotation.x=-Math.PI/2; faixa.position.y=0.04; faixa.receiveShadow=true; grupo.add(faixa);
+  const LARGURA=17.8;
+  const quadFaixa=texturaQuadriculada();
+  quadFaixa.repeat.set(11,1.2);
+  const faixa=new THREE.Mesh(new THREE.BoxGeometry(LARGURA,0.14,1.9),
+    new THREE.MeshStandardMaterial({map:quadFaixa,roughness:0.6}));
+  faixa.position.y=0.05; faixa.receiveShadow=true; grupo.add(faixa);
+  /* bordas verdes brilhantes dos dois lados da faixa (pulsam) */
+  linhaProntoBrilho=new THREE.MeshBasicMaterial({color:0x3ddc84,transparent:true,opacity:0.95});
   [-1,1].forEach(lado=>{
-    const pilar=new THREE.Mesh(new THREE.BoxGeometry(0.8,4.4,0.8),
-      new THREE.MeshStandardMaterial({map:quad,roughness:0.55}));
-    pilar.position.set(lado*2.8,2.2,0); pilar.castShadow=true; grupo.add(pilar);
-    const bola=new THREE.Mesh(new THREE.SphereGeometry(0.55,12,10),mat(lado<0?0xff5d8f:0x35a7ff,0.4));
-    bola.position.set(lado*2.8,4.75,0); grupo.add(bola);
+    const borda=new THREE.Mesh(new THREE.BoxGeometry(LARGURA,0.16,0.3),linhaProntoBrilho);
+    borda.position.set(0,0.07,lado*1.08); grupo.add(borda);
   });
-  const viga=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.8,0.8),
-    new THREE.MeshStandardMaterial({map:quad,roughness:0.55}));
-  viga.position.y=4.4; viga.castShadow=true; grupo.add(viga);
+  /* setas verdes no chão apontando para frente, ao longo da linha */
+  for(let i=-3;i<=3;i++){
+    const seta=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.95,4),
+      new THREE.MeshBasicMaterial({color:0x1c9d62}));
+    seta.rotation.x=-Math.PI/2;   /* ponta para -Z: para frente */
+    seta.scale.z=0.18;
+    seta.position.set(i*2.45,0.16,1.75); grupo.add(seta);
+  }
+  const quad=texturaQuadriculada();
+  [-1,1].forEach(lado=>{
+    const pilar=new THREE.Mesh(new THREE.BoxGeometry(0.9,5.4,0.9),
+      new THREE.MeshStandardMaterial({map:quad,roughness:0.55}));
+    pilar.position.set(lado*(LARGURA/2+0.25),2.3,0); pilar.castShadow=true; grupo.add(pilar);
+    const bola=new THREE.Mesh(new THREE.SphereGeometry(0.62,12,10),mat(lado<0?0xff5d8f:0x35a7ff,0.4));
+    bola.position.set(lado*(LARGURA/2+0.25),5.35,0); grupo.add(bola);
+  });
+  const quadViga=texturaQuadriculada();
+  quadViga.repeat.set(10,1);
+  const viga=new THREE.Mesh(new THREE.BoxGeometry(LARGURA+1.4,0.85,0.85),
+    new THREE.MeshStandardMaterial({map:quadViga,roughness:0.55}));
+  viga.position.y=4.85; viga.castShadow=true; grupo.add(viga);
   const placaPronto=placa("PRONTO!",0x1c9d62);
-  placaPronto.scale.set(0.62,0.95,1); placaPronto.position.y=3.35; grupo.add(placaPronto);
+  placaPronto.scale.set(0.62,0.95,1); placaPronto.position.y=3.7; grupo.add(placaPronto);
+  const placaLinha=placa("LINHA DO PRONTO — ATRAVESSE!",0x1c9d62);
+  placaLinha.scale.set(0.85,0.8,1); placaLinha.position.set(0,5.95,0); grupo.add(placaLinha);
   return grupo;
 }
 function plataformaRet(x0,x1,z0,z1,y,cor,espessura){
@@ -593,6 +1058,496 @@ function montarCorrida(){
     b.userData.yBase=b.position.y;
     cena.add(b); baloes.push(b);
   }
+}
+
+/* ================= Pista Gigante (Fase 2 da 1ª rodada) =================
+   Corrida Fall Guys bem comprida: ~230 de pista (a Corrida de
+   Obstáculos tem ~100), trechos encadeados combinando esteiras,
+   barras giratórias, portas falsas, gangorras, trampolins,
+   plataformas suspensas e reta final com empurrão/agarrão.
+   Checkpoints invisíveis: cair volta ao último. */
+const CHECKPOINTS_PISTA=[
+  {z:124,pos:[PISTA_X,116,PISTA_Y]},
+  {z:102,pos:[PISTA_X,98,PISTA_Y]},
+  {z:82,pos:[PISTA_X,78,PISTA_Y]},
+  {z:62,pos:[PISTA_X,58,PISTA_Y]},
+  {z:42,pos:[PISTA_X,38,PISTA_Y]},
+  {z:22,pos:[PISTA_X,18,PISTA_Y]},
+  {z:2,pos:[PISTA_X-2,-2,PISTA_Y+0.6]},
+  {z:-38,pos:[PISTA_X,-42,PISTA_Y]},
+  {z:-58,pos:[PISTA_X,-62,PISTA_Y]},
+  {z:-78,pos:[PISTA_X,-82,PISTA_Y]},
+  {z:-102,pos:[PISTA_X,-106,PISTA_Y]}];
+const CHEGADA_PISTA_Z=-112;
+function montarPista(){
+  const X=PISTA_X,Y=PISTA_Y;
+  const trechos=[
+    [102,124,0xff8a3d],        // largada
+    [82,102,0x58c94e],         // esteiras a favor
+    [62,82,0xffd23f],          // barra giratória
+    [42,62,0x35a7ff],          // portas falsas (1ª fileira)
+    [22,42,0xb06bff],          // gangorras
+    [14,22,0xff5d8f],          // antes dos trampolins
+    [2,8,0xff5d8f],            // pouso dos trampolins
+    [-58,-38,0xff4d4d],        // esteira contra + barra
+    [-78,-58,0x35a7ff],        // portas (2ª fileira) + gangorra
+    [-102,-78,0xffd23f],       // reta final (empurrão/agarrão liberados)
+    [-122,-102,0x3ddc84]];     // chegada
+  trechos.forEach(f=>{
+    plataformaRet(X-6.5,X+6.5,f[0],f[1],Y,f[2],1.6);
+    caixaMesh(0.35,0.5,f[1]-f[0],0xffffff,X-6.5,Y+0.25,(f[0]+f[1])/2,cena,false);
+    caixaMesh(0.35,0.5,f[1]-f[0],0xffffff,X+6.5,Y+0.25,(f[0]+f[1])/2,cena,false);
+  });
+  /* plataformas suspensas em zigue-zague (vão entre elas: pule!) */
+  plataformaRet(X-5.5,X+1.5,-6,2,Y+0.6,0x2ee6d6,1.1);
+  plataformaRet(X-1.5,X+5.5,-14,-8,Y+1.2,0xff8a3d,1.1);
+  plataformaRet(X-5,X+1,-22,-16,Y+1.8,0xff5d8f,1.1);
+  plataformaRet(X-1,X+5,-30,-24,Y+1.2,0xffd23f,1.1);
+  plataformaRet(X-4,X+4,-38,-32,Y+0.6,0x58c94e,1.1);
+  /* plataforma flutuante sobre o vão dos trampolins */
+  plataformaRet(X-2.5,X+2.5,8,14,Y+1.4,0xffffff,0.9);
+  /* obstáculos encadeados */
+  criarEsteira(X-3.2,Y,92,5.4,18,0,-1,5.6,0x1c9d62);
+  criarEsteira(X+3.2,Y,92,5.4,18,0,-1,5.6,0x1c9d62);
+  criarSpinner(X,Y,72,11,1.8,0xff5d8f);
+  criarPortas(X,Y,54,"pista1");
+  criarGangorra(X,Y,36,5.4,8,0xffd23f,0.3);
+  criarGangorra(X,Y,27,5.4,8,0xff8a3d,0.3);
+  /* muretas laterais no trecho das gangorras: é pela prancha mesmo */
+  caixaMesh(2.8,2.4,20,0xffffff,X-5.1,Y+1.2,32,cena,true);
+  caixaMesh(2.8,2.4,20,0xffffff,X+5.1,Y+1.2,32,cena,true);
+  criarTrampolim(X-3.5,Y,11,15.5);
+  criarTrampolim(X+3.5,Y,11,15.5);
+  criarEsteira(X,Y,-48,10,16,0,1,4.6,0xff4d4d);       // contra o corredor
+  criarSpinner(X,Y,-48,10,-2.0,0x35a7ff);
+  criarPortas(X,Y,-64,"pista2");
+  criarGangorra(X,Y,-72,6,9,0xb06bff,0.3);
+  /* reta final: esteira a favor, caixas e trampolins laterais */
+  criarEsteira(X,Y,-90,7,20,0,-1,5.2,0x1c9d62);
+  caixaMesh(2,2,2,0xff5d8f,X-4.4,Y+1,-84,cena,true);
+  caixaMesh(2,2,2,0x35a7ff,X+4.4,Y+1,-96,cena,true);
+  criarTrampolim(X-5.2,Y,-90,13);
+  criarTrampolim(X+5.2,Y,-90,13);
+  /* fecha as brechas laterais das fileiras de portas */
+  [54,-64].forEach(z=>[-1,1].forEach(lado=>
+    caixaMesh(0.8,3.1,0.6,0xffffff,X+lado*6.15,Y+1.55,z,cena,true)));
+  /* arco + faixa quadriculada de chegada */
+  const quad=texturaQuadriculada(); quad.repeat.set(7,1);
+  const faixa=new THREE.Mesh(new THREE.BoxGeometry(13,0.14,1.9),
+    new THREE.MeshStandardMaterial({map:quad,roughness:0.6}));
+  faixa.position.set(X,Y+0.05,CHEGADA_PISTA_Z); faixa.receiveShadow=true; cena.add(faixa);
+  const quadPilar=texturaQuadriculada();
+  [-1,1].forEach(lado=>{
+    const pilar=new THREE.Mesh(new THREE.BoxGeometry(0.9,5.6,0.9),
+      new THREE.MeshStandardMaterial({map:quadPilar,roughness:0.55}));
+    pilar.position.set(X+lado*6.2,Y+2.8,CHEGADA_PISTA_Z); pilar.castShadow=true; cena.add(pilar);
+    const bola=new THREE.Mesh(new THREE.SphereGeometry(0.6,12,10),mat(lado<0?0xffd23f:0xff5d8f,0.4));
+    bola.position.set(X+lado*6.2,Y+5.9,CHEGADA_PISTA_Z); cena.add(bola);
+  });
+  const viga=new THREE.Mesh(new THREE.BoxGeometry(13.4,0.9,0.9),
+    new THREE.MeshStandardMaterial({map:quadPilar,roughness:0.55}));
+  viga.position.set(X,Y+5.6,CHEGADA_PISTA_Z); cena.add(viga);
+  const placaChegada=placa("CHEGADA",0x1c9d62);
+  placaChegada.position.set(X,Y+4.2,CHEGADA_PISTA_Z); cena.add(placaChegada);
+  const placaLargada=placa("PISTA GIGANTE",0xff5d8f);
+  placaLargada.scale.set(0.8,0.9,1);
+  placaLargada.position.set(X,Y+7.6,100); cena.add(placaLargada);
+  /* placas de progresso ao longo da pista */
+  [[62,"25%"],[2,"50%"],[-58,"75%"]].forEach(par=>{
+    const pl=placa(par[1],0x35a7ff);
+    pl.scale.set(0.42,0.85,1); pl.position.set(X+8.6,Y+3.2,par[0]);
+    pl.rotation.y=-0.45; cena.add(pl);
+    caixaMesh(0.3,3.2,0.3,0x8a5a33,X+8.6,Y+1.2,par[0],cena,false);
+  });
+  /* balões ao longo da pista inteira */
+  for(let i=0;i<26;i++){
+    const b=new THREE.Mesh(new THREE.SphereGeometry(0.7,10,8),mat(CORES[i%CORES.length],0.4));
+    b.position.set(X+(i%2?8.6:-8.6),Y+3.6+(i%3),116-i*9.2);
+    b.userData.yBase=b.position.y;
+    cena.add(b); baloes.push(b);
+  }
+}
+
+/* ================= Tiro ao Alvo (Fase 3) =================
+   Estande colorido: alvos surgem em posições e alturas variadas,
+   dourado vale mais, combo de acertos seguidos dá bônus e errar
+   quebra o combo. O anfitrião sorteia os alvos e valida os tiros;
+   convidados recebem alvos/pontos pelo retrato e eventos. */
+function montarTiro(){
+  const X=TIRO.x,Z=TIRO.z,Y=TIRO.y;
+  plataformaRet(X-18,X+18,Z-18,Z+14,Y,0x35a7ff,1.6);
+  plataformaRet(X-18,X+18,Z+6,Z+14,Y+0.02,0xffd23f,1.6);   // área dos atiradores
+  /* fundo do estande em painéis coloridos */
+  for(let i=0;i<9;i++)
+    caixaMesh(4,11,0.8,CORES[i%CORES.length],X-16+i*4,Y+5.5,Z-18,cena,true);
+  /* paredes laterais e de trás (ninguém cai do estande) */
+  caixaMesh(0.8,3,32,0xffffff,X-18,Y+1.5,Z-2,cena,true);
+  caixaMesh(0.8,3,32,0xffffff,X+18,Y+1.5,Z-2,cena,true);
+  caixaMesh(36,3,0.8,0xffffff,X,Y+1.5,Z+14,cena,true);
+  /* linha de tiro quadriculada no chão */
+  const quad=texturaQuadriculada(); quad.repeat.set(9,1);
+  const linha=new THREE.Mesh(new THREE.BoxGeometry(34,0.12,1.4),
+    new THREE.MeshStandardMaterial({map:quad,roughness:0.6}));
+  linha.position.set(X,Y+0.06,Z+6); cena.add(linha);
+  /* caixas e balões decorativos nas laterais */
+  caixaMesh(2.2,2.2,2.2,0xff8a3d,X-15,Y+1.1,Z+10,cena,true);
+  caixaMesh(2.2,2.2,2.2,0xb06bff,X+15,Y+1.1,Z+10,cena,true);
+  caixaMesh(1.8,1.8,1.8,0x3ddc84,X+15,Y+3.1,Z+10,cena,true);
+  const placaTiro=placa("TIRO AO ALVO",0xff5d8f);
+  placaTiro.position.set(X,Y+9.6,Z-17.4); cena.add(placaTiro);
+  for(let i=0;i<10;i++){
+    const b=new THREE.Mesh(new THREE.SphereGeometry(0.65,10,8),mat(CORES[i%CORES.length],0.4));
+    b.position.set(X-16+i*3.6,Y+12.4+(i%2),Z-16);
+    b.userData.yBase=b.position.y;
+    cena.add(b); baloes.push(b);
+  }
+}
+function criarAlvoVisual(alvo){
+  const g=new THREE.Group();
+  const r=alvo.raio;
+  const cores=alvo.dourado?[0xffd23f,0xfff3b0,0xff9f1c]:[0xffffff,0xff4d4d,0xffffff];
+  [r,r*0.64,r*0.32].forEach((raio,i)=>{
+    const disco=new THREE.Mesh(new THREE.CircleGeometry(raio,26),
+      new THREE.MeshBasicMaterial({color:cores[i],side:THREE.DoubleSide}));
+    disco.position.z=i*0.03; g.add(disco);
+  });
+  const aro=new THREE.Mesh(new THREE.TorusGeometry(r,0.07,8,30),
+    new THREE.MeshBasicMaterial({color:alvo.dourado?0xff9f1c:0x20304a}));
+  g.add(aro);
+  g.position.copy(alvo.pos);
+  cena.add(g);
+  alvo.mesh=g;
+  return g;
+}
+function removerAlvo(alvo){
+  if(alvo.mesh)cena.remove(alvo.mesh);
+  alvosTiro=alvosTiro.filter(a=>a!==alvo);
+}
+function limparAlvos(){[...alvosTiro].forEach(removerAlvo);}
+function spawnAlvo(){
+  if(!souAnfitriao)return;
+  const dourado=Math.random()<0.18;
+  const alvo={id:proximoAlvoId++,dourado:dourado,
+    raio:dourado?0.78:1.08,
+    pos:new THREE.Vector3(
+      TIRO.x+(Math.random()*2-1)*14,
+      TIRO.y+1.3+Math.random()*6.2,
+      TIRO.z-7-Math.random()*8),
+    vida:dourado?3.4:5.2,mesh:null};
+  alvosTiro.push(alvo);
+  criarAlvoVisual(alvo);
+}
+function sincronizarAlvos(lista){
+  /* convidado: alvos iguais aos do anfitrião (posição/tipo) */
+  const ids=new Set(lista.map(a=>a[0]));
+  [...alvosTiro].forEach(a=>{if(!ids.has(a.id))removerAlvo(a);});
+  lista.forEach(item=>{
+    let alvo=alvosTiro.find(a=>a.id===item[0]);
+    if(!alvo){
+      alvo={id:item[0],dourado:!!item[4],raio:item[4]?0.78:1.08,
+        pos:new THREE.Vector3(item[1],item[2],item[3]),vida:9,mesh:null};
+      alvosTiro.push(alvo); criarAlvoVisual(alvo);
+    }else alvo.pos.set(item[1],item[2],item[3]);
+  });
+}
+function atirarAlvo(j,dir){
+  /* anfitrião valida o tiro na mira: acerto soma, erro quebra o combo */
+  if(!souAnfitriao||fase!=="rodada"||mgAtual!=="tiro"||!j.vivo||j.espectador)return false;
+  if(j.cdTiro>0)return false;
+  j.cdTiro=0.35; j.bracoT=0.3; j.yaw=Math.atan2(dir.x,dir.z);
+  dispararVisual(j,dir,false);
+  const origem=j.pos.clone(); origem.y+=1.45;
+  let alvo=null,melhorT=1e9;
+  for(const a of alvosTiro){
+    const rel=a.pos.clone().sub(origem);
+    const t=rel.dot(dir);
+    if(t<1||t>60)continue;
+    const perto=origem.clone().addScaledVector(dir,t);
+    if(perto.distanceTo(a.pos)<a.raio+0.15&&t<melhorT){alvo=a;melhorT=t;}
+  }
+  if(alvo){
+    const bonus=Math.min(j.combo,5);
+    const pontos=(alvo.dourado?15:5)+bonus;
+    j.combo++; j.comboMax=Math.max(j.comboMax,j.combo); j.acertosTiro++;
+    j.pontosTiro+=pontos; j.score+=pontos;
+    respingos(alvo.pos,alvo.dourado?0xffd23f:0xff4d4d,18,3.4);
+    removerAlvo(alvo);
+    if(j===eu){
+      mostrarHitmarker();
+      avisar((alvo.dourado?"ALVO DOURADO! ":"Acertou! ")+"+"+pontos+" pts · combo x"+j.combo+
+        " · mira: "+j.pontosTiro+" pts");
+    }else if(eu&&j.pos.distanceTo(eu.pos)<26)SONS.pop();
+    if(online)transmitir({t:"alvoAcerto",id:alvo.id,por:j.id,pontos:pontos,
+      combo:j.combo,pontosTiro:j.pontosTiro,dourado:alvo.dourado});
+    atualizarHUD();
+    return true;
+  }
+  if(j.combo>0&&j===eu)avisar("Errou! Combo x"+j.combo+" quebrado.");
+  j.combo=0;
+  if(online)transmitir({t:"alvoErro",por:j.id});
+  atualizarHUD();
+  return false;
+}
+function atualizarTiro(dt){
+  /* alvos flutuando (visual igual para todos) */
+  for(const a of alvosTiro){
+    if(a.mesh){
+      a.mesh.position.set(a.pos.x+Math.sin(tempoGlobal*1.7+a.id*2.1)*0.35,
+        a.pos.y+Math.sin(tempoGlobal*2.3+a.id)*0.22,a.pos.z);
+      const pulso=a.dourado?1+Math.sin(tempoGlobal*7+a.id)*0.1:1;
+      a.mesh.scale.set(pulso,pulso,1);
+    }
+  }
+  if(!souAnfitriao||fase!=="rodada")return;
+  spawnAlvoT-=dt;
+  if(alvosTiro.length<6&&spawnAlvoT<=0){spawnAlvo(); spawnAlvoT=0.55;}
+  [...alvosTiro].forEach(a=>{a.vida-=dt; if(a.vida<=0)removerAlvo(a);});
+  /* bots atirando com habilidade variada */
+  for(const j of jogadores){
+    if(j.tipo!=="bot"||!j.vivo||j.espectador)continue;
+    j.ia.tiroT-=dt;
+    if(j.ia.tiroT>0||!alvosTiro.length)continue;
+    const hab=j.ia.habilidadeTiro||0.6;
+    j.ia.tiroT=(1.55-hab)+Math.random()*0.7;
+    let alvo=alvosTiro[Math.floor(Math.random()*alvosTiro.length)];
+    const dourado=alvosTiro.find(a=>a.dourado);
+    if(dourado&&Math.random()<hab)alvo=dourado;
+    const origem=j.pos.clone(); origem.y+=1.45;
+    const dir=alvo.pos.clone().sub(origem).normalize();
+    const erro=0.17-hab*0.13;
+    dir.x+=(Math.random()-0.5)*erro;
+    dir.y+=(Math.random()-0.5)*erro;
+    dir.normalize();
+    atirarAlvo(j,dir);
+  }
+}
+function entradaBotTiro(j,dt){
+  /* fica na sua raia do estande, se mexendo um pouquinho */
+  const raia=((parseInt(j.id.slice(1))||0)%5-2)*4.5;
+  const alvo=new THREE.Vector3(TIRO.x+raia+Math.sin(tempoGlobal*0.7+j.animT)*1.2,0,TIRO.z+9);
+  const e=irPara(j,alvo,5.2);
+  return {x:e.dist>0.8?e.x:0,z:e.dist>0.8?e.z:0,
+    pular:Math.random()<dt*0.2&&j.noChao,velocidade:5.2};
+}
+
+/* ================= Duelo Final 1x1 (Fase 4) =================
+   Arena frenética: barras giratórias, esteiras opostas, trampolins
+   e plataformas que somem/aparecem atrapalhando os dois finalistas.
+   Vida 100, tiro tira vida e empurra; zerar a vida ou cair da
+   arena conta uma queda. Melhor de 7 rounds (primeiro a 2). */
+function montarFinal(){
+  const X=FINAL.x,Z=FINAL.z,Y=FINAL.y;
+  plataformaRet(X-17,X+17,Z-12,Z+12,Y,0xb06bff,1.8);
+  /* bordas coloridas para enxergar o limite da arena */
+  caixaMesh(34.4,0.5,0.4,0xffd23f,X,Y+0.25,Z-12,cena,false);
+  caixaMesh(34.4,0.5,0.4,0xffd23f,X,Y+0.25,Z+12,cena,false);
+  caixaMesh(0.4,0.5,24,0xff5d8f,X-17,Y+0.25,Z,cena,false);
+  caixaMesh(0.4,0.5,24,0xff5d8f,X+17,Y+0.25,Z,cena,false);
+  /* caos: barras giratórias e esteiras opostas */
+  criarSpinner(X-8,Y,Z,9,2.1,0xff5d8f);
+  criarSpinner(X+8,Y,Z,9,-2.1,0x35a7ff);
+  criarEsteira(X,Y,Z-7,16,4.5,-1,0,5.2,0xff4d4d);
+  criarEsteira(X,Y,Z+7,16,4.5,1,0,5.2,0x1c9d62);
+  criarTrampolim(X-14.5,Y,Z-9,15);
+  criarTrampolim(X+14.5,Y,Z-9,15);
+  criarTrampolim(X-14.5,Y,Z+9,15);
+  criarTrampolim(X+14.5,Y,Z+9,15);
+  /* plataformas que somem e aparecem (anfitrião sorteia, sincroniza) */
+  finalTiles=[];
+  for(let gx=0;gx<5;gx++)for(let gz=0;gz<3;gz++){
+    const tx=X-10+gx*5, tz=Z-5+gz*5;
+    const plat={x0:tx-2,x1:tx+2,z0:tz-2,z1:tz+2,y:Y+2.2,ativo:true};
+    plataformas.push(plat);
+    const mesh=caixaMesh(4,0.5,4,CORES[(gx+gz*2)%CORES.length],tx,Y+1.95,tz,cena,false);
+    mesh.receiveShadow=true;
+    finalTiles.push({id:finalTiles.length,plat:plat,mesh:mesh,ativo:true});
+  }
+  /* pódio no fundo da arena (campeão sobe nele no fim) */
+  caixaMesh(4.4,1.6,3,0xffd23f,X,Y+0.8,Z-14.5,cena,true);
+  caixaMesh(3.6,1.0,3,0xd7e3f2,X-4.2,Y+0.5,Z-14.5,cena,true);
+  caixaMesh(3.6,0.6,3,0xff8a3d,X+4.2,Y+0.3,Z-14.5,cena,true);
+  plataformaRet(X-8,X+8,Z-16.5,Z-12,Y,0x58c94e,1.4);
+  const placaFinal=placa("DUELO FINAL",0xb06bff);
+  placaFinal.position.set(X,Y+7.5,Z-15); cena.add(placaFinal);
+  for(let i=0;i<14;i++){
+    const b=new THREE.Mesh(new THREE.SphereGeometry(0.7,10,8),mat(CORES[i%CORES.length],0.4));
+    b.position.set(X-18+i*2.8,Y+6+(i%3),Z-14);
+    b.userData.yBase=b.position.y;
+    cena.add(b); baloes.push(b);
+  }
+}
+function definirTileFinal(tile,ativo){
+  tile.ativo=ativo; tile.plat.ativo=ativo; tile.mesh.visible=ativo;
+}
+function rivalFinal(j){
+  return jogadores.find(o=>o!==j&&!o.espectador&&o.finalista)||
+         jogadores.find(o=>o!==j&&!o.espectador);
+}
+function aplicarDanoFinal(alvo,autor,dano){
+  if(!souAnfitriao||mgAtual!=="final"||fase!=="rodada")return;
+  if(!alvo||alvo.espectador||!alvo.vivo)return;
+  alvo.vida=Math.max(0,alvo.vida-dano);
+  respingos(alvo.pos.clone().setY(alvo.pos.y+1.2),0xffd23f,10,2.6);
+  if(alvo===eu){SONS.pop();avisar("Você tomou tiro! Vida: "+alvo.vida+"/100");}
+  if(online)transmitir({t:"finalDano",id:alvo.id,vida:alvo.vida});
+  atualizarHUD();
+  if(alvo.vida<=0)registrarQuedaFinal(alvo,autor);
+}
+function registrarQuedaFinal(perdedor,autor){
+  if(!souAnfitriao||mgAtual!=="final"||fase!=="rodada")return;
+  const vencedor=autor&&autor!==perdedor?autor:rivalFinal(perdedor);
+  if(!vencedor)return;
+  vencedor.quedas++;
+  SONS.grito(); SONS.splash();
+  avisar(perdedor.nome+" caiu! Quedas: "+vencedor.nome+" "+vencedor.quedas+
+    " x "+perdedor.quedas+" "+perdedor.nome+" (melhor de 7)");
+  if(online)transmitir({t:"finalQueda",perdedor:perdedor.id,vencedor:vencedor.id,
+    round:Math.min(7,vencedor.quedas+perdedor.quedas+1),
+    quedas:jogadores.map(j=>[j.id,j.quedas])});
+  if(vencedor.quedas>=4){terminarFinal(vencedor);return;}   // melhor de 7: primeiro a 4
+  /* próximo round: contagem curta, respawn dos dois, vida cheia,
+     lados trocados — obstáculos continuam frenéticos */
+  fase="contagem"; contagemT=2.2;
+  const proxRound=Math.min(7,vencedor.quedas+perdedor.quedas+1);
+  mostrarBanner("Round "+proxRound+"/7",
+    vencedor.nome+" "+vencedor.quedas+" x "+perdedor.quedas+" "+perdedor.nome);
+  const finalistas=jogadores.filter(j=>!j.espectador);
+  finalistas.forEach((j,i)=>{
+    j.vida=100; j.vivo=true; limparAgarrar(j);
+    const lado=(i===0?-1:1)*(vencedor.quedas%2?1:-1);
+    const pos=new THREE.Vector3(FINAL.x+lado*11,FINAL.y+0.4,FINAL.z);
+    if(j.tipo==="remoto"){j.pos.copy(pos); if(j.alvoPos)j.alvoPos.copy(pos);
+      enviarPara(j.id,{t:"finalRespawn",x:pos.x,y:pos.y,z:pos.z});}
+    else teleportar(j,pos,Math.atan2(-lado,0));
+  });
+  atualizarHUD();
+}
+function terminarFinal(campeao){
+  if(!souAnfitriao||fase==="fim")return;
+  fase="fim"; fimT=9; mgAtual="final";
+  campeao.campeao=true;
+  const vice=rivalFinal(campeao);
+  /* pódio: campeão no degrau de ouro, vice ao lado, resto assiste */
+  teleportar(campeao,new THREE.Vector3(FINAL.x,FINAL.y+1.7,FINAL.z-14.5),0);
+  definirFantasma(campeao,false);
+  if(vice){teleportar(vice,new THREE.Vector3(FINAL.x-4.2,FINAL.y+1.1,FINAL.z-14.5),0);
+    definirFantasma(vice,false);}
+  jogadores.filter(j=>j.espectador).forEach((j,i)=>{
+    const a=i*1.4;
+    j.pos.set(FINAL.x+Math.cos(a)*7,FINAL.y+6,FINAL.z-6+Math.sin(a)*4);
+    if(j.alvoPos)j.alvoPos.copy(j.pos);
+  });
+  mostrarBanner("CAMPEÃO DOS CAMPEÕES!",
+    campeao.nome+" venceu o duelo final"+(vice?" contra "+vice.nome:"")+"!");
+  SONS.fanfarra();
+  for(let i=0;i<5;i++)
+    respingos(new THREE.Vector3(FINAL.x+(Math.random()-0.5)*10,FINAL.y+4+Math.random()*3,FINAL.z-13),
+      CORES[i%CORES.length],26,5);
+  if(online)transmitir({t:"fim",vencedor:campeao.id,campeao:campeao.id,mg:"final",
+    finalistas:jogadores.filter(j=>j.finalista).map(j=>j.id),
+    placar:jogadores.map(j=>[j.id,j.score])});
+  registrarTituloCampeao(campeao.id);
+  atualizarHUD();
+}
+function iniciarFase4(){
+  /* Fase 4 — duelo final 1x1 entre os 2 finalistas da Fase 3;
+     todos os demais assistem como espectadores translúcidos */
+  if(!souAnfitriao)return;
+  let dentro=jogadores.filter(j=>j.finalista);
+  if(dentro.length<2){
+    /* segurança: completa com os melhores da Fase 3 que restarem */
+    const resto=participantesRodada().filter(j=>!j.finalista)
+      .sort((a,b)=>b.pontosTiro-a.pontosTiro);
+    while(dentro.length<2&&resto.length){const j=resto.shift();j.finalista=true;dentro.push(j);}
+  }
+  dentro=dentro.slice(0,2);
+  const fora=jogadores.filter(j=>!dentro.includes(j));
+  rodada=4; fase="contagem"; contagemT=3.4;
+  tempoRodada=mgInfo("final").tempo;
+  prepararMinigame("final",Math.floor(Math.random()*1e9));
+  const centro=centroMinigame();
+  let idxFora=0;
+  jogadores.forEach(j=>{
+    const participa=dentro.includes(j);
+    const eraFinalista=j.finalista;
+    resetarJogadorRodada(j);
+    j.finalista=participa||eraFinalista&&participa;
+    j.pronto=false; j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
+    j.espectador=!participa;
+    if(participa){
+      const lado=dentro.indexOf(j)===0?-1:1;
+      teleportar(j,new THREE.Vector3(FINAL.x+lado*11,FINAL.y+0.4,FINAL.z),
+        Math.atan2(-lado,0));
+    }else{
+      j.vivo=false;
+      const a=idxFora++*1.4;
+      teleportar(j,new THREE.Vector3(centro.x+Math.cos(a)*7,centro.y+6,centro.z-6+Math.sin(a)*4),Math.PI);
+      definirFantasma(j,true);
+    }
+  });
+  camYaw=eu&&!eu.espectador?(eu.pos.x<FINAL.x?-Math.PI/2:Math.PI/2):0;
+  camPitch=0.22;
+  esconderAviso();
+  mostrarBanner("FASE 4 — Duelo Final 1x1",
+    dentro.map(j=>j.nome).join("  x  ")+" · melhor de 7 rounds");
+  SONS.fanfarra();
+  if(online)transmitir({t:"rodada",rodada:rodada,mg:"final",seed:0,
+    ordem:dentro.map(j=>j.id),espectadores:fora.map(j=>j.id),
+    falsas:portas.map(p=>p.falsa?1:0).join("")});
+  atualizarHUD();
+}
+function atualizarFinal(dt){
+  /* confetes de festa o tempo todo (visual local de cada tela) */
+  confeteT-=dt;
+  if(confeteT<=0){
+    confeteT=0.8;
+    respingos(new THREE.Vector3(FINAL.x+(Math.random()-0.5)*26,FINAL.y+6+Math.random()*3,
+      FINAL.z+(Math.random()-0.5)*18),CORES[Math.floor(Math.random()*CORES.length)],12,3.4);
+  }
+  if(!souAnfitriao||(fase!=="rodada"&&fase!=="contagem"))return;
+  /* plataformas somem/aparecem */
+  finalTileT-=dt;
+  if(finalTileT<=0){
+    finalTileT=2.2;
+    finalTiles.forEach(t=>definirTileFinal(t,Math.random()<0.72));
+    if(online)transmitir({t:"finalTiles",
+      mascara:finalTiles.map(t=>t.ativo?"1":"0").join("")});
+  }
+  /* bot finalista atirando no rival (só durante o round) */
+  if(fase!=="rodada")return;
+  for(const j of jogadores){
+    if(j.tipo!=="bot"||!j.vivo||j.espectador)continue;
+    j.ia.tiroT-=dt;
+    if(j.ia.tiroT>0)continue;
+    const rival=rivalFinal(j);
+    if(!rival||!rival.vivo)continue;
+    const hab=j.ia.habilidadeTiro||0.6;
+    j.ia.tiroT=(1.35-hab)+Math.random()*0.6;
+    const origem=j.pos.clone(); origem.y+=1.45;
+    const destino=rival.pos.clone(); destino.y+=1.05;
+    const dir=destino.sub(origem).normalize();
+    const erro=0.15-hab*0.11;
+    dir.x+=(Math.random()-0.5)*erro;
+    dir.y+=(Math.random()-0.5)*erro*0.6;
+    dir.normalize();
+    j.yaw=Math.atan2(dir.x,dir.z);
+    atirar(j,dir);
+  }
+}
+function entradaBotFinal(j,dt){
+  const rival=rivalFinal(j);
+  botAgarrar(j,dt);
+  if(!rival)return {x:0,z:0,pular:false};
+  /* persegue mantendo distância de tiro, desviando do caos */
+  const dx=j.pos.x-rival.pos.x,dz=j.pos.z-rival.pos.z;
+  const d=Math.hypot(dx,dz)||1;
+  let mx,mz;
+  if(d>10){mx=-dx/d;mz=-dz/d;}
+  else if(d<5){mx=dx/d;mz=dz/d;}
+  else{mx=-dz/d*Math.sin(tempoGlobal*0.9+j.animT);mz=dx/d*Math.sin(tempoGlobal*0.9+j.animT);}
+  const r=Math.hypot(j.pos.x-FINAL.x,j.pos.z-FINAL.z);
+  if(r>14){mx=(FINAL.x-j.pos.x)/r;mz=(FINAL.z-j.pos.z)/r;}
+  return {x:mx,z:mz,pular:Math.random()<dt*0.55&&j.noChao,velocidade:8.6};
 }
 /* ================= Caçada no Escuro (labirinto) ================= */
 function montarLabirintoBase(){
@@ -830,15 +1785,17 @@ function placa(texto,corFundo){
     new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));
   return m;
 }
-function spriteNome(nome,cor){
-  const cv=document.createElement("canvas"); cv.width=384; cv.height=96;
+function iconeMedalha(medalha){return medalha==="diamante"?"💎":medalha==="ouro"?"🥇":"";}
+function spriteNome(nome,cor,medalha){
+  const cv=document.createElement("canvas"); cv.width=448; cv.height=96;
   const cx=cv.getContext("2d");
-  cx.font="900 52px 'Trebuchet MS',sans-serif"; cx.textAlign="center"; cx.textBaseline="middle";
+  const texto=(iconeMedalha(medalha)?iconeMedalha(medalha)+" ":"")+nome;
+  cx.font="900 48px 'Trebuchet MS',sans-serif"; cx.textAlign="center"; cx.textBaseline="middle";
   cx.lineWidth=12; cx.strokeStyle="rgba(10,25,45,.85)";
-  cx.strokeText(nome,192,50); cx.fillStyle="#fff"; cx.fillText(nome,192,50);
+  cx.strokeText(texto,224,50); cx.fillStyle="#fff"; cx.fillText(texto,224,50);
   const tex=new THREE.CanvasTexture(cv); tex.encoding=THREE.sRGBEncoding;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
-  s.scale.set(2.4,0.6,1); s.position.y=2.55; s.renderOrder=5;
+  s.scale.set(2.8,0.6,1); s.position.y=2.55; s.renderOrder=5;
   return s;
 }
 
@@ -927,15 +1884,21 @@ function novoJogador(id,nome,cor,tipo){   // tipo: local | bot | remoto
     pos:new THREE.Vector3(),vel:new THREE.Vector3(),yaw:0,alvoPos:null,alvoYaw:0,
     vivo:true,score:0,acertos:0,noChao:false,caindo:false,
     cdTiro:0,cdEmpurrao:0,animT:Math.random()*10,giro:0,esmagar:0,bracoT:0,
-    pronto:false,agarrando:null,agarradoPor:null,agarrarPose:false,cdBarra:0,cdPorta:0,
+    pronto:false,espectador:false,semVagaAvisado:false,pontosTiro:0,combo:0,comboMax:0,acertosTiro:0,finalista:false,vida:100,quedas:0,campeao:false,medalha:"",titulos:0,agarrando:null,agarradoPor:null,agarrarPose:false,cdBarra:0,cdPorta:0,
     checkpoint:0,terminou:false,lugar:0,baterias:0,eliminado:false,progresso:0,
     balaUsada:false,travadoAte:0,reacao:null,reparos:0,cdMartelo:0,pontuouRodada:false,
     ia:{alvo:null,decide:0,dirX:0,dirZ:0,pular:0,esperaPronto:2+Math.random()*7,
         portaEscolhida:Math.floor(Math.random()*3),portaTentada:-1,caminho:[],recalcular:0,
-        agarrarT:0,presoT:0,ultimaPos:new THREE.Vector3(),reacaoBot:0.4+Math.random()*0.8,
+        agarrarT:0,presoT:0,ultimaPos:new THREE.Vector3(),reacaoBot:0.4+Math.random()*0.8,wpPista:0,velPista:8.4,erroT:6,habilidadeTiro:0.6,tiroT:1,
         jaAtirouDuelo:false,correrT:0}};
-  visual.grupo.add(spriteNome(nome,cor));
+  visual.nomeSprite=spriteNome(nome,cor,"");
+  visual.grupo.add(visual.nomeSprite);
   jogadores.push(j); return j;
+}
+function atualizarSpriteNome(j){
+  if(j.visual.nomeSprite)j.visual.grupo.remove(j.visual.nomeSprite);
+  j.visual.nomeSprite=spriteNome(j.nome,j.cor,j.medalha);
+  j.visual.grupo.add(j.visual.nomeSprite);
 }
 function removerJogador(j){ cena.remove(j.visual.grupo); jogadores=jogadores.filter(x=>x!==j); }
 function porId(id){return jogadores.find(j=>j.id===id);}
@@ -949,10 +1912,11 @@ function sobreGangorra(g,p){
 }
 function alturaChao(p){
   let chao=-Infinity;
-  if(Math.hypot(p.x,p.z)<LOBBY_R&&p.y>=-1)chao=Math.max(chao,0.22);
+  if(p.y>=-1)chao=Math.max(chao,chaoLobbyEm(p));
   if(Math.abs(p.x-ARENA.x)<ARENA_X&&Math.abs(p.z-ARENA.z)<ARENA_Z&&p.y>=ARENA.y-1.2)
     chao=Math.max(chao,ARENA.y);
   for(const pl of plataformas){
+    if(pl.ativo===false)continue;
     if(p.x>=pl.x0&&p.x<=pl.x1&&p.z>=pl.z0&&p.z<=pl.z1&&p.y>=pl.y-1.2)
       chao=Math.max(chao,pl.y);
   }
@@ -1071,7 +2035,8 @@ function dispararVisual(j,dir,meu){
   origem.addScaledVector(dir,0.8);
   for(let i=0;i<5;i++){
     const d=dir.clone();
-    d.x+=(Math.random()-0.5)*0.14; d.y+=(Math.random()-0.5)*0.10; d.z+=(Math.random()-0.5)*0.14;
+    const espalha=(mgAtual==="final")?0.045:0.14;
+    d.x+=(Math.random()-0.5)*espalha; d.y+=(Math.random()-0.5)*espalha*0.7; d.z+=(Math.random()-0.5)*espalha;
     d.normalize();
     const m=new THREE.Mesh(new THREE.SphereGeometry(0.15,8,7),
       new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.2,transparent:true,opacity:0.85}));
@@ -1082,8 +2047,8 @@ function dispararVisual(j,dir,meu){
   if(j===eu||j.pos.distanceTo(eu.pos)<30)SONS.jato();
 }
 function atirar(j,dir){
-  if(j.cdTiro>0||!j.vivo)return;
-  j.cdTiro=0.85; j.bracoT=0.3;
+  if(j.cdTiro>0||!j.vivo||j.espectador)return;
+  j.cdTiro=(mgAtual==="final")?0.45:0.85; j.bracoT=0.3;
   dispararVisual(j,dir,(j===eu||(souAnfitriao&&j.tipo==="bot")));
   if(online&&j===eu)enviar({t:"tiro",dir:[dir.x,dir.y,dir.z]});
 }
@@ -1126,6 +2091,9 @@ function aplicarKnock(alvo,dir,forca,subida,autor){
 function centroMinigame(){
   switch(mgAtual){
     case "corrida": return new THREE.Vector3(CORRIDA_X,CORRIDA_Y,-10);
+    case "pista": return new THREE.Vector3(PISTA_X,PISTA_Y,-6);
+    case "tiro": return new THREE.Vector3(TIRO.x,TIRO.y,TIRO.z);
+    case "final": return new THREE.Vector3(FINAL.x,FINAL.y,FINAL.z);
     case "escuro": return new THREE.Vector3(LAB.x,0.22,LAB.z);
     case "duelo": return new THREE.Vector3(DUELO.x,0.22,DUELO.z);
     case "jangada": return new THREE.Vector3(JANGADA.x,JANGADA.y,JANGADA.z);
@@ -1257,6 +2225,7 @@ function aplicarAmarraAgarrar(dt){
 }
 /* ================= obstáculos em movimento ================= */
 function atualizarObstaculos(dt){
+  if(linhaProntoBrilho)linhaProntoBrilho.opacity=0.72+0.28*Math.sin(tempoGlobal*4.2);
   for(const s of spinners){
     s.angulo+=s.vel*dt;
     s.barra.rotation.y=-s.angulo;
@@ -1328,36 +2297,92 @@ function atualizarObstaculos(dt){
     }
   }
 }
-/* ================= portal PRONTO do lobby ================= */
-function naZonaPronto(j){
-  return Math.abs(j.pos.x)<2.7&&j.pos.z<-10.7&&j.pos.z>-13.4&&j.pos.y<2.2;
+/* ================= LINHA DO PRONTO do lobby =================
+   Antes era um retângulo estreito atrás do portal (|x|<2,7,
+   -13,4<z<-10,7, y<2,2): quem atravessava a ilha pelas laterais,
+   pulando por cima ou voando de empurrão nunca ficava pronto.
+   Agora a linha corta a ilha inteira: ultrapassou para frente em
+   qualquer ponto da largura, cruzou. E é corrida de classificação
+   estilo Fall Guys: só a primeira metade que cruzar entra na
+   Fase 2. Classificado é permanente até a rodada começar (voltar
+   para trás da linha para continuar zoando não desmarca) e reseta
+   ao voltar ao lobby entre rodadas (entrarLobby). */
+function cruzouLinhaPronto(j){
+  /* qualquer x, qualquer altura (pulando/voando conta), só não
+     conta já caindo no mar lá embaixo */
+  return j.pos.z<=LINHA_PRONTO_Z&&j.pos.y>-3;
 }
-function marcarPronto(j){
-  if(j.pronto||fase!=="lobby")return;
-  j.pronto=true;
+/* FASE 1 = classificação estilo Fall Guys: só a primeira metade
+   que cruzar a linha entra na Fase 2 (8 jogadores -> 4 vagas;
+   proporcional nos outros tamanhos, mínimo 2 vagas). Quem não
+   classificar especta translúcido aquela rodada e volta a
+   disputar na seguinte. "pronto" no código = classificado. */
+function vagasClassificacao(n){
+  n=(n==null)?jogadores.length:n;
+  return Math.min(n,Math.max(2,Math.floor(n/2)));
+}
+function classificados(){return jogadores.filter(j=>j.pronto);}
+function participantesRodada(){return jogadores.filter(j=>!j.espectador);}
+function marcarPronto(j,forcar){
+  if(j.pronto||fase!=="lobby")return false;
+  const vagas=vagasClassificacao();
+  if(!forcar&&classificados().length>=vagas){
+    /* cruzou tarde demais: vagas cheias, espectador nesta rodada */
+    if(!j.semVagaAvisado){
+      j.semVagaAvisado=true;
+      if(j===eu){SONS.trava();
+        avisar("Você cruzou a linha, mas as vagas acabaram! Você especta esta partida e disputa de novo na próxima.");}
+      else if(online&&souAnfitriao&&j.tipo==="remoto")enviarPara(j.id,{t:"semVaga"});
+      atualizarHUD();
+    }
+    return false;
+  }
+  j.pronto=true; j.semVagaAvisado=false;
   j.visual.anelPronto.visible=true;
   j.visual.seloPronto.visible=true;
-  if(j===eu){SONS.pronto();avisar("Você está pronto! Esperando o resto da galera atravessar…");}
-  else if(eu&&j.pos.distanceTo(eu.pos)<26)SONS.pop();
+  respingos(j.pos.clone().setY(j.pos.y+1.3),0x3ddc84,18,3.4);
+  respingos(j.pos.clone().setY(j.pos.y+1.3),0xffffff,10,2.4);
+  const n=classificados().length, restam=vagas-n;
+  if(j===eu){
+    SONS.pronto();
+    avisar(restam<=0?"Você se classificou! ✓ Vagas cheias — a Fase 2 vai começar…"
+      :"Você se classificou! ✓ Classificados: "+n+"/"+vagas+
+       (restam===1?" · só resta 1 vaga!":" · pode voltar pra zoar, sua vaga não desmarca"));
+  }else if(eu&&j.pos.distanceTo(eu.pos)<30){
+    SONS.pop();
+    avisar(j.nome+" se classificou! ✓ Classificados: "+n+"/"+vagas+
+      (restam===1?" · só resta 1 vaga!":restam<=0?" · vagas cheias!":""));
+  }
+  if(restam===1&&!(eu&&eu.pronto)){
+    mostrarBanner("ÚLTIMA VAGA!","Classificados: "+n+"/"+vagas+" — corre pra linha!");
+    SONS.bip();
+  }
+  /* online: anfitrião valida a ordem e avisa todo mundo na hora */
+  if(online&&souAnfitriao)transmitir({t:"prontoDe",id:j.id});
   atualizarHUD();
+  return true;
 }
 function atualizarProntos(dt){
   if(fase!=="lobby")return;
-  for(const j of jogadores){
-    if(j.tipo!=="remoto"&&!j.pronto&&naZonaPronto(j)){
-      marcarPronto(j);
-      if(j===eu&&online&&!souAnfitriao)enviar({t:"pronto"});
-    }
+  /* quem cruzou mais longe primeiro: ordem de chegada justa */
+  const candidatos=jogadores
+    .filter(j=>j.tipo!=="remoto"&&!j.pronto&&cruzouLinhaPronto(j))
+    .sort((a,b)=>a.pos.z-b.pos.z);
+  for(const j of candidatos){
+    if(marcarPronto(j)&&j===eu&&online&&!souAnfitriao)enviar({t:"pronto"});
   }
-  if(souAnfitriao&&jogadores.length>0&&jogadores.every(j=>j.pronto)){
+  /* vagas cheias: a Fase 2 começa sozinha, só com os classificados */
+  const vagas=vagasClassificacao();
+  if(souAnfitriao&&vagas>0&&classificados().length>=vagas){
     prontoT+=dt;
-    if(prontoT>1.0){prontoT=0;iniciarRodada();}
+    if(prontoT>1.2){prontoT=0;iniciarRodada();}
   }else prontoT=0;
 }
 function atualizarTiros(dt){
   for(let i=tiros.length-1;i>=0;i--){
     const t=tiros[i]; t.vida-=dt;
     t.vel.y-=7*dt;
+    const antes=t.mesh.position.clone();
     t.mesh.position.addScaledVector(t.vel,dt);
     if(Math.random()<0.75)respingos(t.mesh.position,0xffffff,1,0.5);
     let morreu=t.vida<=0||t.mesh.position.y<alturaChao(t.mesh.position)+0.1;
@@ -1365,10 +2390,19 @@ function atualizarTiros(dt){
       for(const o of jogadores){
         if(o===t.dono||!o.vivo)continue;
         const centro=o.pos.clone(); centro.y+=1.05;
-        if(t.mesh.position.distanceTo(centro)<0.9){
-          const dist=t.origem?t.origem.distanceTo(centro):6;
-          const forca=THREE.MathUtils.clamp(18-dist*1.15,8.5,17);
-          aplicarKnock(o,t.vel,forca,6.5,t.dono);
+        const seg=t.mesh.position.clone().sub(antes);
+        const segLen2=seg.lengthSq()||0.0001;
+        const tt=THREE.MathUtils.clamp(centro.clone().sub(antes).dot(seg)/segLen2,0,1);
+        const perto=antes.clone().addScaledVector(seg,tt);
+        if(perto.distanceTo(centro)<0.95){
+          if(mgAtual==="final"){
+            aplicarDanoFinal(o,t.dono,12);
+            aplicarKnock(o,t.vel,7,3.5,t.dono);
+          }else{
+            const dist=t.origem?t.origem.distanceTo(centro):6;
+            const forca=THREE.MathUtils.clamp(18-dist*1.15,8.5,17);
+            aplicarKnock(o,t.vel,forca,6.5,t.dono);
+          }
           respingos(t.mesh.position,0xffffff,14,3.4);
           morreu=true; break;
         }
@@ -1423,10 +2457,18 @@ function botPreso(j,dt,querendoAndar){
   return ia.presoT>0.7;
 }
 function entradaBot(j,dt){
+  const entrada=entradaBotBase(j,dt);
+  return desviarBuracos(j,entrada);
+}
+function entradaBotBase(j,dt){
+  if(j.espectador)return {x:0,z:0,pular:false};
   if(fase==="lobby")return entradaBotLobby(j,dt);
   if(fase!=="rodada"&&fase!=="contagem")return {x:0,z:0,pular:false};
   switch(mgAtual){
     case "corrida": return entradaBotCorrida(j,dt);
+    case "pista": return entradaBotPista(j,dt);
+    case "tiro": return entradaBotTiro(j,dt);
+    case "final": return entradaBotFinal(j,dt);
     case "escuro": return entradaBotEscuro(j,dt);
     case "duelo": return entradaBotDuelo(j,dt);
     case "jangada": return entradaBotJangada(j,dt);
@@ -1437,8 +2479,11 @@ function entradaBotLobby(j,dt){
   const ia=j.ia;
   botAgarrar(j,dt);
   if(!j.pronto){
-    ia.esperaPronto-=dt;
-    if(ia.esperaPronto>0){
+    /* online: bots zoam esperando; a corrida pelas vagas dispara
+       quando o primeiro humano cruzar (dá tempo de chamar os amigos) */
+    const liberado=!online||jogadores.some(x=>x.tipo!=="bot"&&x.pronto);
+    if(liberado)ia.esperaPronto-=dt;
+    if(!liberado||ia.esperaPronto>0){
       /* espera zoando perto da largada, cada um no seu ritmo */
       ia.decide-=dt;
       if(ia.decide<=0){ia.decide=0.8+Math.random();
@@ -1446,13 +2491,15 @@ function entradaBotLobby(j,dt){
       if(j.pos.z<6)ia.dirZ=0.8;
       return {x:ia.dirX,z:ia.dirZ,pular:Math.random()<dt*0.25&&j.noChao,velocidade:5.2};
     }
-    /* atravessa o percurso: esteira -> barra -> porta -> gangorra -> portal */
+    /* atravessa o percurso: esteira -> barra -> porta -> gangorra ->
+       LINHA DO PRONTO. Cada bot cruza num ponto diferente da largura
+       da linha (centro e bordas valem igual), no seu próprio ritmo */
     let alvo;
     const portasLobby=portas.filter(p=>p.grupo==="lobby");
+    const faixaBot=((parseInt(j.id.slice(1))||0)%5-2)*2.9;   // -5,8..+5,8
     if(j.pos.z>5.6)alvo=new THREE.Vector3((j.id.charCodeAt(1)%3-1)*1.2,0,4.2);
     else if(j.pos.z>-3.4)alvo=new THREE.Vector3(portasLobby[ia.portaEscolhida].x,0,-4.6);
-    else if(j.pos.z>-9.6)alvo=new THREE.Vector3(0,0,-10.2);
-    else alvo=new THREE.Vector3(0,0,-11.6);
+    else alvo=new THREE.Vector3(faixaBot,0,LINHA_PRONTO_Z-1.5);
     if(ia.portaTentada>=0&&j.pos.z>-3.4){
       /* bateu numa sólida: tenta outra porta */
       ia.portaEscolhida=(ia.portaTentada+1+Math.floor(Math.random()*2))%3;
@@ -1511,6 +2558,62 @@ function entradaBotCorrida(j,dt){
   let pular=preso&&j.noChao;
   if(z<-39&&z>-44&&Math.abs(j.pos.x-CORRIDA_X)>3.4)pular=Math.random()<dt*2&&j.noChao;
   return {x:e.x,z:e.z,pular,velocidade:8.7};
+}
+
+/* waypoints da Pista Gigante: [deslocamento x, z, grupo de portas?] */
+const WP_PISTA=[
+  [0,98],[0,78],[0,50,"pista1"],[0,36],[0,27],[null,11],[0,5],
+  [-2,-2],[2,-11],[-2,-19],[2,-27],[0,-35],[0,-48],
+  [0,-68,"pista2"],[0,-72],[0,-90],[0,-114]];
+function wpPistaDoCheckpoint(cp){
+  /* ao cair e voltar ao checkpoint, retoma os waypoints dali */
+  const mapa=[0,0,1,2,3,5,7,12,13,15,16];
+  return mapa[Math.min(cp,mapa.length-1)]||0;
+}
+function entradaBotPista(j,dt){
+  const ia=j.ia;
+  botAgarrar(j,dt);
+  if(j.terminou)return {x:0,z:0,pular:Math.random()<dt*1.6&&j.noChao};
+  /* erros ocasionais: tropeça, perde o ritmo por um instante */
+  ia.erroT-=dt;
+  let velocidade=ia.velPista||8.4;
+  if(ia.erroT<=0){ia.erroT=5+Math.random()*9; ia.tropecoT=0.7+Math.random()*0.9;}
+  if(ia.tropecoT>0){ia.tropecoT-=dt; velocidade*=0.45;}
+  let wp=WP_PISTA[Math.min(ia.wpPista,WP_PISTA.length-1)];
+  let alvoX;
+  if(wp[2]){
+    /* fileira de portas: tenta a escolhida; bateu numa sólida, troca */
+    const fileira=portas.filter(p=>p.grupo===wp[2]);
+    if(ia.portaTentada>=0){
+      ia.portaEscolhida=(ia.portaTentada+1+Math.floor(Math.random()*2))%3;
+      ia.portaTentada=-1;
+    }
+    alvoX=fileira[ia.portaEscolhida].x;
+  }else if(wp[0]==null){
+    alvoX=PISTA_X+(((parseInt(j.id.slice(1))||0)%2)?3.5:-3.5);  // trampolim
+  }else alvoX=PISTA_X+wp[0];
+  const alvo=new THREE.Vector3(alvoX,0,wp[1]);
+  const distAlvo=Math.hypot(alvo.x-j.pos.x,alvo.z-j.pos.z);
+  if(distAlvo<2.2||j.pos.z<wp[1]-3){
+    if(ia.wpPista<WP_PISTA.length-1)ia.wpPista++;
+    wp=WP_PISTA[Math.min(ia.wpPista,WP_PISTA.length-1)];
+  }
+  const e=irPara(j,alvo,velocidade);
+  const preso=botPreso(j,dt,true);
+  let pular=preso&&j.noChao;
+  /* plataformas suspensas e trampolins: pula nas bordas */
+  if(j.noChao&&j.pos.z<4&&j.pos.z>-38&&Math.random()<dt*1.7)pular=true;
+  if(j.noChao&&Math.abs(j.pos.z-13)<2.5&&Math.abs(Math.abs(j.pos.x-PISTA_X)-3.5)<2)pular=false;
+  /* reta final: empurrão liberado contra quem estiver do lado */
+  if(j.pos.z<-78&&j.cdEmpurrao<=0){
+    for(const o of jogadores){
+      if(o===j||!o.vivo||o.espectador)continue;
+      const d=o.pos.distanceTo(j.pos);
+      if(d<1.9&&Math.random()<dt*1.4)
+        empurrar(j,new THREE.Vector3((o.pos.x-j.pos.x)/(d||1),0,(o.pos.z-j.pos.z)/(d||1)));
+    }
+  }
+  return {x:e.x,z:e.z,pular,velocidade};
 }
 function entradaBotEscuro(j,dt){
   const ia=j.ia; ia.recalcular-=dt;
@@ -1674,7 +2777,13 @@ function posicoesLobby(n){
 function posicoesArena(n){const p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;p.push(new THREE.Vector3(ARENA.x+Math.cos(a)*9.5,ARENA.y+0.2,ARENA.z+Math.sin(a)*6));}return p;}
 function posicoesMinigame(mg,n){
   const p=[];
-  if(mg==="corrida"){
+  if(mg==="final"){
+    for(let i=0;i<n;i++)p.push(new THREE.Vector3(FINAL.x+(i===0?-11:11),FINAL.y+0.4,FINAL.z));
+  }else if(mg==="tiro"){
+    for(let i=0;i<n;i++)p.push(new THREE.Vector3(TIRO.x+(i-(n-1)/2)*4.5,TIRO.y+0.2,TIRO.z+9));
+  }else if(mg==="pista"){
+    for(let i=0;i<n;i++)p.push(new THREE.Vector3(PISTA_X+(i%4-1.5)*2.6,PISTA_Y+0.2,116-Math.floor(i/4)*2.6));
+  }else if(mg==="corrida"){
     for(let i=0;i<n;i++)p.push(new THREE.Vector3(CORRIDA_X+(i%4-1.5)*2.6,CORRIDA_Y+0.2,42-Math.floor(i/4)*2.4));
   }else if(mg==="escuro"){
     for(let i=0;i<n;i++){
@@ -1691,7 +2800,7 @@ function posicoesMinigame(mg,n){
   return p;
 }
 function yawInicial(mg,pos){
-  if(mg==="corrida")return Math.PI;                    // olhando p/ -Z
+  if(mg==="corrida"||mg==="pista"||mg==="tiro")return Math.PI;  // olhando p/ -Z
   if(mg==="escuro")return Math.PI;
   const c=centroMinigame();
   return Math.atan2(c.x-pos.x,c.z-pos.z);
@@ -1709,27 +2818,50 @@ function limparJogadores(){[...jogadores].forEach(removerJogador);eu=null;}
 function montarSolo(){
   limparJogadores(); online=false; souAnfitriao=true; codigoSala="";
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
+  aplicarMedalhaLocal(eu);
   for(let i=0;i<5;i++)novoJogador("b"+i,NOMES_BOT[i],CORES[(corEscolhida+1+i)%CORES.length],"bot");
   entrarLobby(true);
 }
+function completarComBotsLobby(){
+  /* online: o lobby já nasce com bots zoando e disputando as vagas
+     (mínimo 6 participantes); amigo que entra troca de lugar com um bot */
+  if(!online||!souAnfitriao)return;
+  while(jogadores.length<6){
+    const bi=jogadores.filter(j=>j.tipo==="bot").length;
+    novoJogador("b"+(proximoId++),NOMES_BOT[bi%NOMES_BOT.length],
+      CORES[jogadores.length%CORES.length],"bot");
+  }
+}
 function resetarJogadorRodada(j){
-  j.vivo=true; j.acertos=0; j.checkpoint=0; j.terminou=false; j.lugar=0;
+  j.vivo=true; j.espectador=false; j.acertos=0; j.checkpoint=0; j.terminou=false; j.lugar=0;
   j.baterias=0; j.eliminado=false; j.progresso=0; j.balaUsada=false;
   j.travadoAte=0; j.reacao=null; j.reparos=0; j.pontuouRodada=false;
   j.agarrando=null; j.agarradoPor=null; j.ia.caminho=[]; j.ia.jaAtirouDuelo=false;
   j.ia.reacaoBot=0.35+Math.random()*0.85;
   j.ia.portaEscolhida=Math.floor(Math.random()*3); j.ia.portaTentada=-1;
+  j.ia.wpPista=0; j.ia.velPista=8.0+Math.random()*1.7; j.ia.erroT=4+Math.random()*8;
+  j.pontosTiro=0; j.combo=0; j.comboMax=0; j.acertosTiro=0; j.finalista=false;
+  j.vida=100; j.quedas=0; j.campeao=false;
+  j.ia.habilidadeTiro=0.35+Math.random()*0.55; j.ia.tiroT=0.6+Math.random()*1.2;
 }
 function entrarLobby(teleportarTodos){
   fase="lobby"; mgAtual=null; tempoRodada=0; prontoT=0;
+  for(const bomba of [...bombasLobby])removerBombaVisual(bomba);
+  bombasLobby=[]; bombaT=3.5;
+  for(const bloco of blocosLobby)definirBlocoLobby(bloco,true);
+  completarComBotsLobby();   // todos voltam a disputar a classificação
   if(souAnfitriao)sortearPortasFalsas();
   aplicarIluminacao(false);
   if(monstro)monstro.visual.visible=false;
   const pos=posicoesLobby(jogadores.length);
   jogadores.forEach((j,i)=>{
-    j.vivo=true; j.pronto=false; j.agarrando=null; j.agarradoPor=null;
+    j.vivo=true; j.pronto=false; j.espectador=false; j.semVagaAvisado=false; j.finalista=false; j.campeao=false; j.tituloRegistrado=false;
+    j.agarrando=null; j.agarradoPor=null;
     j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
-    j.ia.esperaPronto=2+Math.random()*7;
+    /* bots zoam um pouco e disputam as vagas cada um no seu ritmo;
+       online eles só disparam depois do primeiro humano classificar */
+    j.ia.esperaPronto=online?(0.6+(i%5)*1.1+Math.random()*2.5)
+                            :(1.2+i*1.2+Math.random()*3.5);
     teleportar(j,pos[i],Math.PI);
     definirFantasma(j,false);
     atualizarFerramenta(j);
@@ -1738,11 +2870,13 @@ function entrarLobby(teleportarTodos){
   atualizarHUD();
 }
 function sortearOrdemMinigames(){
-  ordemMinigames=MINIGAMES.map(m=>m.id);
-  for(let i=ordemMinigames.length-1;i>0;i--){
+  /* legado do ciclo antigo; o fluxo atual é Fase 1 -> 2 -> 3 -> 4 */
+  const outros=MINIGAMES.map(m=>m.id).filter(id=>id!=="pista");
+  for(let i=outros.length-1;i>0;i--){
     const k=Math.floor(Math.random()*(i+1));
-    [ordemMinigames[i],ordemMinigames[k]]=[ordemMinigames[k],ordemMinigames[i]];
+    [outros[i],outros[k]]=[outros[k],outros[i]];
   }
+  ordemMinigames=["pista",...outros];
 }
 function prepararMinigame(mg,seed){
   mgAtual=mg;
@@ -1758,6 +2892,9 @@ function prepararMinigame(mg,seed){
     lanterna.bateria=100; lanterna.ligada=true;
   }
   if(mg==="duelo"){duelo.estado="espera"; duelo.t=2.6+Math.random()*3.4; duelo.sinalEm=0;}
+  if(mg==="final"){finalTileT=0; finalTiles.forEach(t=>definirTileFinal(t,true));}
+  if(mg==="tiro"){limparAlvos(); spawnAlvoT=0;
+    if(souAnfitriao)for(let i=0;i<6;i++)spawnAlvo();}
   if(mg==="jangada"){
     jangada.tiles.forEach(t=>{t.inteiro=true;t.mesh.visible=true;});
     jangada.meteoros.forEach(m=>cena.remove(m.mesh));
@@ -1767,7 +2904,7 @@ function prepararMinigame(mg,seed){
 }
 function atualizarFerramenta(j){
   const v=j.visual;
-  v.pistola.visible=(mgAtual!=="jangada"&&mgAtual!=="escuro"&&mgAtual!=="corrida");
+  v.pistola.visible=(mgAtual!=="jangada"&&mgAtual!=="escuro"&&mgAtual!=="corrida"&&mgAtual!=="pista");
   v.martelo.visible=(mgAtual==="jangada");
   v.lanternaMesh.visible=(mgAtual==="escuro");
 }
@@ -1785,33 +2922,105 @@ function aplicarIluminacao(escuro){
 }
 function iniciarRodada(mgForcado){
   if(!souAnfitriao||fase!=="lobby")return;
-  /* completa com bots até 6 (mínimo p/ festa boa), teto 8 */
-  if(online){
-    const alvo=Math.min(8,Math.max(6,jogadores.length));
-    let bi=jogadores.filter(j=>j.tipo==="bot").length;
-    while(jogadores.length<alvo){
-      novoJogador("b"+(bi++),NOMES_BOT[(bi-1)%NOMES_BOT.length],CORES[jogadores.length%CORES.length],"bot");
-    }
-    transmitirElenco();
+  /* botão do anfitrião força o início: as vagas que faltam vão
+     para quem estiver mais perto da linha */
+  const vagas=vagasClassificacao();
+  if(classificados().length<vagas){
+    jogadores.filter(j=>!j.pronto).sort((a,b)=>a.pos.z-b.pos.z)
+      .slice(0,vagas-classificados().length)
+      .forEach(j=>marcarPronto(j,true));
   }
-  if(rodada===0||ordemMinigames.length<5)sortearOrdemMinigames();
-  const mg=mgForcado||ordemMinigames[rodada%5];
-  rodada++; fase="contagem"; contagemT=3.4;
+  const dentro=classificados();
+  const fora=jogadores.filter(j=>!j.pronto);
+  const mg=mgForcado||"pista";   // Fase 2 = Pista Gigante
+  rodada=2; fase="contagem"; contagemT=3.4;
   tempoRodada=mgInfo(mg).tempo;
   const seed=Math.floor(Math.random()*1e9);
   prepararMinigame(mg,seed);
-  const pos=posicoesMinigame(mg,jogadores.length);
-  jogadores.forEach((j,i)=>{
+  const pos=posicoesMinigame(mg,dentro.length);
+  const centro=centroMinigame();
+  let idxDentro=0,idxFora=0;
+  jogadores.forEach(j=>{
+    const classificado=j.pronto;
     resetarJogadorRodada(j);
     j.pronto=false; j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
-    teleportar(j,pos[i],yawInicial(mg,pos[i]));
+    j.espectador=!classificado;
+    if(classificado){
+      const p=pos[idxDentro++];
+      teleportar(j,p,yawInicial(mg,p));
+    }else{
+      /* espectador translúcido voando sobre a arena, sem pontuar */
+      j.vivo=false;
+      const a=idxFora++*1.7;
+      teleportar(j,new THREE.Vector3(centro.x+Math.cos(a)*3,centro.y+7,centro.z+Math.sin(a)*3),Math.PI);
+      definirFantasma(j,true);
+    }
   });
-  camYaw=(mg==="corrida"||mg==="escuro")?0:Math.atan2(eu.pos.x-centroMinigame().x,eu.pos.z-centroMinigame().z);
+  camYaw=(mg==="corrida"||mg==="pista"||mg==="escuro")?0:Math.atan2(eu.pos.x-centro.x,eu.pos.z-centro.z);
   esconderAviso();
-  mostrarBanner(mgInfo(mg).nome,"rodada "+rodada+" de 5 · "+mgInfo(mg).objetivo);
-  SONS.bip();
+  if(eu&&eu.espectador){
+    mostrarBanner("Você ficou de fora desta fase",
+      "FASE 2 — "+mgInfo(mg).nome+" · espectando translúcido, na próxima você disputa de novo");
+    SONS.derrota();
+  }else{
+    mostrarBanner("FASE 2 — "+mgInfo(mg).nome,
+      mgInfo(mg).objetivo);
+    SONS.bip();
+  }
   if(online)transmitir({t:"rodada",rodada:rodada,mg:mg,seed:seed,
-    ordem:jogadores.map(j=>j.id),
+    ordem:dentro.map(j=>j.id),espectadores:fora.map(j=>j.id),
+    falsas:portas.map(p=>p.falsa?1:0).join("")});
+  atualizarHUD();
+}
+function iniciarFase3(){ iniciarRoundTiro(1); }
+function iniciarRoundTiro(round){
+  /* Fase 3 — Tiro ao Alvo em 3 rounds curtos, pontos somados nos
+     três; só quem disputou a Fase 2 joga, resto especta. */
+  if(!souAnfitriao)return;
+  roundTiro=round;
+  const dentro=participantesRodada();
+  const fora=jogadores.filter(j=>j.espectador);
+  rodada=3; fase="contagem"; contagemT=3.4;
+  tempoRodada=mgInfo("tiro").tempo;
+  const seed=Math.floor(Math.random()*1e9);
+  prepararMinigame("tiro",seed);
+  const pos=posicoesMinigame("tiro",dentro.length);
+  const centro=centroMinigame();
+  let idxDentro=0,idxFora=0;
+  jogadores.forEach(j=>{
+    const participa=!j.espectador;
+    const pontosAcumulados=j.pontosTiro,acertosAcumulados=j.acertosTiro,comboMaxAcumulado=j.comboMax;
+    resetarJogadorRodada(j);
+    if(round>1){   // placar acumulado da fase continua entre os rounds
+      j.pontosTiro=pontosAcumulados; j.acertosTiro=acertosAcumulados;
+      j.comboMax=comboMaxAcumulado;
+    }
+    j.pronto=false; j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
+    j.espectador=!participa;
+    if(participa){
+      const p=pos[idxDentro++];
+      teleportar(j,p,yawInicial("tiro",p));
+    }else{
+      j.vivo=false;
+      const a=idxFora++*1.7;
+      teleportar(j,new THREE.Vector3(centro.x+Math.cos(a)*3,centro.y+7,centro.z+Math.sin(a)*3),Math.PI);
+      definirFantasma(j,true);
+    }
+  });
+  camYaw=0; camPitch=0.18;
+  esconderAviso();
+  const lider=[...dentro].sort((a,b)=>b.pontosTiro-a.pontosTiro)[0];
+  if(eu&&eu.espectador){
+    mostrarBanner("FASE 3 — Tiro ao Alvo · Round "+round+"/3","você especta esta fase translúcido");
+    SONS.derrota();
+  }else{
+    mostrarBanner("FASE 3 — Tiro ao Alvo · Round "+round+"/3",
+      round===1?"acerte os alvos! Dourado vale mais · os 2 melhores no total vão para a final"
+        :"placar acumulado: "+(lider?lider.nome+" lidera com "+lider.pontosTiro+" pts de mira":""));
+    SONS.bip();
+  }
+  if(online)transmitir({t:"rodada",rodada:rodada,mg:"tiro",seed:seed,roundTiro:round,
+    ordem:dentro.map(j=>j.id),espectadores:fora.map(j=>j.id),
     falsas:portas.map(p=>p.falsa?1:0).join("")});
   atualizarHUD();
 }
@@ -1831,13 +3040,19 @@ function registrarQueda(j){
     return;
   }
   if(!j.vivo||j.terminou)return;
-  if(mgAtual==="corrida"){
+  if(mgAtual==="final"){
+    if(souAnfitriao)registrarQuedaFinal(j,null);
+    else if(j===eu)enviar({t:"caiu"});
+    return;
+  }
+  if(mgAtual==="corrida"||mgAtual==="pista"){
     /* zona de queda: volta pro último checkpoint */
-    const cp=CHECKPOINTS[j.checkpoint];
+    const cp=checkpointsAtual()[j.checkpoint];
     if(j===eu){SONS.grito();avisar("Você caiu! De volta ao checkpoint "+(j.checkpoint+1)+".");}
     else if(eu&&j.pos.distanceTo(eu.pos)<26)SONS.grito();
     respingos(j.pos,0x9fe3ff,16,3.4);
-    teleportar(j,new THREE.Vector3(cp.pos[0]+(Math.random()-0.5)*3,CORRIDA_Y+0.4,cp.pos[1]),Math.PI);
+    teleportar(j,new THREE.Vector3(cp.pos[0]+(Math.random()-0.5)*3,(cp.pos[2]!=null?cp.pos[2]:CORRIDA_Y)+0.4,cp.pos[1]),Math.PI);
+    if(mgAtual==="pista")j.ia.wpPista=wpPistaDoCheckpoint(j.checkpoint);
     return;
   }
   if(mgAtual==="escuro"||mgAtual==="duelo"){
@@ -1869,15 +3084,40 @@ function registrarQueda(j){
   atualizarHUD();
 }
 function darPontos(j,pontos){
-  if(j.pontuouRodada)return;
+  if(j.pontuouRodada||j.espectador)return;   // espectador não pontua
   j.score+=pontos; j.pontuouRodada=true;
 }
 function terminarRodada(vencedor,motivo){
   if(!souAnfitriao||fase==="fim"||fase==="lobby")return;
-  fase="fim"; fimT=4.5;
-  if(mgAtual==="corrida"){
+  if(mgAtual==="final"){
+    /* tempo esgotado no duelo: vence quem tem mais quedas (depois, mais vida) */
+    const dentro=participantesRodada().sort((a,b)=>(b.quedas-a.quedas)||(b.vida-a.vida));
+    if(dentro[0])terminarFinal(dentro[0]);
+    return;
+  }
+  fase="fim"; fimT=(mgAtual==="tiro")?(roundTiro<3?4:7):4.5;
+  if(mgAtual==="tiro"&&roundTiro<3){
+    limparAlvos();
+    const ranking=participantesRodada().sort((a,b)=>b.pontosTiro-a.pontosTiro);
+    anunciarFim(ranking[0]?ranking[0].id:null);
+    if(online)transmitir({t:"fim",vencedor:ranking[0]?ranking[0].id:null,mg:mgAtual,
+      roundTiro:roundTiro,finalistas:[],
+      placar:jogadores.map(j=>[j.id,j.score])});
+    atualizarHUD();
+    return;
+  }
+  if(mgAtual==="tiro"){
+    /* classificação da Fase 3: melhores pontuações de mira passam
+       para a fase final (metade dos participantes, ex.: 4 -> 2) */
+    const ranking=participantesRodada().sort((a,b)=>
+      (b.pontosTiro-a.pontosTiro)||(b.comboMax-a.comboMax)||(b.acertosTiro-a.acertosTiro));
+    const vagasFinal=Math.min(2,ranking.length);   // sempre 2 finalistas
+    ranking.forEach((j,i)=>{j.lugar=i+1; j.finalista=i<vagasFinal;});
+    if(!vencedor)vencedor=ranking[0]||null;
+    limparAlvos();
+  }else if(mgAtual==="corrida"||mgAtual==="pista"){
     /* quem não terminou pontua pelo progresso (checkpoint + distância) */
-    const restantes=jogadores.filter(j=>!j.terminou)
+    const restantes=participantesRodada().filter(j=>!j.terminou)
       .sort((a,b)=>progressoCorrida(b)-progressoCorrida(a));
     restantes.forEach((j,i)=>{
       j.lugar=chegadaOrdem.length+i+1;
@@ -1886,7 +3126,7 @@ function terminarRodada(vencedor,motivo){
     if(!vencedor)vencedor=chegadaOrdem[0]?porId(chegadaOrdem[0]):restantes[0]||null;
   }else if(mgAtual==="escuro"){
     const escapados=escuroOrdem.map(id=>porId(id)).filter(Boolean);
-    const restantes=jogadores.filter(j=>!j.terminou)
+    const restantes=participantesRodada().filter(j=>!j.terminou)
       .sort((a,b)=>(b.baterias-a.baterias)||((a.eliminado?1:0)-(b.eliminado?1:0)));
     restantes.forEach((j,i)=>{
       j.lugar=escapados.length+i+1;
@@ -1894,7 +3134,7 @@ function terminarRodada(vencedor,motivo){
     });
     if(!vencedor)vencedor=escapados[0]||restantes[0]||null;
   }else if(mgAtual==="duelo"){
-    const ranking=[...jogadores].sort((a,b)=>
+    const ranking=participantesRodada().sort((a,b)=>
       (b.acertos-a.acertos)||
       ((a.reacao==null?9:a.reacao)-(b.reacao==null?9:b.reacao))||
       ((b.vivo?1:0)-(a.vivo?1:0)));
@@ -1907,24 +3147,54 @@ function terminarRodada(vencedor,motivo){
     if(!vencedor)vencedor=restantes[0]||null;
   }
   anunciarFim(vencedor?vencedor.id:null);
-  if(online)transmitir({t:"fim",vencedor:vencedor?vencedor.id:null,mg:mgAtual,
+  if(online)transmitir({t:"fim",vencedor:vencedor?vencedor.id:null,mg:mgAtual,roundTiro:roundTiro,
+    finalistas:jogadores.filter(j=>j.finalista).map(j=>j.id),
     placar:jogadores.map(j=>[j.id,j.score])});
   atualizarHUD();
 }
 function anunciarFim(vencedorId){
   const v=vencedorId?porId(vencedorId):null;
   const nomeMg=mgAtual?mgInfo(mgAtual).nome:"rodada";
-  if(v&&eu&&v.id===eu.id){mostrarBanner("VOCÊ VENCEU!","venceu "+nomeMg+" · rodada "+rodada+" de 5");SONS.vitoria();}
-  else if(v){mostrarBanner(v.nome+" venceu!","venceu "+nomeMg+" · rodada "+rodada+" de 5");SONS.derrota();}
+  if(mgAtual==="tiro"&&roundTiro<3){
+    const ranking=participantesRodada().sort((a,b)=>b.pontosTiro-a.pontosTiro);
+    mostrarBanner("Fim do Round "+roundTiro+"/3",
+      "placar acumulado da Fase 3: "+
+      ranking.map(j=>j.nome+" "+j.pontosTiro).join(" · "));
+    SONS.bip();
+    return;
+  }
+  if(mgAtual==="tiro"){
+    const finalistas=jogadores.filter(j=>j.finalista);
+    const campeao=[...jogadores].sort((a,b)=>b.score-a.score)[0];
+    mostrarBanner("Finalistas definidos!",
+      finalistas.map(j=>j.nome).join("  x  ")+" — preparando a FASE 4, o duelo final 1x1!");
+    if(eu&&eu.finalista)SONS.vitoria(); else SONS.derrota();
+    avisar("Fim da Fase 3! Finalistas: "+finalistas.map(j=>j.nome).join(" x ")+
+      ". Quem não passou assiste à Fase 4 como espectador.");
+    return;
+  }
+  if(mgAtual==="pista"){
+    mostrarBanner(v?(v.id===(eu&&eu.id)?"VOCÊ VENCEU A PISTA!":v.nome+" venceu a Pista!"):"Fim da Pista Gigante",
+      "FASE 2 encerrada · preparando a FASE 3 — Tiro ao Alvo");
+    if(v&&eu&&v.id===eu.id)SONS.vitoria(); else SONS.derrota();
+    return;
+  }
+  if(v&&eu&&v.id===eu.id){mostrarBanner("VOCÊ VENCEU!","venceu "+nomeMg+" · "+rotuloFaseAtual());SONS.vitoria();}
+  else if(v){mostrarBanner(v.nome+" venceu!","venceu "+nomeMg+" · "+rotuloFaseAtual());SONS.derrota();}
   else{mostrarBanner("Empate molhado!","ninguém sobrou de pé");SONS.derrota();}
 }
 function voltarAoLobby(novaPartida){
-  const eraUltima=rodada>=5;
-  if(eraUltima||novaPartida){
-    const campeao=[...jogadores].sort((a,b)=>b.score-a.score)[0];
+  const fimDePartida=mgAtual==="final"||novaPartida;
+  if(fimDePartida){
+    const campeao=jogadores.find(j=>j.campeao)||
+      [...jogadores].sort((a,b)=>b.score-a.score)[0];
+    const finalistas=jogadores.filter(j=>j.finalista).map(j=>j.nome);
+    const medalhaCampeao=campeao?iconeMedalha(campeao.medalha):"";
     entrarLobby(false);
-    if(campeao)mostrarBanner(campeao.id===(eu&&eu.id)?"CAMPEÃO DA FESTA!":campeao.nome+" é o campeão!",
-      "fim das 5 rodadas · "+campeao.score+" pts · placar zerado pra próxima partida");
+    if(campeao)mostrarBanner("CAMPEÃO DOS CAMPEÕES!",
+      (medalhaCampeao?medalhaCampeao+" ":"")+campeao.nome+
+      (finalistas.length?" · finalistas: "+finalistas.join(" x "):"")+
+      " · nova partida: Fase 1 de novo!");
     if(campeao&&eu&&campeao.id===eu.id)SONS.vitoria();
     jogadores.forEach(j=>j.score=0); rodada=0; ordemMinigames=[];
   }else{
@@ -1933,41 +3203,50 @@ function voltarAoLobby(novaPartida){
   if(online&&souAnfitriao){transmitir({t:"lobby",novaPartida:rodada===0});transmitirElenco();}
   if(!mouseCapturado()&&performance.now()-ultimoGesto<1200)capturarMouse();
   atualizarBotaoCaptura();
-  avisar("Atravesse a ilha até o portal PRONTO para ficar pronto!"+
-    (souAnfitriao?" (ou comece pelo botão)":""));
+  avisar("FASE 1 — classificação! Atravesse a linha: só os primeiros "+
+    vagasClassificacao()+" se classificam para a Fase 2."+
+    (souAnfitriao?" (ou force pelo botão)":""));
   atualizarHUD();
 }
 /* ================= lógica de cada minigame ================= */
+function checkpointsAtual(){return mgAtual==="pista"?CHECKPOINTS_PISTA:CHECKPOINTS;}
+function chegadaZAtual(){return mgAtual==="pista"?CHEGADA_PISTA_Z:CHEGADA_Z;}
 function progressoCorrida(j){
-  return j.checkpoint*1000+(44-j.pos.z);
+  return j.checkpoint*1000+((mgAtual==="pista"?124:44)-j.pos.z);
 }
 function atualizarCorrida(dt){
   for(const j of jogadores){
     if(j.tipo==="remoto"&&!souAnfitriao)continue;
     if(!j.vivo||j.terminou)continue;
     /* checkpoints invisíveis */
-    while(j.checkpoint<CHECKPOINTS.length-1&&j.pos.z<CHECKPOINTS[j.checkpoint+1].z){
+    const cps=checkpointsAtual();
+    while(j.checkpoint<cps.length-1&&j.pos.z<cps[j.checkpoint+1].z){
       j.checkpoint++;
-      if(j===eu){SONS.checkpoint();avisar("Checkpoint "+(j.checkpoint+1)+" de "+CHECKPOINTS.length+"!");}
+      if(j===eu){SONS.checkpoint();avisar("Checkpoint "+(j.checkpoint+1)+" de "+cps.length+"!");}
       else if(eu&&j.pos.distanceTo(eu.pos)<20)SONS.pop();
     }
     j.progresso=progressoCorrida(j);
-    if(j.pos.z<CHEGADA_Z&&j.pos.y>CORRIDA_Y-2){
+    if(j.pos.z<chegadaZAtual()&&j.pos.y>(mgAtual==="pista"?PISTA_Y:CORRIDA_Y)-2){
       if(souAnfitriao)registrarChegada(j);
       else if(j===eu)enviar({t:"cheguei"});
     }
   }
   if(souAnfitriao&&fase==="rodada"){
-    if(jogadores.every(j=>j.terminou))
+    const participantes=participantesRodada();
+    if(participantes.length&&participantes.every(j=>j.terminou))
       terminarRodada(chegadaOrdem[0]?porId(chegadaOrdem[0]):null,"todos");
-    else if(jogadores.filter(j=>j.terminou).length>=jogadores.length-1&&tempoRodada>15){
+    else if(mgAtual==="pista"&&participantes.some(j=>j.terminou)&&tempoRodada>25){
+      tempoRodada=25; avisar("Alguém chegou! Últimos 25 segundos pra cruzar a chegada!");
+      if(online)transmitir({t:"aviso",texto:"Alguém chegou! Últimos 25 segundos pra cruzar a chegada!"});
+    }
+    else if(participantes.filter(j=>j.terminou).length>=participantes.length-1&&tempoRodada>15){
       tempoRodada=15; avisar("Quase todo mundo chegou! Últimos 15 segundos!");
       if(online)transmitir({t:"aviso",texto:"Quase todo mundo chegou! Últimos 15 segundos!"});
     }
   }
 }
 function registrarChegada(j){
-  if(j.terminou||!souAnfitriao)return;
+  if(j.terminou||j.espectador||!souAnfitriao)return;
   j.terminou=true;
   chegadaOrdem.push(j.id);
   j.lugar=chegadaOrdem.length;
@@ -2039,9 +3318,10 @@ function atualizarEscuro(dt){
   }
   atualizarMonstro(dt);
   if(fase==="rodada"){
-    if(jogadores.every(j=>j.terminou||j.eliminado))
+    const participantes=participantesRodada();
+    if(participantes.length&&participantes.every(j=>j.terminou||j.eliminado))
       terminarRodada(escuroOrdem[0]?porId(escuroOrdem[0]):null,"todos");
-    else if(jogadores.filter(j=>j.terminou||j.eliminado).length>=jogadores.length-1&&tempoRodada>15){
+    else if(participantes.filter(j=>j.terminou||j.eliminado).length>=participantes.length-1&&tempoRodada>15){
       tempoRodada=15; avisar("Últimos 15 segundos no labirinto!");
       if(online)transmitir({t:"aviso",texto:"Últimos 15 segundos no labirinto!"});
     }
@@ -2272,9 +3552,20 @@ function tileMirado(j,dir){
   const ponto=origem.clone().addScaledVector(dir,t);
   return tileEm(ponto.x,ponto.z);
 }
+function rotuloFaseAtual(){
+  if(mgAtual==="pista")return "FASE 2 — Pista Gigante";
+  if(mgAtual==="tiro")return "FASE 3 — Tiro ao Alvo · Round "+roundTiro+"/3";
+  if(mgAtual==="final"){
+    const dentro=participantesRodada();
+    const round=Math.min(7,dentro.reduce((t,j)=>t+j.quedas,0)+1);
+    return "FASE 4 — Duelo Final 1x1 · Round "+round+"/7";
+  }
+  return "FASE 2 — "+(mgAtual?mgInfo(mgAtual).nome:"");
+}
 /* ---------------- HUD ---------------- */
-function mostrarBanner(html,sub){
-  const b=$("banner"); b.innerHTML=html+(sub?"<small>"+sub+"</small>":"");
+function mostrarBanner(texto,sub){
+  /* texto puro sempre escapado: nome de jogador online não injeta HTML */
+  const b=$("banner"); b.innerHTML=escapar(texto)+(sub?"<small>"+escapar(sub)+"</small>":"");
   b.classList.add("mostra");
   clearTimeout(mostrarBanner._t);
   mostrarBanner._t=setTimeout(()=>b.classList.remove("mostra"),2600);
@@ -2286,54 +3577,127 @@ function avisar(texto){
 }
 function esconderAviso(){const a=$("aviso");a.classList.remove("mostra");a.textContent="";clearTimeout(avisoTimer);}
 function atualizarHUD(){
-  const ordenados=[...jogadores].sort((a,b)=>b.score-a.score);
+  const ordenados=[...jogadores].sort((a,b)=>
+    (mgAtual==="tiro"&&(fase==="rodada"||fase==="contagem"||fase==="fim"))
+      ?(b.pontosTiro-a.pontosTiro)||(b.score-a.score)
+      :b.score-a.score);
   $("placar-linhas").innerHTML=ordenados.map(j=>
-    '<div class="linha'+(j.vivo||j.terminou?"":" fora")+'"><span class="bolinha" style="background:#'+
-    j.cor.toString(16).padStart(6,"0")+'"></span>'+escapar(j.nome)+(j.tipo==="bot"?" (bot)":"")+
-    (fase==="lobby"&&j.pronto?" ✓":"")+
-    '<span class="pts">'+j.score+'</span></div>').join("");
+    '<div class="linha'+(j.espectador?" espectador-linha":(j.vivo||j.terminou?"":" fora"))+
+    (fase==="lobby"&&j.pronto?" pronto-linha":"")+
+    '"><span class="bolinha" style="background:#'+
+    j.cor.toString(16).padStart(6,"0")+'"></span>'+(iconeMedalha(j.medalha)?iconeMedalha(j.medalha)+" ":"")+escapar(j.nome)+(j.tipo==="bot"?" (bot)":"")+
+    (fase==="lobby"&&j.pronto?" ✓ CLASSIFICADO":j.finalista?" ★ FINALISTA":j.espectador?" · espectador":"")+
+    '<span class="pts">'+((mgAtual==="tiro"&&fase!=="lobby")?j.pontosTiro+" mira":(mgAtual==="final"&&!j.espectador)?j.vida+" HP · "+j.quedas+" quedas":j.score)+
+    '</span></div>').join("");
   const nomeMg=mgAtual?mgInfo(mgAtual).nome:"";
   $("fase").textContent=
-    fase==="lobby"?"Ilha do Lobby":
-    fase==="fim"?"Fim da rodada — "+nomeMg:
-    (fase==="contagem"||fase==="rodada")?nomeMg:"";
+    fase==="lobby"?"FASE 1 — Classificação no Lobby":
+    fase==="fim"?(mgAtual==="final"?"CAMPEÃO DOS CAMPEÕES":mgAtual==="tiro"?"Fim da Fase 3":mgAtual==="pista"?"Fim da Fase 2":"Fim da rodada — "+nomeMg):
+    (fase==="contagem"||fase==="rodada")?rotuloFaseAtual():"";
   $("placar").style.display=(tabSegurado||placarFixo||fase==="lobby"||fase==="fim")?"block":"none";
   let crono="";
-  if(fase==="contagem")crono="rodada "+rodada+" de 5 · "+Math.max(1,Math.ceil(contagemT-0.4));
+  if(fase==="contagem")crono=rotuloFaseAtual()+" · "+Math.max(1,Math.ceil(contagemT-0.4));
   else if(fase==="rodada"){
-    crono="rodada "+rodada+" de 5 · "+Math.ceil(Math.max(0,tempoRodada))+"s";
+    crono=rotuloFaseAtual()+" · "+Math.ceil(Math.max(0,tempoRodada))+"s";
     if(mgAtual==="laje"||mgAtual==="jangada")crono+=" · "+vivos().length+" de pé";
-    if(mgAtual==="corrida")crono+=" · "+chegadaOrdem.length+" chegaram";
+    if(mgAtual==="corrida"||mgAtual==="pista")crono+=" · "+chegadaOrdem.length+" chegaram";
+    if(mgAtual==="tiro"&&eu&&!eu.espectador)crono+=" · mira: "+eu.pontosTiro+" pts · combo x"+eu.combo;
+    if(mgAtual==="final"){
+      const dentro=participantesRodada();
+      if(dentro.length===2)crono+=" · "+dentro[0].nome+" "+dentro[0].vida+" HP ("+dentro[0].quedas+
+        ") x ("+dentro[1].quedas+") "+dentro[1].vida+" HP "+dentro[1].nome;
+    }
     if(mgAtual==="escuro")crono+=" · "+escuroOrdem.length+" escaparam";
   }
-  else if(fase==="lobby")crono=rodada>0?("rodada "+rodada+" de 5 jogada"):"partida de 5 rodadas · minigame sorteado";
+  else if(fase==="lobby")crono=jogadores.length+" participantes · "+vagasClassificacao()+" vagas para a Fase 2";
   $("cronometro").textContent=crono;
   let objetivo="";
-  if(fase==="lobby")objetivo="Atravesse a ilha até o portal para ficar pronto";
+  if(fase==="lobby")objetivo=(eu&&eu.pronto)
+    ?"Você se classificou ✓ — esperando as vagas encherem"
+    :(eu&&eu.semVagaAvisado)
+      ?"Vagas cheias — você especta a Fase 2 e disputa de novo na próxima partida"
+      :"Atravesse a linha! Só os primeiros se classificam — desvie das bombas!";
   else if((fase==="rodada"||fase==="contagem")&&mgAtual){
     objetivo=mgInfo(mgAtual).objetivo;
-    if(eu&&mgAtual==="corrida")objetivo=eu.terminou?("Você chegou em "+eu.lugar+"º! Torça (ou agarre) os outros"):
-      "Checkpoint "+(eu.checkpoint+1)+" de "+CHECKPOINTS.length+" · corra pra CHEGADA!";
-    if(eu&&mgAtual==="escuro")objetivo="Baterias: "+eu.baterias+"/3 · lanterna (F): "+
+    if(eu&&eu.espectador)objetivo="Você está espectando translúcido — na próxima partida dispute de novo!";
+    else if(eu&&(mgAtual==="corrida"||mgAtual==="pista"))objetivo=eu.terminou?("Você chegou em "+eu.lugar+"º! Torça (ou agarre) os outros"):
+      "Checkpoint "+(eu.checkpoint+1)+" de "+checkpointsAtual().length+" · corra pra CHEGADA!";
+    else if(eu&&mgAtual==="tiro")objetivo=
+      "Mira: "+eu.pontosTiro+" pts · combo x"+eu.combo+" · dourado vale 15, errar quebra o combo";
+    else if(eu&&mgAtual==="final")objetivo=
+      "Sua vida: "+eu.vida+"/100 · quedas: "+eu.quedas+" (melhor de 7) · cuidado com o caos da arena!";
+    else if(eu&&mgAtual==="escuro")objetivo="Baterias: "+eu.baterias+"/3 · lanterna (F): "+
       Math.ceil(lanterna.bateria)+"%"+(eu.baterias>=3?" · portal ABERTO!":"");
-    if(eu&&mgAtual==="duelo")objetivo=duelo.estado==="sinal"?"ATIRE!":
+    else if(eu&&mgAtual==="duelo")objetivo=duelo.estado==="sinal"?"ATIRE!":
       (tempoGlobal<eu.travadoAte?"Arma travada…":"Espere o ATIRE… 1 bala só!");
-    if(eu&&mgAtual==="jangada")objetivo="Blocos consertados por você: "+eu.reparos+" · não caia na água!";
+    else if(eu&&mgAtual==="jangada")objetivo="Blocos consertados por você: "+eu.reparos+" · não caia na água!";
   }
   $("objetivo").textContent=objetivo;
-  const prontos=jogadores.filter(j=>j.pronto).length;
+  const classif=classificados().length, vagas=vagasClassificacao();
   $("prontos").style.display=fase==="lobby"?"block":"none";
-  $("prontos").innerHTML="Prontos: <b>"+prontos+"/"+jogadores.length+"</b>"+
-    (prontos===jogadores.length&&jogadores.length?" · começando!":"");
+  $("prontos").innerHTML="🏁 Classificados: <b>"+classif+"/"+vagas+"</b>"+
+    (classif>=vagas&&vagas?" · vagas cheias, Fase 2 começando!"
+      :vagas-classif===1?" · só resta 1 vaga!":"");
   $("btn-rodada").hidden=!(souAnfitriao&&fase==="lobby");
-  $("btn-rodada").textContent=rodada===0?"Começar rodada 1 de 5":
-    "Próxima rodada ("+(rodada+1)+" de 5)";
+  $("btn-rodada").textContent="Começar a Fase 2 — Pista Gigante";
   atualizarBotaoCaptura();
   $("sala-info").style.display=online?"block":"none";
   if(online){$("sala-codigo").textContent=codigoSala;
     $("sala-gente").textContent=jogadores.length+" na festa"+(souAnfitriao?" · você é o anfitrião":"");}
 }
 function escapar(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+/* medalhas salvas no aparelho do jogador, ligadas ao nome local:
+   campeão ganha a medalha de ouro (uma só; o contador de títulos
+   aumenta a cada conquista) */
+const CHAVE_MEDALHAS="festa-caotica-medalhas-v1";
+function carregarTitulos(){
+  try{return JSON.parse(localStorage.getItem(CHAVE_MEDALHAS)||"{}");}catch(e){return {};}
+}
+function titulosDoNome(nome){
+  const dados=carregarTitulos();
+  return Math.max(0,parseInt(dados[String(nome||"").trim().toLowerCase()])||0);
+}
+function medalhaDosTitulos(titulos){
+  return titulos>=6?"diamante":titulos>=1?"ouro":"";
+}
+function aplicarMedalhaLocal(j){
+  if(!j)return;
+  j.titulos=titulosDoNome(j.nome);
+  j.medalha=medalhaDosTitulos(j.titulos);
+  atualizarSpriteNome(j);
+}
+function atualizarMedalhaMenu(){
+  const nome=nomeEscolhido(), titulos=titulosDoNome(nome);
+  const medalha=medalhaDosTitulos(titulos);
+  $("medalha-info").textContent=titulos>0
+    ?iconeMedalha(medalha)+" "+nome+": "+titulos+(titulos===1?" título":" títulos")+
+     " de campeão"+(medalha==="ouro"?" · medalha de ouro":" · medalha de diamante")
+    :"Nenhum título ainda — vença a Fase 4 para ganhar sua medalha de ouro!";
+}
+function registrarTituloCampeao(campeaoId){
+  /* só o campeão local registra no próprio aparelho (bot não tem) */
+  if(!eu||eu.id!==campeaoId||eu.tituloRegistrado)return;
+  eu.tituloRegistrado=true;
+  const dados=carregarTitulos();
+  const chave=eu.nome.trim().toLowerCase();
+  dados[chave]=(parseInt(dados[chave])||0)+1;
+  try{localStorage.setItem(CHAVE_MEDALHAS,JSON.stringify(dados));}catch(e){}
+  eu.titulos=dados[chave];
+  eu.medalha=medalhaDosTitulos(eu.titulos);
+  atualizarSpriteNome(eu);
+  atualizarMedalhaMenu();
+  if(online&&!souAnfitriao)enviar({t:"medalha",titulos:eu.titulos,medalha:eu.medalha});
+  if(eu.titulos===6){
+    $("revelacao-texto").textContent=
+      "Seis títulos de campeão, "+eu.nome+"! Você conquistou a medalha oculta de diamante, "+
+      "que agora brilha junto do seu nome para todo mundo ver.";
+    $("revelacao").classList.add("mostra");
+    SONS.fanfarra();
+  }else{
+    avisar("🥇 Medalha de ouro sua! Títulos de campeão: "+eu.titulos);
+  }
+  atualizarHUD();
+}
 function nomeEscolhido(){const n=$("nome").value.trim();return n?n.slice(0,14):"Jogador";}
 function statusMenu(texto,erro){const s=$("status");s.textContent=texto;s.className=erro?"erro":"";}
 /* ---------------- rede P2P (PeerJS / WebRTC) ---------------- */
@@ -2342,14 +3706,14 @@ function enviarPara(id,msg){ const c=conexoes.get(id); if(c&&c.open)c.send(msg);
 function transmitir(msg){ conexoes.forEach(c=>{if(c.open)c.send(msg);}); }
 function elencoMsg(){return {t:"elenco",fase:fase,rodada:rodada,mg:mgAtual,
   falsas:portas.map(p=>p.falsa?"1":"0").join(""),
-  lista:jogadores.map(j=>({id:j.id,nome:j.nome,cor:j.cor,bot:j.tipo==="bot",score:j.score,vivo:j.vivo,pronto:j.pronto}))};}
+  lista:jogadores.map(j=>({id:j.id,nome:j.nome,cor:j.cor,bot:j.tipo==="bot",score:j.score,vivo:j.vivo,pronto:j.pronto,espectador:j.espectador,medalha:j.medalha,titulos:j.titulos}))};}
 function transmitirElenco(){ if(souAnfitriao&&online)transmitir(elencoMsg()); }
 function aplicarElenco(msg,meuId){
   if(msg.falsas)portas.forEach((p,i)=>{p.falsa=msg.falsas[i]==="1";});
   const idsNovos=new Set(msg.lista.map(x=>x.id));
   [...jogadores].forEach(j=>{if(j!==eu&&!idsNovos.has(j.id))removerJogador(j);});
   msg.lista.forEach((info,i)=>{
-    if(info.id===meuId){if(eu)eu.score=info.score;return;}
+    if(info.id===meuId){if(eu){eu.score=info.score;eu.espectador=!!info.espectador;}return;}
     let j=porId(info.id);
     if(!j){j=novoJogador(info.id,info.nome,info.cor,"remoto");
       j.alvoPos=new THREE.Vector3();
@@ -2357,8 +3721,14 @@ function aplicarElenco(msg,meuId){
         :posicoesMinigame(msg.mg||"laje",msg.lista.length)[i];
       if(p){j.pos.copy(p); j.alvoPos.copy(p);}
       atualizarFerramenta(j);}
-    j.nome=info.nome; j.score=info.score; j.vivo=info.vivo;
-    if(info.pronto&&!j.pronto){j.pronto=true;j.visual.anelPronto.visible=true;j.visual.seloPronto.visible=true;}
+    j.nome=info.nome; j.score=info.score; j.vivo=info.vivo; j.espectador=!!info.espectador;
+    if(info.medalha!==undefined&&(info.medalha!==j.medalha||info.titulos!==j.titulos)){
+      j.medalha=info.medalha||""; j.titulos=info.titulos||0; atualizarSpriteNome(j);
+    }
+    /* pronto sincroniza nos dois sentidos (marca e reseta no lobby) */
+    j.pronto=!!info.pronto;
+    j.visual.anelPronto.visible=j.pronto&&msg.fase==="lobby";
+    j.visual.seloPronto.visible=j.pronto&&msg.fase==="lobby";
   });
   atualizarHUD();
 }
@@ -2377,9 +3747,10 @@ function criarSala(){
     online=true; souAnfitriao=true;
     limparJogadores();
     eu=novoJogador("h",nomeEscolhido(),CORES[corEscolhida],"local");
+  aplicarMedalhaLocal(eu);
     entrarLobby(true); mostrarJogo();
     statusMenu("");
-    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. Atravessem a ilha até o portal PRONTO pra começar.");
+    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. FASE 1: atravessem a linha — só a primeira metade se classifica para a Pista Gigante!");
   });
   peer.on("connection",conn=>{
     conn.on("open",()=>{});
@@ -2404,7 +3775,9 @@ function entrarSala(){
   peer.on("open",()=>{
     connAnfitriao=peer.connect("festa-caotica-"+codigo.toLowerCase(),{reliable:true});
     connAnfitriao.on("open",()=>{
-      enviar({t:"ola",nome:nomeEscolhido(),cor:CORES[corEscolhida]});
+      const titulos=titulosDoNome(nomeEscolhido());
+      enviar({t:"ola",nome:nomeEscolhido(),cor:CORES[corEscolhida],
+        titulos:titulos,medalha:medalhaDosTitulos(titulos)});
     });
     connAnfitriao.on("data",msg=>{respondeu=true;receberComoConvidado(msg);});
     connAnfitriao.on("close",()=>{ if(fase!=="menu"){avisar("A conexão com o anfitrião caiu. Voltando ao menu…");setTimeout(sairParaMenu,1600);} });
@@ -2433,13 +3806,20 @@ function erroRede(err,criando){
 function receberComoAnfitriao(conn,msg){
   if(!msg||!msg.t)return;
   if(msg.t==="ola"){
+    if(fase==="lobby"&&jogadores.length>=6){
+      const bot=jogadores.find(j=>j.tipo==="bot"&&!j.pronto);
+      if(bot)removerJogador(bot);   // amigo entra no lugar de um bot
+    }
     if(jogadores.length>=8){conn.send({t:"cheia"});setTimeout(()=>conn.close(),300);return;}
     const id="p"+(proximoId++);
     conn._jogadorId=id; conexoes.set(id,conn);
     const j=novoJogador(id,String(msg.nome||"Jogador").slice(0,14),msg.cor||CORES[jogadores.length%CORES.length],"remoto");
+    j.titulos=Math.max(0,Math.min(999,parseInt(msg.titulos)||0));
+    j.medalha=medalhaDosTitulos(j.titulos);
+    atualizarSpriteNome(j);
     j.alvoPos=new THREE.Vector3();
     if(fase==="lobby"||fase==="menu"){j.vivo=true;teleportar(j,posicoesLobby(jogadores.length)[jogadores.length-1],Math.PI);}
-    else{j.vivo=false;const c=centroMinigame();j.pos.set(c.x,c.y+7,c.z);definirFantasma(j,true);}
+    else{j.vivo=false;j.espectador=true;const c=centroMinigame();j.pos.set(c.x,c.y+7,c.z);definirFantasma(j,true);}
     conn.send({t:"bemvindo",seuId:id,fase:fase,rodada:rodada,mg:mgAtual});
     transmitirElenco(); atualizarHUD();
     avisar(j.nome+" entrou na festa!");
@@ -2450,15 +3830,18 @@ function receberComoAnfitriao(conn,msg){
     if(!j.alvoPos)j.alvoPos=new THREE.Vector3();
     j.alvoPos.set(msg.p[0],msg.p[1],msg.p[2]); j.alvoYaw=msg.yaw;
     j.pos.lerp(j.alvoPos,0.65);      // posição p/ validações do anfitrião
-    if(fase==="lobby"&&!j.pronto&&naZonaPronto(j))marcarPronto(j);
+    if(fase==="lobby"&&!j.pronto&&cruzouLinhaPronto(j))marcarPronto(j);
     if(fase==="rodada"&&j.vivo&&!j.terminou){
-      if(mgAtual==="laje"&&msg.p[1]<ARENA.y-9)registrarQueda(j);
+      if(mgAtual==="final"&&msg.p[1]<FINAL.y-7)registrarQueda(j);
+      else if(mgAtual==="laje"&&msg.p[1]<ARENA.y-9)registrarQueda(j);
       else if(mgAtual==="jangada"&&msg.p[1]<-1.6)registrarQueda(j);
-      else if(mgAtual==="corrida"&&msg.p[1]<CORRIDA_Y-6){
+      else if((mgAtual==="corrida"&&msg.p[1]<CORRIDA_Y-6)||
+              (mgAtual==="pista"&&msg.p[1]<PISTA_Y-7)){
         /* caiu da pista: anfitrião manda voltar ao checkpoint dele */
-        const cp=CHECKPOINTS[j.checkpoint];
-        enviarPara(j.id,{t:"checkpoint",x:cp.pos[0],z:cp.pos[1]});
-        j.pos.set(cp.pos[0],CORRIDA_Y+0.4,cp.pos[1]);
+        const cp=checkpointsAtual()[j.checkpoint];
+        enviarPara(j.id,{t:"checkpoint",x:cp.pos[0],z:cp.pos[1],
+          y:(cp.pos[2]!=null?cp.pos[2]:CORRIDA_Y)+0.4});
+        j.pos.set(cp.pos[0],(cp.pos[2]!=null?cp.pos[2]:CORRIDA_Y)+0.4,cp.pos[1]);
         if(j.alvoPos)j.alvoPos.copy(j.pos);
       }
     }
@@ -2473,7 +3856,8 @@ function receberComoAnfitriao(conn,msg){
   else if(msg.t==="acerto"){
     const alvo=porId(msg.alvo); if(!alvo)return;
     const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]);
-    aplicarKnock(alvo,dir,msg.f,msg.s,j);
+    if(mgAtual==="final")aplicarDanoFinal(alvo,j,12);
+    aplicarKnock(alvo,dir,mgAtual==="final"?7:msg.f,mgAtual==="final"?3.5:msg.s,j);
     respingos(alvo.pos.clone().setY(alvo.pos.y+1.1),0xffffff,14,3.2);
   }
   else if(msg.t==="caiu"){ registrarQueda(j); }
@@ -2492,11 +3876,21 @@ function receberComoAnfitriao(conn,msg){
       quebrarPorta(p,j); transmitir({t:"portaQuebrou",id:p.id});
     }
   }
-  else if(msg.t==="cheguei"){ if(mgAtual==="corrida")registrarChegada(j); }
+  else if(msg.t==="cheguei"){ if(mgAtual==="corrida"||mgAtual==="pista")registrarChegada(j); }
   else if(msg.t==="dueloTiro"){
     const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]).normalize();
     j.yaw=Math.atan2(dir.x,dir.z);
     atirarDuelo(j,dir,msg.reacao);
+  }
+  else if(msg.t==="medalha"){
+    j.titulos=Math.max(0,Math.min(999,parseInt(msg.titulos)||0));
+    j.medalha=medalhaDosTitulos(j.titulos);
+    atualizarSpriteNome(j);
+    transmitirElenco(); atualizarHUD();
+  }
+  else if(msg.t==="tiroAlvo"){
+    const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]).normalize();
+    atirarAlvo(j,dir);
   }
   else if(msg.t==="martelo"){
     const tile=jangada.tiles[msg.tile];
@@ -2511,31 +3905,82 @@ function receberComoConvidado(msg){
     online=true; souAnfitriao=false;
     limparJogadores();
     eu=novoJogador(msg.seuId,nomeEscolhido(),CORES[corEscolhida],"local");
+  aplicarMedalhaLocal(eu);
     fase=msg.fase==="menu"?"lobby":msg.fase; rodada=msg.rodada||0; mgAtual=msg.mg||null;
     if(fase==="lobby"){mgAtual=null;teleportar(eu,posicoesLobby(4)[1],Math.PI);camYaw=0;}
-    else{eu.vivo=false;const c=centroMinigame();eu.pos.set(c.x,c.y+7,c.z);definirFantasma(eu,true);}
+    else{eu.vivo=false;eu.espectador=true;const c=centroMinigame();eu.pos.set(c.x,c.y+7,c.z);definirFantasma(eu,true);}
     mostrarJogo(); statusMenu("");
-    avisar("Você entrou na sala "+codigoSala+"! Atravesse a ilha até o portal PRONTO.");
+    avisar("Você entrou na sala "+codigoSala+"! FASE 1: atravesse a linha — só os primeiros se classificam!");
     atualizarHUD();
   }
   else if(msg.t==="elenco"){aplicarElenco(msg,eu?eu.id:null);}
+  else if(msg.t==="prontoDe"){
+    /* anfitrião confirmou: alguém cruzou a linha e está pronto */
+    const j=porId(msg.id);
+    if(j&&fase==="lobby"&&!j.pronto){
+      j.pronto=true;
+      j.visual.anelPronto.visible=true; j.visual.seloPronto.visible=true;
+      respingos(j.pos.clone().setY(j.pos.y+1.3),0x3ddc84,14,3);
+      if(j!==eu){
+        SONS.pop();
+        avisar(j.nome+" se classificou! ✓ Classificados: "+
+          classificados().length+"/"+vagasClassificacao());
+      }
+      atualizarHUD();
+    }
+  }
+  else if(msg.t==="semVaga"){
+    /* anfitrião validou a ordem: cruzou depois das vagas cheias */
+    if(eu&&fase==="lobby"){
+      eu.pronto=false; eu.semVagaAvisado=true;
+      eu.visual.anelPronto.visible=false; eu.visual.seloPronto.visible=false;
+      SONS.trava();
+      avisar("Você cruzou a linha, mas as vagas acabaram! Você especta esta partida.");
+      atualizarHUD();
+    }
+  }
   else if(msg.t==="rodada"){
     rodada=msg.rodada; fase="contagem"; contagemT=3.4;
+    mgAtual=msg.mg;
+    if(msg.roundTiro)roundTiro=msg.roundTiro;
     tempoRodada=mgInfo(msg.mg).tempo;
     prepararMinigame(msg.mg,msg.seed);
     if(msg.falsas)portas.forEach((p,i)=>{p.falsa=msg.falsas[i]==="1";consertarPorta(p);});
     const idx=msg.ordem.indexOf(eu.id);
-    resetarJogadorRodada(eu);
-    eu.pronto=false; eu.visual.anelPronto.visible=false; eu.visual.seloPronto.visible=false;
-    const pos=posicoesMinigame(msg.mg,msg.ordem.length)[Math.max(0,idx)];
-    teleportar(eu,pos,yawInicial(msg.mg,pos));
-    jogadores.forEach(j=>{if(j!==eu){resetarJogadorRodada(j);j.pronto=false;
-      j.visual.anelPronto.visible=false;j.visual.seloPronto.visible=false;}});
-    camYaw=(msg.mg==="corrida"||msg.mg==="escuro")?0:
-      Math.atan2(eu.pos.x-centroMinigame().x,eu.pos.z-centroMinigame().z);
+    const centro=centroMinigame();
+    jogadores.forEach(j=>{
+      const classificado=msg.ordem.includes(j.id);
+      const pontosAcumulados=j.pontosTiro,acertosAcumulados=j.acertosTiro;
+      resetarJogadorRodada(j);
+      if(msg.mg==="tiro"&&roundTiro>1){
+        j.pontosTiro=pontosAcumulados; j.acertosTiro=acertosAcumulados;
+      }
+      j.pronto=false; j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
+      j.espectador=!classificado;
+      j.finalista=(msg.mg==="final"&&classificado);
+      if(!classificado){
+        j.vivo=false;
+        const p=new THREE.Vector3(centro.x,centro.y+7,centro.z);
+        if(j===eu)teleportar(j,p,Math.PI); else {j.pos.copy(p); if(j.alvoPos)j.alvoPos.copy(p);}
+        definirFantasma(j,true);
+      }
+    });
+    if(idx>=0){
+      const pos=posicoesMinigame(msg.mg,msg.ordem.length)[idx];
+      teleportar(eu,pos,yawInicial(msg.mg,pos));
+    }
+    camYaw=(msg.mg==="corrida"||msg.mg==="pista"||msg.mg==="tiro"||msg.mg==="escuro")?0:
+      Math.atan2(eu.pos.x-centro.x,eu.pos.z-centro.z);
     esconderAviso();
-    mostrarBanner(mgInfo(msg.mg).nome,"rodada "+rodada+" de 5 · "+mgInfo(msg.mg).objetivo);
-    SONS.bip();
+    if(eu.espectador){
+      mostrarBanner("Você ficou de fora desta fase",
+        rotuloFaseAtual()+" · espectando translúcido");
+      SONS.derrota();
+    }else{
+      mostrarBanner(rotuloFaseAtual(),
+        mgInfo(msg.mg).objetivo);
+      SONS.bip();
+    }
     atualizarHUD();
   }
   else if(msg.t==="snap"){
@@ -2545,10 +3990,15 @@ function receberComoConvidado(msg){
       const j=porId(item[0]); if(!j)return;
       if(j===eu){
         eu.pronto=fase==="lobby"?(eu.pronto||!!item[7]):!!item[7];
+        eu.visual.anelPronto.visible=eu.pronto&&fase==="lobby";
+        eu.visual.seloPronto.visible=eu.pronto&&fase==="lobby";
         eu.agarrando=item[8]||null;
         eu.agarradoPor=null;
         jogadores.forEach(o=>{if(o.agarrando===eu.id)eu.agarradoPor=o.id;});
         eu.baterias=item[9]||0; eu.terminou=!!item[10];
+        if(item[11]!=null)eu.espectador=!!item[11];
+        if(item[12]!=null){eu.pontosTiro=item[12];eu.combo=item[13]||0;}
+        if(item[14]!=null){eu.vida=item[14];eu.quedas=item[15]||0;}
         return;
       }
       if(!j.alvoPos)j.alvoPos=new THREE.Vector3();
@@ -2559,7 +4009,10 @@ function receberComoConvidado(msg){
       j.visual.seloPronto.visible=j.pronto&&fase==="lobby";
       j.agarrando=item[8]||null; j.agarrarPose=!!item[8];
       j.baterias=item[9]||0; j.terminou=!!item[10];
-      definirFantasma(j,!j.vivo&&!j.terminou&&(fase==="rodada"||fase==="contagem"||fase==="fim"));
+      if(item[11]!=null)j.espectador=!!item[11];
+      if(item[12]!=null){j.pontosTiro=item[12];j.combo=item[13]||0;}
+      if(item[14]!=null){j.vida=item[14];j.quedas=item[15]||0;}
+      definirFantasma(j,(j.espectador||!j.vivo)&&!j.terminou&&(fase==="rodada"||fase==="contagem"||fase==="fim"));
     });
     if(msg.obs){
       const [angSpinners,angGangorras,mascaraPortas]=msg.obs;
@@ -2583,6 +4036,8 @@ function receberComoConvidado(msg){
     });
     if(msg.baterias)labirinto.baterias.forEach((b,i)=>{b.ativa=msg.baterias[i]==="1";});
     if(msg.duelo)duelo.estado=msg.duelo;
+    if(msg.alvos)sincronizarAlvos(msg.alvos);
+    if(msg.buracos)sincronizarBuracos(msg.buracos);
   }
   else if(msg.t==="tiroDe"){const j=porId(msg.id);if(j&&j!==eu)atirarVisual(j,new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]));}
   else if(msg.t==="empurraoDe"){const j=porId(msg.id);if(j){j.bracoT=0.35;if(j.pos.distanceTo(eu.pos)<24)SONS.empurrao();}}
@@ -2598,7 +4053,7 @@ function receberComoConvidado(msg){
   else if(msg.t==="portaQuebrou"){const p=portas.find(x=>x.id===msg.id);if(p)quebrarPorta(p,null);}
   else if(msg.t==="portaConsertou"){const p=portas.find(x=>x.id===msg.id);if(p)consertarPorta(p);}
   else if(msg.t==="checkpoint"){
-    teleportar(eu,new THREE.Vector3(msg.x,CORRIDA_Y+0.4,msg.z),Math.PI);
+    teleportar(eu,new THREE.Vector3(msg.x,msg.y!=null?msg.y:CORRIDA_Y+0.4,msg.z),Math.PI);
     SONS.grito(); avisar("Você caiu! De volta ao checkpoint.");
   }
   else if(msg.t==="chegada"){
@@ -2661,6 +4116,27 @@ function receberComoConvidado(msg){
       avisar(j.nome+" errou o tiro! ("+(msg.reacao||0).toFixed(2)+"s)");}
     SONS.tiroDuelo();
   }
+  else if(msg.t==="bomba"){
+    if(!bombasLobby.some(b=>b.id===msg.id)){
+      const bomba=lancarBomba(msg.x,msg.z); bomba.id=msg.id;
+    }
+  }
+  else if(msg.t==="bombaExplodiu"){
+    const bomba=bombasLobby.find(b=>b.id===msg.id)||
+      {id:msg.id,x:msg.x,z:msg.z,y:0.5,mesh:null,anel:null,sombra:null};
+    explodirBomba(bomba);
+    for(const id of (msg.blocos||[])){
+      const bloco=blocosLobby[id];
+      if(bloco)definirBlocoLobby(bloco,false);
+    }
+  }
+  else if(msg.t==="blocosRegeneraram"){
+    for(const id of (msg.blocos||[])){
+      const bloco=blocosLobby[id];
+      if(bloco){definirBlocoLobby(bloco,true);
+        respingos(new THREE.Vector3(bloco.x,0.5,bloco.z),0x58c94e,6,2);}
+    }
+  }
   else if(msg.t==="meteoro"){
     const tile=jangada.tiles[msg.tile];
     if(tile)lancarMeteoro(tile);
@@ -2670,10 +4146,69 @@ function receberComoConvidado(msg){
     if(tile){tile.inteiro=true;tile.mesh.visible=true;
       respingos(new THREE.Vector3(tile.x,JANGADA.y+0.6,tile.z),0xffd23f,10,2.2);}
   }
+  else if(msg.t==="alvoAcerto"){
+    const alvo=alvosTiro.find(a=>a.id===msg.id);
+    if(alvo){respingos(alvo.pos,msg.dourado?0xffd23f:0xff4d4d,16,3.2);removerAlvo(alvo);}
+    const j=porId(msg.por);
+    if(j){j.combo=msg.combo;j.pontosTiro=msg.pontosTiro;j.bracoT=0.3;
+      if(j===eu){mostrarHitmarker();
+        avisar((msg.dourado?"ALVO DOURADO! ":"Acertou! ")+"+"+msg.pontos+
+          " pts · combo x"+msg.combo+" · mira: "+msg.pontosTiro+" pts");}
+      else if(eu&&j.pos.distanceTo(eu.pos)<26)SONS.pop();}
+    atualizarHUD();
+  }
+  else if(msg.t==="alvoErro"){
+    const j=porId(msg.por);
+    if(j){if(j===eu&&j.combo>0)avisar("Errou! Combo x"+j.combo+" quebrado."); j.combo=0;}
+  }
+  else if(msg.t==="finalDano"){
+    const j=porId(msg.id);
+    if(j){j.vida=msg.vida;
+      if(j===eu){SONS.pop();avisar("Você tomou tiro! Vida: "+j.vida+"/100");}}
+    atualizarHUD();
+  }
+  else if(msg.t==="finalQueda"){
+    msg.quedas.forEach(par=>{const j=porId(par[0]);if(j)j.quedas=par[1];});
+    const perdedor=porId(msg.perdedor),vencedor=porId(msg.vencedor);
+    if(perdedor&&vencedor)avisar(perdedor.nome+" caiu! Quedas: "+vencedor.nome+" "+
+      vencedor.quedas+" x "+perdedor.quedas+" "+perdedor.nome+" (melhor de 7)");
+    if(vencedor&&vencedor.quedas<4){
+      fase="contagem"; contagemT=2.2;
+      mostrarBanner("Round "+(msg.round||Math.min(7,vencedor.quedas+(perdedor?perdedor.quedas:0)+1))+"/7",
+        vencedor.nome+" "+vencedor.quedas+" x "+(perdedor?perdedor.quedas:0)+" "+(perdedor?perdedor.nome:""));
+    }
+    SONS.grito(); atualizarHUD();
+  }
+  else if(msg.t==="finalRespawn"){
+    if(eu){eu.vida=100;eu.vivo=true;
+      teleportar(eu,new THREE.Vector3(msg.x,msg.y,msg.z),Math.atan2(FINAL.x-msg.x,0));}
+  }
+  else if(msg.t==="finalTiles"){
+    finalTiles.forEach((t,i)=>definirTileFinal(t,msg.mascara[i]==="1"));
+  }
   else if(msg.t==="fim"){
-    fase="fim"; fimT=4.5; mgAtual=msg.mg||mgAtual;
+    fase="fim"; fimT=(msg.mg==="final")?9:(msg.mg==="tiro")?((msg.roundTiro||3)<3?4:7):4.5;
+    mgAtual=msg.mg||mgAtual;
+    if(msg.roundTiro)roundTiro=msg.roundTiro;
     msg.placar.forEach(par=>{const j=porId(par[0]);if(j)j.score=par[1];});
-    anunciarFim(msg.vencedor); atualizarHUD();
+    if(msg.finalistas)jogadores.forEach(j=>j.finalista=msg.finalistas.includes(j.id));
+    if(mgAtual==="tiro")limparAlvos();
+    if(mgAtual==="final"&&msg.campeao){
+      const campeao=porId(msg.campeao);
+      if(campeao){
+        campeao.campeao=true;
+        teleportar(campeao,new THREE.Vector3(FINAL.x,FINAL.y+1.7,FINAL.z-14.5),0);
+        definirFantasma(campeao,false);
+        const vice=jogadores.find(j=>j.finalista&&j!==campeao);
+        if(vice){teleportar(vice,new THREE.Vector3(FINAL.x-4.2,FINAL.y+1.1,FINAL.z-14.5),0);
+          definirFantasma(vice,false);}
+        mostrarBanner("CAMPEÃO DOS CAMPEÕES!",
+          campeao.nome+" venceu o duelo final"+(vice?" contra "+vice.nome:"")+"!");
+        SONS.fanfarra();
+        registrarTituloCampeao(campeao.id);
+      }
+    }else anunciarFim(msg.vencedor);
+    atualizarHUD();
   }
   else if(msg.t==="aviso"){ avisar(msg.texto); }
   else if(msg.t==="lobby"){ voltarAoLobby(msg.novaPartida); }
@@ -2735,7 +4270,16 @@ function atirarLocal(){
     if(tile)avisar("Esse bloco está inteiro! Mire num bloco destruído (buraco).");
     return;
   }
-  if(fase==="rodada"&&(mgAtual==="corrida"||mgAtual==="escuro")){
+  if(fase==="rodada"&&mgAtual==="tiro"){
+    if(eu.cdTiro>0)return;
+    eu.bracoT=0.3;
+    if(online&&!souAnfitriao){
+      eu.cdTiro=0.35; dispararVisual(eu,dir,false);
+      enviar({t:"tiroAlvo",dir:[dir.x,dir.y,dir.z]});
+    }else atirarAlvo(eu,dir);
+    return;
+  }
+  if(fase==="rodada"&&(mgAtual==="corrida"||mgAtual==="pista"||mgAtual==="escuro")){
     if(mgAtual==="escuro")alternarLanterna();
     return;
   }
@@ -2972,10 +4516,14 @@ function checarQueda(j){
   if(fase!=="rodada"&&fase!=="contagem")return;
   if(mgAtual==="laje"&&j.pos.y<ARENA.y-9)registrarQueda(j);
   else if(mgAtual==="corrida"&&j.pos.y<CORRIDA_Y-6)registrarQueda(j);
+  else if(mgAtual==="pista"&&j.pos.y<PISTA_Y-7)registrarQueda(j);
+  else if(mgAtual==="final"&&j.pos.y<FINAL.y-7)registrarQueda(j);
   else if(mgAtual==="jangada"&&j.pos.y<-1.6)registrarQueda(j);
   else if((mgAtual==="escuro"||mgAtual==="duelo")&&j.pos.y<-4)registrarQueda(j);
 }
 function atualizar(dt){
+  musicaCheckT-=dt;
+  if(musicaCheckT<=0){musicaCheckT=0.4; if(audioCtx)atualizarMusica();}
   /* relógios da rodada (anfitrião manda; convidado acompanha) */
   if(fase==="contagem"){
     contagemT-=dt;
@@ -2996,7 +4544,12 @@ function atualizar(dt){
   }
   if(fase==="fim"){
     fimT-=dt;
-    if(fimT<=0&&(souAnfitriao||!online))voltarAoLobby();
+    if(fimT<=0&&(souAnfitriao||!online)){
+      if(mgAtual==="pista")iniciarFase3();        // Fase 2 -> Fase 3
+      else if(mgAtual==="tiro"&&roundTiro<3)iniciarRoundTiro(roundTiro+1);
+      else if(mgAtual==="tiro")iniciarFase4();    // Fase 3 -> Fase 4
+      else voltarAoLobby();
+    }
     else if(fimT<=-6&&!souAnfitriao)voltarAoLobby(); /* segurança se o aviso se perder */
   }
   /* jogador local */
@@ -3053,11 +4606,14 @@ function atualizar(dt){
   aplicarAmarraAgarrar(dt);
   atualizarObstaculos(dt);
   atualizarProntos(dt);
+  atualizarBombas(dt);
   if(fase==="rodada"||fase==="contagem"){
-    if(mgAtual==="corrida"&&fase==="rodada")atualizarCorrida(dt);
+    if((mgAtual==="corrida"||mgAtual==="pista")&&fase==="rodada")atualizarCorrida(dt);
     if(mgAtual==="escuro")atualizarEscuro(dt);
     if(mgAtual==="duelo")atualizarDuelo(dt);
     if(mgAtual==="jangada")atualizarJangada(dt);
+    if(mgAtual==="tiro")atualizarTiro(dt);
+    if(mgAtual==="final")atualizarFinal(dt);
   }
   for(const j of jogadores){
     j.cdTiro=Math.max(0,j.cdTiro-dt);
@@ -3075,14 +4631,16 @@ function atualizar(dt){
     ultimoRetrato=tempoGlobal;
     transmitir({t:"snap",fase:fase,tempo:Math.max(0,tempoRodada),
       lista:jogadores.map(j=>[j.id,+j.pos.x.toFixed(2),+j.pos.y.toFixed(2),+j.pos.z.toFixed(2),
-        +j.yaw.toFixed(2),j.vivo,j.score,j.pronto?1:0,j.agarrando||"",j.baterias,j.terminou?1:0]),
+        +j.yaw.toFixed(2),j.vivo,j.score,j.pronto?1:0,j.agarrando||"",j.baterias,j.terminou?1:0,j.espectador?1:0,j.pontosTiro,j.combo,j.vida,j.quedas]),
       obs:[spinners.map(s=>+s.angulo.toFixed(2)),gangorras.map(g=>+g.angulo.toFixed(3)),
            portas.map(p=>p.quebrada?"1":"0").join("")],
       monstro:(mgAtual==="escuro"&&monstro)?
         [+monstro.pos.x.toFixed(2),+monstro.pos.y.toFixed(2),+monstro.pos.z.toFixed(2),+monstro.yaw.toFixed(2)]:null,
       tiles:jangada.tiles.map(t=>t.inteiro?"1":"0").join(""),
       baterias:labirinto.baterias.map(b=>b.ativa?"1":"0").join(""),
-      duelo:duelo.estado});
+      duelo:duelo.estado,
+      alvos:mgAtual==="tiro"?alvosTiro.map(a=>[a.id,+a.pos.x.toFixed(2),+a.pos.y.toFixed(2),+a.pos.z.toFixed(2),a.dourado?1:0]):null,
+      buracos:blocosLobby.map(b=>b.ativo?"1":"0").join("")});
   }
   if(online&&!souAnfitriao&&eu&&tempoGlobal-ultimoEstadoEnviado>0.066){
     ultimoEstadoEnviado=tempoGlobal;
@@ -3132,9 +4690,10 @@ function atualizar(dt){
 function montarPreview(){
   limparJogadores(); fase="menu"; rodada=0;
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
+  aplicarMedalhaLocal(eu);
   for(let i=0;i<5;i++)novoJogador("b"+i,NOMES_BOT[i],CORES[(corEscolhida+1+i)%CORES.length],"bot");
   const pos=posicoesLobby(jogadores.length);
-  jogadores.forEach((j,i)=>{j.vivo=true;j.pronto=false;teleportar(j,pos[i],Math.PI);});
+  jogadores.forEach((j,i)=>{j.vivo=true;j.pronto=false;j.espectador=false;j.finalista=false;teleportar(j,pos[i],Math.PI);});
   aplicarIluminacao(false);
   if(monstro)monstro.visual.visible=false;
 }
@@ -3151,9 +4710,12 @@ function iniciar(){
       if(fase==="menu")montarPreview();};
     caixaCores.appendChild(b);
   });
-  $("nome").addEventListener("change",()=>{if(fase==="menu")montarPreview();});
+  $("nome").addEventListener("change",()=>{atualizarMedalhaMenu();if(fase==="menu")montarPreview();});
+  $("nome").addEventListener("input",atualizarMedalhaMenu);
+  $("btn-revelacao").onclick=()=>{$("revelacao").classList.remove("mostra");audio();SONS.vitoria();};
+  atualizarMedalhaMenu();
   $("btn-solo").onclick=()=>{audio();SONS.vitoria();montarSolo();mostrarJogo();capturarMouse();
-    avisar("Atravesse a ilha até o portal PRONTO! Os bots vão atravessar também — quando todos estiverem prontos, a rodada começa.");};
+    avisar("FASE 1 — classificação! Atravesse a linha: só os primeiros "+vagasClassificacao()+" se classificam para a Pista Gigante. Os bots também estão disputando!");};
   $("btn-criar").onclick=()=>{capturarMouse();criarSala();};
   $("btn-entrar").onclick=()=>{
     if($("codigo").value.trim().length>=4)capturarMouse();
@@ -3173,7 +4735,13 @@ function iniciar(){
   $("btn-rodada").onclick=()=>{audio();capturarMouse();iniciarRodada();};
   $("btn-sair").onclick=sairParaMenu;
   $("btn-placar").onclick=()=>{placarFixo=!placarFixo;atualizarHUD();};
-  $("btn-som").onclick=()=>{mudo=!mudo;$("btn-som").textContent=mudo?"Som: desligado":"Som: ligado";if(!mudo){audio();SONS.pop();}};
+  $("btn-som").onclick=()=>{
+    mudo=!mudo;
+    $("btn-som").textContent=mudo?"Som: desligado":"Som: ligado";
+    if(mudo)comandoYoutube("mute");
+    else{audio();comandoYoutube("unMute");comandoYoutube("setVolume",[Math.round(ytVolumeAtual)]);SONS.pop();}
+    if(audioCtx)atualizarMusica();
+  };
   ligarEntrada();
   addEventListener("resize",()=>{
     camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
@@ -3189,6 +4757,11 @@ function iniciar(){
     get monstro(){return monstro;},get jangada(){return jangada;},
     get labirinto(){return labirinto;},get duelo(){return duelo;},
     iniciarRodada,montarSolo,registrarQueda,marcarPronto,teleportar,
+    cruzouLinhaPronto,atualizarProntos,entrarLobby,LINHA_PRONTO_Z,
+    vagasClassificacao,classificados,participantesRodada,novoJogador,
+    iniciarFase3,iniciarRoundTiro,iniciarFase4,
+  blocosLobby:()=>blocosLobby,bombasLobby:()=>bombasLobby,lancarBomba,explodirBomba,chaoLobbyEm,atirarAlvo,atirar,terminarRodada,voltarAoLobby,registrarTituloCampeao,titulosDoNome,
+    get alvosTiro(){return alvosTiro;},get roundTiro(){return roundTiro;},
     definirAgarrar,soltarAgarrar,alturaChao,martelar,atirarDuelo,
     get camYaw(){return camYaw;},get camPitch(){return camPitch;},
     get lanterna(){return lanterna;},get estamina(){return estamina;},
