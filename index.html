@@ -16,6 +16,7 @@
   button:active{transform:translateY(3px);box-shadow:0 1px 0 #d9a400}
   button:disabled{opacity:.5;cursor:default}
   .btn-pink{background:#ff5d8f;color:#fff;box-shadow:0 4px 0 #c93a68}
+  button:disabled{opacity:.55;cursor:not-allowed}
   .btn-blue{background:#35a7ff;color:#fff;box-shadow:0 4px 0 #1c74bd}
   .btn-ghost{background:rgba(20,35,60,.55);color:#fff;box-shadow:none;backdrop-filter:blur(4px)}
   /* ---------- HUD ---------- */
@@ -144,7 +145,7 @@
   </div>
   <button id="btn-capturar" class="btn-blue" type="button" hidden>Clique para capturar o mouse</button>
   <div id="acoes"><button id="btn-rodada" class="btn-pink" type="button" hidden>Começar rodada</button></div>
-  <div id="dica"><b>WASD</b> andar · <b>Shift</b> correr · <b>Espaço</b> pular · segurar <b>E</b> agarrar amigo<br><b>Clique esquerdo</b> item/atirar · <b>direito</b> empurrão · <b>F</b> lanterna · <b>TAB</b> placar<br>só mover o mouse gira a câmera e a mira</div>
+  <div id="dica"><b>WASD</b> andar · <b>Shift</b> correr · <b>Espaço</b> pular · segurar <b>E</b> agarrar amigo<br><b>Clique esquerdo</b> item/atirar · <b>direito</b> empurrão · <b>scroll</b> aproxima/afasta a câmera · <b>F</b> lanterna · <b>TAB</b> placar<br>só mover o mouse gira a câmera e a mira</div>
 </div>
 
 <div id="toque">
@@ -159,7 +160,7 @@
 <div id="menu">
   <div class="cartao">
     <h1>Chaotic Party</h1>
-    <p class="sub">Party game 3D de jogar os amigos pra fora da plataforma. De 2 a 8 jogadores, com bots completando a festa.</p>
+    <p class="sub">Party game 3D de jogar os amigos pra fora da plataforma. A sala sempre tem 8 jogadores: bots completam o que faltar, e a partida só começa com 4 ou mais prontos/classificados.</p>
     <label for="nome">Seu nome</label>
     <input id="nome" type="text" maxlength="14" value="Fernando" autocomplete="off">
     <label>Sua cor</label>
@@ -176,12 +177,12 @@
     <div id="status" role="status"></div>
     <div class="mini-lista">
       <h2>Minigames da festa</h2>
-      <div class="mini"><span>Fase 1: Classificação no Lobby</span><span>metade passa</span></div>
+      <div class="mini"><span>Fase 1: Classificação no Lobby</span><span>4 de 8 passam</span></div>
       <div class="mini"><span>Fase 2: Pista Gigante</span><span>corrida comprida</span></div>
-      <div class="mini"><span>Fase 3: Tiro ao Alvo</span><span>metade passa</span></div>
-      <div class="mini"><span>Fase 4: Duelo Final 1x1</span><span>melhor de 7 rounds</span></div>
+      <div class="mini"><span>Fase 3: Tiro ao Alvo</span><span>2 finalistas</span></div>
+      <div class="mini"><span>Fase 4: Duelo Final 1x1</span><span>torre + bazuca · melhor de 7</span></div>
     </div>
-    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e <b>TAB</b> mostra o placar. <b>Fase 1</b> é o lobby de classificação, um playground estilo Fall Guys para zoar, bater e empurrar os amigos: atravesse a <b>LINHA DO PRONTO</b> — a faixa quadriculada que corta a ilha inteira — mas corra, só a primeira metade se classifica — e desvie das <b>bombas</b>, elas quebram o chão e quem cai no buraco renasce no início! Quem ficar de fora especta translúcido. <b>Fase 2</b> é a <b>Pista Gigante</b>, uma corrida de obstáculos bem comprida só com os classificados. <b>Fase 3</b> é o <b>Tiro ao Alvo</b>: acerte os alvos com a mira central, o dourado vale mais e combo dá bônus — os 2 melhores passam para a <b>Fase 4</b>, o duelo final 1x1 numa arena caótica — melhor de 7 rounds, e o vencedor é o <b>CAMPEÃO DOS CAMPEÕES</b> e ganha a medalha de ouro junto do nome!</p>
+    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e <b>TAB</b> mostra o placar. <b>Fase 1</b> é o lobby de classificação, um playground estilo Fall Guys para zoar, bater e empurrar os amigos: atravesse a <b>LINHA DO PRONTO</b> — a faixa quadriculada que corta a ilha inteira — mas corra: a sala tem sempre 8 jogadores (bots completam) e só os 4 primeiros se classificam — a partida só começa com 4 prontos — e desvie das <b>bombas</b>, elas quebram o chão e quem cai no buraco renasce no início! Quem ficar de fora especta translúcido. <b>Fase 2</b> é a <b>Pista Gigante</b>, uma corrida de obstáculos bem comprida só com os classificados. <b>Fase 3</b> é o <b>Tiro ao Alvo</b>: acerte os alvos com a mira central, o dourado vale mais e combo dá bônus — os 2 melhores passam para a <b>Fase 4</b>, o duelo final 1x1 num mapa grande com caixas de cobertura e uma <b>torre no meio</b>: quem subir primeiro pega a <b>BAZUCA</b> do topo (ela volta pra torre a cada round) — melhor de 7 rounds, e o vencedor é o <b>CAMPEÃO DOS CAMPEÕES</b> e ganha a medalha de ouro junto do nome! O <b>scroll do mouse</b> aproxima e afasta a câmera, e o tiro sai rápido, reto e preciso pela mira central.</p>
   </div>
 </div>
 
@@ -216,7 +217,7 @@ const NOMES_BOT=["Zé Bolha","Dona Pipa","Capitão Splash","Tio Gelatina","Lulu 
 const MINIGAMES=[
   {id:"pista",nome:"Pista Gigante",tempo:120,objetivo:"Corrida gigante de obstáculos: chegue em 1º! Cair volta ao checkpoint."},
   {id:"tiro",nome:"Tiro ao Alvo",tempo:20,objetivo:"3 rounds de tiro: acerte os alvos, dourado vale mais, combo dá bônus!"},
-  {id:"final",nome:"Duelo Final 1x1",tempo:300,objetivo:"Melhor de 7 rounds: zere a vida do rival ou jogue ele pra fora!"},
+  {id:"final",nome:"Duelo Final 1x1",tempo:300,objetivo:"Melhor de 7: suba na torre, pegue a BAZUCA e vença o round!"},
   {id:"laje",nome:"Arena Knockback",tempo:90,objetivo:"Jogue todo mundo pra fora da plataforma!"},
   {id:"corrida",nome:"Corrida de Obstáculos",tempo:90,objetivo:"Corra até a linha de chegada! Cair volta ao checkpoint."},
   {id:"escuro",nome:"Caçada no Escuro",tempo:90,objetivo:"Pegue 3 baterias e fuja pelo portal. Cuidado com o monstro!"},
@@ -234,7 +235,7 @@ const LINHA_PRONTO_Z=-10.8;
 const CORRIDA_X=150, CORRIDA_Y=6;                   // pista da corrida (corre p/ -Z)
 const PISTA_X=260, PISTA_Y=8;                       // Pista Gigante (bem mais comprida, corre p/ -Z)
 const TIRO={x:-260,z:0,y:2};                        // estande do Tiro ao Alvo (Fase 3)
-const FINAL={x:0,z:270,y:6};                        // arena caótica do duelo final (Fase 4)
+const FINAL={x:0,z:270,y:6};                        // mapa grande da Fase 4: caixas + torre com bazuca
 const LAB={x:-150,z:0,cel:4,n:11};                  // labirinto da Caçada
 const DUELO={x:-150,z:-140};                        // rua de velho oeste
 const JANGADA={x:0,z:150,y:1.1,n:7,tile:2.5};       // ilha de madeira
@@ -272,7 +273,9 @@ let jangada={tiles:[],meteoros:[],proximoMeteoro:0};
 let chegadaOrdem=[], escuroOrdem=[];
 let alvosTiro=[], proximoAlvoId=1, spawnAlvoT=0;   // alvos da Fase 3
 let roundTiro=1;                                  // Fase 3: 3 rounds, pontos somados
-let finalTiles=[], finalTileT=0, confeteT=0;       // plataformas da Fase 4
+let confeteT=0;                                  // confetes da Fase 4
+let bazuca={dono:null,disponivel:true,mesh:null,anel:null}; // bazuca no topo da torre da Fase 4
+let camDist=7.2, camDistAlvo=7.2;                // scroll aproxima/afasta a câmera
 const SENS_MOUSE_X=0.0026, SENS_MOUSE_Y=0.0022;
 let capturaBloqueada=false, ultimoGesto=0, ultimoMouseX=null, ultimoMouseY=null, capturaPedidaAte=0;
 
@@ -320,6 +323,9 @@ const SONS={
   explosao(){ruido(0.5,0.38,260); tom(140,40,0.5,"triangle",0.30);},
   martelo(){tom(700,500,0.07,"square",0.14); ruido(0.06,0.12,2000);},
   pronto(){tom(880,1319,0.2,"triangle",0.20);},
+  tiroForte(){ruido(0.14,0.34,2400); tom(1250,180,0.14,"square",0.22);},
+  bazuca(){ruido(0.35,0.42,700); tom(220,55,0.35,"sawtooth",0.26);},
+  pegouBazuca(){[659,880,1175,1568].forEach((f,i)=>tom(f,f,0.2,"square",0.18,i*0.09));},
   fanfarra(){[523,659,784,1046,784,1046,1319,1568].forEach((f,i)=>tom(f,f,0.34,"square",0.16,i*0.16));
     [262,330,392,523].forEach((f,i)=>tom(f,f,0.5,"triangle",0.18,i*0.16));}
 };
@@ -355,6 +361,13 @@ let musicaTema=null,musicaGain=null,musicaTimer=null;
 let musicaPasso=0,musicaProximaNota=0,musicaCheckT=0;
 let ytPlayer=null,ytTocando=false,ytFalhou=false,ytTimeout=null;
 let ytTempoAtual=0,ytVolumeAtual=50;
+/* vigia da música da final: sem ele, se o vídeo acabava/pausava ou o
+   embed falhava uma vez, ytTocando ficava travado e a final seguinte
+   ficava muda (só tocava 1 vez). Agora cada final recria o player,
+   vídeo que acaba recomeça (loop) e falha cai na trilha de reserva
+   com novas tentativas — a música toca em TODA final. */
+let ytEstado=-2,ytUltimoAvanco=0,ytUltimoTempoVisto=-1,ytTentativas=0;
+let ytProximaTentativa=0,ytUltimoComandoPlay=0,ytNaFinal=false;
 /* "Elden Ring Main Theme (The Final Battle) | EPIC VERSION"
    (Samuel Kim Music, 5:34): janelas de clímax do tema principal
    para a automação de volume — 50% no calmo, 100% no pico */
@@ -406,6 +419,7 @@ function ganhoAlvoMusica(){
 }
 function atualizarMusica(){
   const ac=audioCtx; if(!ac)return;
+  if(ac.state==="suspended")ac.resume().catch(()=>{});
   if(!musicaGain){
     musicaGain=ac.createGain();
     musicaGain.gain.value=0;
@@ -464,21 +478,18 @@ function comandoYoutube(func,args){
 function pararYoutubeFinal(){
   if(ytTimeout){clearTimeout(ytTimeout);ytTimeout=null;}
   if(ytPlayer){try{ytPlayer.src="about:blank";}catch(e){} ytPlayer.remove(); ytPlayer=null;}
-  ytTocando=false;
+  ytTocando=false; ytEstado=-2; ytUltimoTempoVisto=-1;
 }
 function falharYoutubeFinal(){
-  ytFalhou=true;
+  /* embed/autoplay bloqueado nesta tentativa: trilha de reserva assume
+     já, e o player é tentado de novo daqui a pouco (até 3x por final) */
   pararYoutubeFinal();
+  ytFalhou=true;
+  ytProximaTentativa=performance.now()+12000;
   if(musicaGain&&audioCtx)
     musicaGain.gain.setTargetAtTime(ganhoAlvoMusica(),audioCtx.currentTime,0.3);
 }
-function gerenciarYoutubeFinal(desejado){
-  if(desejado!=="final"){
-    if(ytPlayer)pararYoutubeFinal();
-    ytFalhou=false;
-    return;
-  }
-  if(ytPlayer||ytFalhou)return;
+function criarYoutubeFinal(){
   const iframe=document.createElement("iframe");
   iframe.id="yt-final";
   iframe.title="Trilha da batalha final";
@@ -492,15 +503,58 @@ function gerenciarYoutubeFinal(desejado){
     "&controls=0&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=N2p_JFF4lR0";
   document.body.appendChild(iframe);
   ytPlayer=iframe;
-  ytTempoAtual=0; ytVolumeAtual=50;
+  ytTempoAtual=0; ytVolumeAtual=50; ytEstado=-2;
+  ytUltimoTempoVisto=-1; ytUltimoAvanco=performance.now();
   iframe.addEventListener("load",()=>{
     try{iframe.contentWindow.postMessage(JSON.stringify(
       {event:"listening",id:"yt-final"}),"https://www.youtube.com");}catch(e){}
+    comandoYoutube("playVideo");
   });
   if(document.activeElement&&document.activeElement!==document.body)
     document.activeElement.blur();
   /* sem sinal de reprodução em 7s = autoplay/embed bloqueado: reserva */
+  if(ytTimeout)clearTimeout(ytTimeout);
   ytTimeout=setTimeout(()=>{if(ytPlayer&&!ytTocando)falharYoutubeFinal();},7000);
+}
+/* chamada ao entrar em CADA Fase 4 (anfitrião e convidado): garante
+   player novo do zero, mesmo se a final anterior falhou ou acabou */
+function reiniciarMusicaFinal(){
+  pararYoutubeFinal();
+  ytFalhou=false; ytTentativas=0; ytProximaTentativa=0; ytNaFinal=true;
+  if(audioCtx)atualizarMusica();
+}
+function gerenciarYoutubeFinal(desejado){
+  if(desejado!=="final"){
+    if(ytPlayer)pararYoutubeFinal();
+    ytFalhou=false; ytTentativas=0; ytNaFinal=false;
+    return;
+  }
+  if(!ytNaFinal){ /* entrou na final sem passar pelo reinício: zera tudo */
+    ytNaFinal=true; ytFalhou=false; ytTentativas=0; ytProximaTentativa=0;
+    if(ytPlayer)pararYoutubeFinal();
+  }
+  const agora=performance.now();
+  if(ytPlayer){
+    /* vigia: pausado/parado durante a final = manda tocar de novo;
+       tempo congelado por 5s = recria o player do zero */
+    if(ytEstado===2&&agora-ytUltimoComandoPlay>2500){
+      ytUltimoComandoPlay=agora; comandoYoutube("playVideo");
+    }
+    if(ytTocando&&agora-ytUltimoAvanco>5000&&agora-ytUltimoComandoPlay>5000){
+      ytUltimoComandoPlay=agora;
+      comandoYoutube("playVideo");   /* 1ª chance: só pede play */
+    }
+    if(agora-ytUltimoAvanco>15000&&(ytTocando||ytEstado===2)){
+      falharYoutubeFinal();   /* tempo congelado: reserva + recria o player */
+    }
+    return;
+  }
+  if(ytFalhou){
+    if(ytTentativas>=3||agora<ytProximaTentativa)return;  /* reserva tocando */
+    ytFalhou=false;
+  }
+  ytTentativas++;
+  criarYoutubeFinal();
 }
 addEventListener("message",e=>{
   if(!ytPlayer||e.origin!=="https://www.youtube.com")return;
@@ -508,17 +562,44 @@ addEventListener("message",e=>{
   try{dados=typeof e.data==="string"?JSON.parse(e.data):e.data;}catch(err){return;}
   if(!dados)return;
   if(dados.event==="onError"){falharYoutubeFinal();return;}
-  if(dados.info&&typeof dados.info.currentTime==="number")
+  if(dados.info&&typeof dados.info.currentTime==="number"){
     ytTempoAtual=dados.info.currentTime;
+    if(Math.abs(ytTempoAtual-ytUltimoTempoVisto)>0.25){
+      ytUltimoTempoVisto=ytTempoAtual; ytUltimoAvanco=performance.now();
+    }
+  }
   const estado=dados.info&&dados.info.playerState;
-  if(dados.event==="infoDelivery"&&estado===1&&!ytTocando){
-    ytTocando=true;
-    if(ytTimeout){clearTimeout(ytTimeout);ytTimeout=null;}
-    ytVolumeAtual=50;
-    comandoYoutube("setVolume",[50]);
-    if(mudo)comandoYoutube("mute");
+  if(typeof estado==="number")ytEstado=estado;
+  if(dados.event==="infoDelivery"&&estado===1){
+    if(!ytTocando){
+      ytTocando=true;
+      if(ytTimeout){clearTimeout(ytTimeout);ytTimeout=null;}
+      ytVolumeAtual=50;
+      comandoYoutube("setVolume",[50]);
+      if(mudo)comandoYoutube("mute");
+      if(musicaGain&&audioCtx)
+        musicaGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.4);
+    }
+  }
+  else if(dados.event==="infoDelivery"&&estado===0){
+    /* vídeo acabou: recomeça do zero (loop garantido na mão também,
+       sem depender só do loop=1) e a reserva cobre o intervalo */
+    ytTocando=false; ytTempoAtual=0; ytUltimoTempoVisto=-1;
+    comandoYoutube("seekTo",[0,true]);
+    comandoYoutube("playVideo");
     if(musicaGain&&audioCtx)
-      musicaGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.4);
+      musicaGain.gain.setTargetAtTime(ganhoAlvoMusica(),audioCtx.currentTime,0.3);
+  }
+  else if(dados.event==="infoDelivery"&&(estado===2||estado===-1)){
+    if(ytTocando){ /* pausou no meio da final: reserva entra e pede play */
+      ytTocando=false;
+      if(musicaGain&&audioCtx)
+        musicaGain.gain.setTargetAtTime(ganhoAlvoMusica(),audioCtx.currentTime,0.3);
+    }
+    if(performance.now()-ytUltimoComandoPlay>2500){
+      ytUltimoComandoPlay=performance.now();
+      comandoYoutube("playVideo");
+    }
   }
 });
 /* ---------------- cena / mundo ---------------- */
@@ -1250,6 +1331,13 @@ function sincronizarAlvos(lista){
     }else alvo.pos.set(item[1],item[2],item[3]);
   });
 }
+function posAtualAlvo(a){
+  /* posição VISUAL do alvo (ele flutua): a validação usa exatamente
+     onde o alvo aparece na tela, não um ponto fixo invisível */
+  return new THREE.Vector3(
+    a.pos.x+Math.sin(tempoGlobal*1.7+a.id*2.1)*0.35,
+    a.pos.y+Math.sin(tempoGlobal*2.3+a.id)*0.22,a.pos.z);
+}
 function atirarAlvo(j,dir){
   /* anfitrião valida o tiro na mira: acerto soma, erro quebra o combo */
   if(!souAnfitriao||fase!=="rodada"||mgAtual!=="tiro"||!j.vivo||j.espectador)return false;
@@ -1257,20 +1345,21 @@ function atirarAlvo(j,dir){
   j.cdTiro=0.35; j.bracoT=0.3; j.yaw=Math.atan2(dir.x,dir.z);
   dispararVisual(j,dir,false);
   const origem=j.pos.clone(); origem.y+=1.45;
-  let alvo=null,melhorT=1e9;
+  let alvo=null,melhorT=1e9,alvoPos=null;
   for(const a of alvosTiro){
-    const rel=a.pos.clone().sub(origem);
+    const centro=posAtualAlvo(a);
+    const rel=centro.clone().sub(origem);
     const t=rel.dot(dir);
-    if(t<1||t>60)continue;
+    if(t<1||t>90)continue;
     const perto=origem.clone().addScaledVector(dir,t);
-    if(perto.distanceTo(a.pos)<a.raio+0.15&&t<melhorT){alvo=a;melhorT=t;}
+    if(perto.distanceTo(centro)<a.raio+0.22&&t<melhorT){alvo=a;melhorT=t;alvoPos=centro;}
   }
   if(alvo){
     const bonus=Math.min(j.combo,5);
     const pontos=(alvo.dourado?15:5)+bonus;
     j.combo++; j.comboMax=Math.max(j.comboMax,j.combo); j.acertosTiro++;
     j.pontosTiro+=pontos; j.score+=pontos;
-    respingos(alvo.pos,alvo.dourado?0xffd23f:0xff4d4d,18,3.4);
+    respingos(alvoPos,alvo.dourado?0xffd23f:0xff4d4d,22,3.8);
     removerAlvo(alvo);
     if(j===eu){
       mostrarHitmarker();
@@ -1292,8 +1381,7 @@ function atualizarTiro(dt){
   /* alvos flutuando (visual igual para todos) */
   for(const a of alvosTiro){
     if(a.mesh){
-      a.mesh.position.set(a.pos.x+Math.sin(tempoGlobal*1.7+a.id*2.1)*0.35,
-        a.pos.y+Math.sin(tempoGlobal*2.3+a.id)*0.22,a.pos.z);
+      a.mesh.position.copy(posAtualAlvo(a));
       const pulso=a.dourado?1+Math.sin(tempoGlobal*7+a.id)*0.1:1;
       a.mesh.scale.set(pulso,pulso,1);
     }
@@ -1313,7 +1401,7 @@ function atualizarTiro(dt){
     const dourado=alvosTiro.find(a=>a.dourado);
     if(dourado&&Math.random()<hab)alvo=dourado;
     const origem=j.pos.clone(); origem.y+=1.45;
-    const dir=alvo.pos.clone().sub(origem).normalize();
+    const dir=posAtualAlvo(alvo).sub(origem).normalize();
     const erro=0.17-hab*0.13;
     dir.x+=(Math.random()-0.5)*erro;
     dir.y+=(Math.random()-0.5)*erro;
@@ -1335,49 +1423,138 @@ function entradaBotTiro(j,dt){
    e plataformas que somem/aparecem atrapalhando os dois finalistas.
    Vida 100, tiro tira vida e empurra; zerar a vida ou cair da
    arena conta uma queda. Melhor de 7 rounds (primeiro a 2). */
+const FINAL_LARG=26, FINAL_COMP=19, TORRE_ALT=7;   // mapa final maior: 52 x 38
+function posTopoTorre(){return new THREE.Vector3(FINAL.x,FINAL.y+TORRE_ALT,FINAL.z);}
 function montarFinal(){
+  /* Fase 4 refeita: mapa MAIOR, SEM obstáculos flutuando, sem barra
+     giratória/esteira/trampolim. Só caixas no chão pra se esconder
+     atrás e uma TORRE no meio, com rampas pra subir. No topo fica
+     a BAZUCA: quem subir primeiro e pegar ganha a arma explosiva
+     pra vencer o round; no fim do round ela volta pro topo. */
   const X=FINAL.x,Z=FINAL.z,Y=FINAL.y;
-  plataformaRet(X-17,X+17,Z-12,Z+12,Y,0xb06bff,1.8);
+  plataformaRet(X-FINAL_LARG,X+FINAL_LARG,Z-FINAL_COMP,Z+FINAL_COMP,Y,0x8b6fe8,1.8);
   /* bordas coloridas para enxergar o limite da arena */
-  caixaMesh(34.4,0.5,0.4,0xffd23f,X,Y+0.25,Z-12,cena,false);
-  caixaMesh(34.4,0.5,0.4,0xffd23f,X,Y+0.25,Z+12,cena,false);
-  caixaMesh(0.4,0.5,24,0xff5d8f,X-17,Y+0.25,Z,cena,false);
-  caixaMesh(0.4,0.5,24,0xff5d8f,X+17,Y+0.25,Z,cena,false);
-  /* caos: barras giratórias e esteiras opostas */
-  criarSpinner(X-8,Y,Z,9,2.1,0xff5d8f);
-  criarSpinner(X+8,Y,Z,9,-2.1,0x35a7ff);
-  criarEsteira(X,Y,Z-7,16,4.5,-1,0,5.2,0xff4d4d);
-  criarEsteira(X,Y,Z+7,16,4.5,1,0,5.2,0x1c9d62);
-  criarTrampolim(X-14.5,Y,Z-9,15);
-  criarTrampolim(X+14.5,Y,Z-9,15);
-  criarTrampolim(X-14.5,Y,Z+9,15);
-  criarTrampolim(X+14.5,Y,Z+9,15);
-  /* plataformas que somem e aparecem (anfitrião sorteia, sincroniza) */
-  finalTiles=[];
-  for(let gx=0;gx<5;gx++)for(let gz=0;gz<3;gz++){
-    const tx=X-10+gx*5, tz=Z-5+gz*5;
-    const plat={x0:tx-2,x1:tx+2,z0:tz-2,z1:tz+2,y:Y+2.2,ativo:true};
-    plataformas.push(plat);
-    const mesh=caixaMesh(4,0.5,4,CORES[(gx+gz*2)%CORES.length],tx,Y+1.95,tz,cena,false);
-    mesh.receiveShadow=true;
-    finalTiles.push({id:finalTiles.length,plat:plat,mesh:mesh,ativo:true});
-  }
+  caixaMesh(FINAL_LARG*2+0.4,0.5,0.4,0xffd23f,X,Y+0.25,Z-FINAL_COMP,cena,false);
+  caixaMesh(FINAL_LARG*2+0.4,0.5,0.4,0xffd23f,X,Y+0.25,Z+FINAL_COMP,cena,false);
+  caixaMesh(0.4,0.5,FINAL_COMP*2,0xff5d8f,X-FINAL_LARG,Y+0.25,Z,cena,false);
+  caixaMesh(0.4,0.5,FINAL_COMP*2,0xff5d8f,X+FINAL_LARG,Y+0.25,Z,cena,false);
+  /* círculo no chão marcando a base da torre */
+  const anelBase=new THREE.Mesh(new THREE.RingGeometry(6.4,7.1,36),
+    new THREE.MeshBasicMaterial({color:0xffd23f,side:THREE.DoubleSide}));
+  anelBase.rotation.x=-Math.PI/2; anelBase.position.set(X,Y+0.06,Z); cena.add(anelBase);
+  /* caixas de cobertura no chão (simétricas, dá pra subir nelas) */
+  const coberturas=[
+    [-12,-9,2.6],[12,9,2.6],[12,-9,2.6],[-12,9,2.6],
+    [-19,-10,2.2],[19,10,2.2],[19,-10,2.2],[-19,10,2.2],
+    [-7,-13.5,2.2],[7,13.5,2.2],[7,-13.5,2.2],[-7,13.5,2.2],
+    [-15,5,2.2],[15,-5,2.2],[15,5,2.2],[-15,-5,2.2]];
+  coberturas.forEach((c,i)=>{
+    const cor=[0xff8a3d,0x35a7ff,0xffd23f,0x3ddc84][i%4];
+    caixaMesh(c[2],c[2],c[2],cor,X+c[0],Y+c[2]/2,Z+c[1],cena,true);
+    if(i%4===0)caixaMesh(1.7,1.7,1.7,CORES[(i+3)%CORES.length],
+      X+c[0],Y+c[2]+0.85,Z+c[1],cena,true);   /* pilha pra esconder/subir */
+  });
+  /* ===== TORRE no meio do mapa ===== */
+  const topoY=Y+TORRE_ALT;
+  [[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4]].forEach(par=>{
+    caixaMesh(1.1,TORRE_ALT,1.1,0x5b4a8a,X+par[0],Y+TORRE_ALT/2,Z+par[1],cena,true);
+  });
+  /* paredes baixas entre os pilares (base da torre, sem flutuar) */
+  caixaMesh(5.7,1.6,0.6,0x6d5aa8,X,Y+0.8,Z-3.4,cena,true);
+  caixaMesh(5.7,1.6,0.6,0x6d5aa8,X,Y+0.8,Z+3.4,cena,true);
+  caixaMesh(0.6,1.6,5.7,0x6d5aa8,X-3.4,Y+0.8,Z,cena,true);
+  caixaMesh(0.6,1.6,5.7,0x6d5aa8,X+3.4,Y+0.8,Z,cena,true);
+  /* plataforma do topo (9 x 9) */
+  plataformaRet(X-4.5,X+4.5,Z-4.5,Z+4.5,topoY,0xffd23f,0.8);
+  /* mureta do topo: lados fechados, abertura no meio p/ as rampas */
+  caixaMesh(0.35,0.95,9,0xff5d8f,X-4.5,topoY+0.48,Z,cena,true);
+  caixaMesh(0.35,0.95,9,0x35a7ff,X+4.5,topoY+0.48,Z,cena,true);
+  [-1,1].forEach(ladoZ=>[-1,1].forEach(ladoX=>{
+    caixaMesh(2.6,0.95,0.35,ladoZ<0?0xff5d8f:0x35a7ff,
+      X+ladoX*3.2,topoY+0.48,Z+ladoZ*4.5,cena,true);
+  }));
+  /* rampas de subida: sul sobe pra norte, norte sobe pra sul */
+  criarRampa(X,Z+10,0,-1,11,4.2,TORRE_ALT,Y,0xff8a3d);
+  criarRampa(X,Z-10,0,1,11,4.2,TORRE_ALT,Y,0x35a7ff);
+  /* apoios laterais das rampas (visual + colisão nas bordas) */
+  [[1,-1],[-1,1]].forEach(par=>{
+    for(let i=1;i<=3;i++){
+      const alt=TORRE_ALT*i/3.4, zz=Z+par[0]*(15.5-11*i/3.4);
+      caixaMesh(0.55,alt,0.55,0x5b4a8a,X-2.45,Y+alt/2,zz,cena,true);
+      caixaMesh(0.55,alt,0.55,0x5b4a8a,X+2.45,Y+alt/2,zz,cena,true);
+    }
+  });
+  /* pedestal + BAZUCA esperando no topo */
+  caixaMesh(1.7,0.75,1.7,0x33415e,X,topoY+0.38,Z,cena,true);
+  const grupoB=new THREE.Group();
+  const tuboB=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.27,2.1,14),mat(0x2f9e44,0.35));
+  tuboB.rotation.z=Math.PI/2; tuboB.castShadow=true; grupoB.add(tuboB);
+  const bocaB=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.26,0.5,14),mat(0xff8a3d,0.35));
+  bocaB.rotation.z=Math.PI/2; bocaB.position.x=1.25; grupoB.add(bocaB);
+  const fogB=new THREE.Mesh(new THREE.ConeGeometry(0.19,0.6,12),mat(0xffd23f,0.3));
+  fogB.rotation.z=-Math.PI/2; fogB.position.x=1.75; grupoB.add(fogB);
+  const miraB=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.3,0.1),mat(0x33415e,0.35));
+  miraB.position.set(0.2,0.38,0); grupoB.add(miraB);
+  grupoB.position.set(X,topoY+1.45,Z);
+  cena.add(grupoB);
+  const anelB=new THREE.Mesh(new THREE.RingGeometry(1.15,1.5,30),
+    new THREE.MeshBasicMaterial({color:0xff8a3d,transparent:true,opacity:0.95,side:THREE.DoubleSide}));
+  anelB.rotation.x=-Math.PI/2; anelB.position.set(X,topoY+0.82,Z); cena.add(anelB);
+  bazuca.mesh=grupoB; bazuca.anel=anelB;
+  const placaBazuca=placa("BAZUCA!",0xff8a3d);
+  placaBazuca.scale.set(0.4,0.85,1);
+  placaBazuca.position.set(X,topoY+3.4,Z-4.2); cena.add(placaBazuca);
   /* pódio no fundo da arena (campeão sobe nele no fim) */
-  caixaMesh(4.4,1.6,3,0xffd23f,X,Y+0.8,Z-14.5,cena,true);
-  caixaMesh(3.6,1.0,3,0xd7e3f2,X-4.2,Y+0.5,Z-14.5,cena,true);
-  caixaMesh(3.6,0.6,3,0xff8a3d,X+4.2,Y+0.3,Z-14.5,cena,true);
-  plataformaRet(X-8,X+8,Z-16.5,Z-12,Y,0x58c94e,1.4);
+  caixaMesh(4.4,1.6,3,0xffd23f,X,Y+0.8,Z-22.5,cena,true);
+  caixaMesh(3.6,1.0,3,0xd7e3f2,X-4.2,Y+0.5,Z-22.5,cena,true);
+  caixaMesh(3.6,0.6,3,0xff8a3d,X+4.2,Y+0.3,Z-22.5,cena,true);
+  plataformaRet(X-8,X+8,Z-24.5,Z-FINAL_COMP,Y,0x58c94e,1.4);
   const placaFinal=placa("DUELO FINAL",0xb06bff);
-  placaFinal.position.set(X,Y+7.5,Z-15); cena.add(placaFinal);
-  for(let i=0;i<14;i++){
-    const b=new THREE.Mesh(new THREE.SphereGeometry(0.7,10,8),mat(CORES[i%CORES.length],0.4));
-    b.position.set(X-18+i*2.8,Y+6+(i%3),Z-14);
-    b.userData.yBase=b.position.y;
-    cena.add(b); baloes.push(b);
-  }
+  placaFinal.position.set(X,Y+7.5,Z-23.5); cena.add(placaFinal);
+  caixaMesh(0.35,7.5,0.35,0x8a5a33,X-5.5,Y+3.75,Z-23.5,cena,false);
+  caixaMesh(0.35,7.5,0.35,0x8a5a33,X+5.5,Y+3.75,Z-23.5,cena,false);
 }
-function definirTileFinal(tile,ativo){
-  tile.ativo=ativo; tile.plat.ativo=ativo; tile.mesh.visible=ativo;
+/* ---- estado da bazuca (anfitrião manda, sincroniza P2P) ---- */
+function aplicarEstadoBazuca(donoId){
+  bazuca.dono=donoId||null;
+  bazuca.disponivel=!donoId;
+  jogadores.forEach(j=>{j.temBazuca=(j.id===donoId);atualizarFerramenta(j);});
+  if(bazuca.mesh)bazuca.mesh.visible=!donoId;
+  if(bazuca.anel)bazuca.anel.visible=!donoId;
+}
+function resetarBazuca(sincronizar){
+  /* round terminou: bazuca sai das mãos e volta pro topo da torre */
+  aplicarEstadoBazuca(null);
+  if(sincronizar&&online&&souAnfitriao)transmitir({t:"bazuca",dono:null});
+}
+function darBazuca(j){
+  if(!souAnfitriao||!bazuca.disponivel||mgAtual!=="final")return;
+  aplicarEstadoBazuca(j.id);
+  SONS.pegouBazuca();
+  respingos(posTopoTorre().setY(FINAL.y+TORRE_ALT+1.6),0xff8a3d,26,4.2);
+  avisar(j===eu?"VOCÊ PEGOU A BAZUCA! 🚀 Clique esquerdo = foguete explosivo!"
+    :j.nome+" pegou a BAZUCA no topo da torre! 🚀 Corre pra trás das caixas!");
+  if(online)transmitir({t:"bazuca",dono:j.id});
+  atualizarHUD();
+}
+function atualizarBazuca(dt){
+  if(bazuca.mesh&&bazuca.disponivel){
+    bazuca.mesh.rotation.y=tempoGlobal*1.4;
+    bazuca.mesh.position.y=FINAL.y+TORRE_ALT+1.45+Math.sin(tempoGlobal*2.6)*0.18;
+    if(bazuca.anel){
+      const p=1+Math.sin(tempoGlobal*4)*0.14;
+      bazuca.anel.scale.set(p,p,1);
+    }
+  }
+  if(!souAnfitriao||mgAtual!=="final"||fase!=="rodada"||!bazuca.disponivel)return;
+  /* quem chegar primeiro no topo e encostar na bazuca, pega */
+  const topo=posTopoTorre();
+  for(const j of jogadores){
+    if(!j.vivo||j.espectador)continue;
+    if(Math.hypot(j.pos.x-topo.x,j.pos.z-topo.z)<2.1&&j.pos.y>topo.y-1.2){
+      darBazuca(j); break;
+    }
+  }
 }
 function rivalFinal(j){
   return jogadores.find(o=>o!==j&&!o.espectador&&o.finalista)||
@@ -1398,6 +1575,7 @@ function registrarQuedaFinal(perdedor,autor){
   const vencedor=autor&&autor!==perdedor?autor:rivalFinal(perdedor);
   if(!vencedor)return;
   vencedor.quedas++;
+  resetarBazuca(true);   /* round acabou: bazuca volta pro topo da torre */
   SONS.grito(); SONS.splash();
   avisar(perdedor.nome+" caiu! Quedas: "+vencedor.nome+" "+vencedor.quedas+
     " x "+perdedor.quedas+" "+perdedor.nome+" (melhor de 7)");
@@ -1406,16 +1584,17 @@ function registrarQuedaFinal(perdedor,autor){
     quedas:jogadores.map(j=>[j.id,j.quedas])});
   if(vencedor.quedas>=4){terminarFinal(vencedor);return;}   // melhor de 7: primeiro a 4
   /* próximo round: contagem curta, respawn dos dois, vida cheia,
-     lados trocados — obstáculos continuam frenéticos */
+     lados trocados, bazuca de volta no topo da torre */
   fase="contagem"; contagemT=2.2;
   const proxRound=Math.min(7,vencedor.quedas+perdedor.quedas+1);
   mostrarBanner("Round "+proxRound+"/7",
-    vencedor.nome+" "+vencedor.quedas+" x "+perdedor.quedas+" "+perdedor.nome);
+    vencedor.nome+" "+vencedor.quedas+" x "+perdedor.quedas+" "+perdedor.nome+
+    " · a bazuca voltou pro topo da torre!");
   const finalistas=jogadores.filter(j=>!j.espectador);
   finalistas.forEach((j,i)=>{
     j.vida=100; j.vivo=true; limparAgarrar(j);
     const lado=(i===0?-1:1)*(vencedor.quedas%2?1:-1);
-    const pos=new THREE.Vector3(FINAL.x+lado*11,FINAL.y+0.4,FINAL.z);
+    const pos=new THREE.Vector3(FINAL.x+lado*18,FINAL.y+0.4,FINAL.z);
     if(j.tipo==="remoto"){j.pos.copy(pos); if(j.alvoPos)j.alvoPos.copy(pos);
       enviarPara(j.id,{t:"finalRespawn",x:pos.x,y:pos.y,z:pos.z});}
     else teleportar(j,pos,Math.atan2(-lado,0));
@@ -1424,24 +1603,25 @@ function registrarQuedaFinal(perdedor,autor){
 }
 function terminarFinal(campeao){
   if(!souAnfitriao||fase==="fim")return;
+  resetarBazuca(true);
   fase="fim"; fimT=9; mgAtual="final";
   campeao.campeao=true;
   const vice=rivalFinal(campeao);
   /* pódio: campeão no degrau de ouro, vice ao lado, resto assiste */
-  teleportar(campeao,new THREE.Vector3(FINAL.x,FINAL.y+1.7,FINAL.z-14.5),0);
+  teleportar(campeao,new THREE.Vector3(FINAL.x,FINAL.y+1.7,FINAL.z-22.5),0);
   definirFantasma(campeao,false);
-  if(vice){teleportar(vice,new THREE.Vector3(FINAL.x-4.2,FINAL.y+1.1,FINAL.z-14.5),0);
+  if(vice){teleportar(vice,new THREE.Vector3(FINAL.x-4.2,FINAL.y+1.1,FINAL.z-22.5),0);
     definirFantasma(vice,false);}
   jogadores.filter(j=>j.espectador).forEach((j,i)=>{
     const a=i*1.4;
-    j.pos.set(FINAL.x+Math.cos(a)*7,FINAL.y+6,FINAL.z-6+Math.sin(a)*4);
+    j.pos.set(FINAL.x+Math.cos(a)*16,FINAL.y+9,FINAL.z+Math.sin(a)*12);
     if(j.alvoPos)j.alvoPos.copy(j.pos);
   });
   mostrarBanner("CAMPEÃO DOS CAMPEÕES!",
     campeao.nome+" venceu o duelo final"+(vice?" contra "+vice.nome:"")+"!");
   SONS.fanfarra();
   for(let i=0;i<5;i++)
-    respingos(new THREE.Vector3(FINAL.x+(Math.random()-0.5)*10,FINAL.y+4+Math.random()*3,FINAL.z-13),
+    respingos(new THREE.Vector3(FINAL.x+(Math.random()-0.5)*12,FINAL.y+4+Math.random()*3,FINAL.z-21),
       CORES[i%CORES.length],26,5);
   if(online)transmitir({t:"fim",vencedor:campeao.id,campeao:campeao.id,mg:"final",
     finalistas:jogadores.filter(j=>j.finalista).map(j=>j.id),
@@ -1476,20 +1656,22 @@ function iniciarFase4(){
     j.espectador=!participa;
     if(participa){
       const lado=dentro.indexOf(j)===0?-1:1;
-      teleportar(j,new THREE.Vector3(FINAL.x+lado*11,FINAL.y+0.4,FINAL.z),
+      teleportar(j,new THREE.Vector3(FINAL.x+lado*18,FINAL.y+0.4,FINAL.z),
         Math.atan2(-lado,0));
     }else{
       j.vivo=false;
       const a=idxFora++*1.4;
-      teleportar(j,new THREE.Vector3(centro.x+Math.cos(a)*7,centro.y+6,centro.z-6+Math.sin(a)*4),Math.PI);
+      teleportar(j,new THREE.Vector3(centro.x+Math.cos(a)*16,centro.y+9,centro.z+Math.sin(a)*12),Math.PI);
       definirFantasma(j,true);
     }
   });
   camYaw=eu&&!eu.espectador?(eu.pos.x<FINAL.x?-Math.PI/2:Math.PI/2):0;
   camPitch=0.22;
   esconderAviso();
+  resetarBazuca(true);
+  reiniciarMusicaFinal();   /* música da final toca em TODA final */
   mostrarBanner("FASE 4 — Duelo Final 1x1",
-    dentro.map(j=>j.nome).join("  x  ")+" · melhor de 7 rounds");
+    dentro.map(j=>j.nome).join("  x  ")+" · melhor de 7 · suba na torre e pegue a BAZUCA!");
   SONS.fanfarra();
   if(online)transmitir({t:"rodada",rodada:rodada,mg:"final",seed:0,
     ordem:dentro.map(j=>j.id),espectadores:fora.map(j=>j.id),
@@ -1497,36 +1679,31 @@ function iniciarFase4(){
   atualizarHUD();
 }
 function atualizarFinal(dt){
+  atualizarBazuca(dt);
   /* confetes de festa o tempo todo (visual local de cada tela) */
   confeteT-=dt;
   if(confeteT<=0){
-    confeteT=0.8;
-    respingos(new THREE.Vector3(FINAL.x+(Math.random()-0.5)*26,FINAL.y+6+Math.random()*3,
-      FINAL.z+(Math.random()-0.5)*18),CORES[Math.floor(Math.random()*CORES.length)],12,3.4);
+    confeteT=1.1;
+    respingos(new THREE.Vector3(FINAL.x+(Math.random()-0.5)*40,FINAL.y+8+Math.random()*3,
+      FINAL.z+(Math.random()-0.5)*28),CORES[Math.floor(Math.random()*CORES.length)],10,3.2);
   }
-  if(!souAnfitriao||(fase!=="rodada"&&fase!=="contagem"))return;
-  /* plataformas somem/aparecem */
-  finalTileT-=dt;
-  if(finalTileT<=0){
-    finalTileT=2.2;
-    finalTiles.forEach(t=>definirTileFinal(t,Math.random()<0.72));
-    if(online)transmitir({t:"finalTiles",
-      mascara:finalTiles.map(t=>t.ativo?"1":"0").join("")});
-  }
+  if(!souAnfitriao||fase!=="rodada")return;
   /* bot finalista atirando no rival (só durante o round) */
-  if(fase!=="rodada")return;
   for(const j of jogadores){
     if(j.tipo!=="bot"||!j.vivo||j.espectador)continue;
     j.ia.tiroT-=dt;
     if(j.ia.tiroT>0)continue;
     const rival=rivalFinal(j);
     if(!rival||!rival.vivo)continue;
+    const dist=j.pos.distanceTo(rival.pos);
+    if(dist>34)continue;
     const hab=j.ia.habilidadeTiro||0.6;
-    j.ia.tiroT=(1.35-hab)+Math.random()*0.6;
+    j.ia.tiroT=j.temBazuca?(1.5+Math.random()*0.7):((1.25-hab)+Math.random()*0.55);
     const origem=j.pos.clone(); origem.y+=1.45;
-    const destino=rival.pos.clone(); destino.y+=1.05;
+    const destino=rival.pos.clone(); destino.y+=1.0;
+    if(j.temBazuca&&rival.vel)destino.addScaledVector(rival.vel,dist/58*0.75); /* mira à frente */
     const dir=destino.sub(origem).normalize();
-    const erro=0.15-hab*0.11;
+    const erro=j.temBazuca?0.035:(0.13-hab*0.095);
     dir.x+=(Math.random()-0.5)*erro;
     dir.y+=(Math.random()-0.5)*erro*0.6;
     dir.normalize();
@@ -1538,16 +1715,45 @@ function entradaBotFinal(j,dt){
   const rival=rivalFinal(j);
   botAgarrar(j,dt);
   if(!rival)return {x:0,z:0,pular:false};
-  /* persegue mantendo distância de tiro, desviando do caos */
+  const topo=posTopoTorre();
+  /* bazuca disponível: bot corre pra torre, sobe a rampa mais perto
+     e tenta pegar primeiro (vale pra bot x humano e bot x bot) */
+  if(bazuca.disponivel&&!j.temBazuca){
+    let alvo;
+    if(j.pos.y>topo.y-1.4){
+      alvo=topo;   /* já no topo: vai direto na bazuca */
+    }else if(Math.abs(j.pos.x-FINAL.x)<2.4&&Math.abs(j.pos.z-FINAL.z)>3.5&&
+             Math.abs(j.pos.z-FINAL.z)<17&&j.pos.y>FINAL.y+0.5){
+      alvo=new THREE.Vector3(FINAL.x,0,FINAL.z);   /* na rampa: sobe reto */
+    }else{
+      const sul=new THREE.Vector3(FINAL.x,0,FINAL.z+16.5);
+      const norte=new THREE.Vector3(FINAL.x,0,FINAL.z-16.5);
+      alvo=j.pos.distanceTo(sul)<j.pos.distanceTo(norte)?sul:norte;
+      /* já alinhado com a entrada da rampa: entra nela */
+      if(Math.abs(j.pos.x-FINAL.x)<2.4&&Math.abs(j.pos.z-FINAL.z)>13)
+        alvo=new THREE.Vector3(FINAL.x,0,FINAL.z);
+    }
+    const e=irPara(j,alvo,9.4);
+    const preso=botPreso(j,dt,true);
+    return {x:e.x,z:e.z,pular:preso&&j.noChao,velocidade:9.4};
+  }
+  /* com a bazuca (ou rival com ela): mantém distância e strafando
+     entre as caixas; sem bazuca, persegue pra atirar de perto */
   const dx=j.pos.x-rival.pos.x,dz=j.pos.z-rival.pos.z;
   const d=Math.hypot(dx,dz)||1;
+  const distIdeal=j.temBazuca?14:(rival.temBazuca?11:8);
   let mx,mz;
-  if(d>10){mx=-dx/d;mz=-dz/d;}
-  else if(d<5){mx=dx/d;mz=dz/d;}
-  else{mx=-dz/d*Math.sin(tempoGlobal*0.9+j.animT);mz=dx/d*Math.sin(tempoGlobal*0.9+j.animT);}
-  const r=Math.hypot(j.pos.x-FINAL.x,j.pos.z-FINAL.z);
-  if(r>14){mx=(FINAL.x-j.pos.x)/r;mz=(FINAL.z-j.pos.z)/r;}
-  return {x:mx,z:mz,pular:Math.random()<dt*0.55&&j.noChao,velocidade:8.6};
+  if(d>distIdeal+2){mx=-dx/d;mz=-dz/d;}
+  else if(d<distIdeal-3){mx=dx/d;mz=dz/d;}
+  else{mx=-dz/d*Math.sin(tempoGlobal*1.1+j.animT);mz=dx/d*Math.sin(tempoGlobal*1.1+j.animT);}
+  /* não sai do mapa maior nem fica preso na torre */
+  if(Math.abs(j.pos.x-FINAL.x)>FINAL_LARG-3)mx=(FINAL.x-j.pos.x)/Math.abs(FINAL.x-j.pos.x);
+  if(Math.abs(j.pos.z-FINAL.z)>FINAL_COMP-3)mz=(FINAL.z-j.pos.z)/Math.abs(FINAL.z-j.pos.z);
+  if(j.pos.y<topo.y-2&&Math.hypot(j.pos.x-FINAL.x,j.pos.z-FINAL.z)<5.2){
+    mx=(j.pos.x-FINAL.x)/5.2; mz=(j.pos.z-FINAL.z)/5.2;
+  }
+  const preso=botPreso(j,dt,true);
+  return {x:mx,z:mz,pular:(preso||Math.random()<dt*0.35)&&j.noChao,velocidade:8.8};
 }
 /* ================= Caçada no Escuro (labirinto) ================= */
 function montarLabirintoBase(){
@@ -1754,7 +1960,7 @@ function criarRampa(cx,cz,dx,dz,comp,larg,alt,base,cor){
   m.position.set(cx,base+alt/2-0.12,cz);
   m.rotation.order="YXZ";
   m.rotation.y=Math.atan2(dx,dz);
-  m.rotation.x=Math.atan2(alt,comp);
+  m.rotation.x=-Math.atan2(alt,comp);
   m.castShadow=true; m.receiveShadow=true; cena.add(m);
 }
 function criarTrampolim(x,y,z,forca){
@@ -1839,6 +2045,18 @@ function criarBoneco(cor){
   cano.rotation.x=Math.PI/2; cano.position.z=0.66; pistola.add(cano);
   const tanqueP=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.3,8),mat(0x35a7ff,0.35));
   tanqueP.position.set(0,0.2,0.02); pistola.add(tanqueP);
+  /* BAZUCA da torre (Fase 4): tubo grande no ombro, só aparece em
+     quem pegou no topo da torre; volta pra torre a cada round */
+  const bazucaMesh=new THREE.Group(); bazucaMesh.position.set(0.12,-0.55,0.1); bracoD.add(bazucaMesh);
+  const tubo=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.19,1.5,12),mat(0x2f9e44,0.4));
+  tubo.rotation.x=Math.PI/2; tubo.position.z=0.25; tubo.castShadow=true; bazucaMesh.add(tubo);
+  const bocaB=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.18,0.34,12),mat(0xff8a3d,0.4));
+  bocaB.rotation.x=Math.PI/2; bocaB.position.z=1.05; bazucaMesh.add(bocaB);
+  const miraB=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.22,0.3),mat(0x33415e,0.35));
+  miraB.position.set(0,0.26,0.45); bazucaMesh.add(miraB);
+  const foguete=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.42,10),mat(0xffd23f,0.35));
+  foguete.rotation.x=Math.PI/2; foguete.position.z=1.28; bazucaMesh.add(foguete);
+  bazucaMesh.visible=false;
   /* martelo (Ilha em Chamas) e lanterna (Caçada) na mesma mão */
   const martelo=new THREE.Group(); martelo.position.set(0,-0.66,0.05); bracoD.add(martelo);
   const cabo=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.72,8),mat(0x8a5a33,0.7));
@@ -1876,7 +2094,7 @@ function criarBoneco(cor){
   seloPronto.scale.set(0.62,0.62,1); seloPronto.position.set(0.85,2.62,0);
   seloPronto.renderOrder=6; seloPronto.visible=false; g.add(seloPronto);
   cena.add(g);
-  return {grupo:g,corpo,cabeca,bracoE,bracoD,pernaE,pernaD,pistola,martelo,lanternaMesh,anelPronto,seloPronto};
+  return {grupo:g,corpo,cabeca,bracoE,bracoD,pernaE,pernaD,pistola,bazucaMesh,martelo,lanternaMesh,anelPronto,seloPronto};
 }
 function novoJogador(id,nome,cor,tipo){   // tipo: local | bot | remoto
   const visual=criarBoneco(cor);
@@ -1884,7 +2102,7 @@ function novoJogador(id,nome,cor,tipo){   // tipo: local | bot | remoto
     pos:new THREE.Vector3(),vel:new THREE.Vector3(),yaw:0,alvoPos:null,alvoYaw:0,
     vivo:true,score:0,acertos:0,noChao:false,caindo:false,
     cdTiro:0,cdEmpurrao:0,animT:Math.random()*10,giro:0,esmagar:0,bracoT:0,
-    pronto:false,espectador:false,semVagaAvisado:false,pontosTiro:0,combo:0,comboMax:0,acertosTiro:0,finalista:false,vida:100,quedas:0,campeao:false,medalha:"",titulos:0,agarrando:null,agarradoPor:null,agarrarPose:false,cdBarra:0,cdPorta:0,
+    pronto:false,espectador:false,semVagaAvisado:false,pontosTiro:0,combo:0,comboMax:0,acertosTiro:0,finalista:false,vida:100,quedas:0,campeao:false,temBazuca:false,medalha:"",titulos:0,agarrando:null,agarradoPor:null,agarrarPose:false,cdBarra:0,cdPorta:0,
     checkpoint:0,terminou:false,lugar:0,baterias:0,eliminado:false,progresso:0,
     balaUsada:false,travadoAte:0,reacao:null,reparos:0,cdMartelo:0,pontuouRodada:false,
     ia:{alvo:null,decide:0,dirX:0,dirZ:0,pular:0,esperaPronto:2+Math.random()*7,
@@ -1943,8 +2161,12 @@ function alturaChao(p){
   for(const r of rampas){
     const rx=p.x-r.cx, rz=p.z-r.cz;
     const u=rx*r.dx+rz*r.dz, v=-rx*r.dz+rz*r.dx;
-    if(Math.abs(u)<=r.comp/2&&Math.abs(v)<=r.larg/2)
-      chao=Math.max(chao,r.base+(u/r.comp+0.5)*r.alt);
+    if(Math.abs(u)<=r.comp/2&&Math.abs(v)<=r.larg/2){
+      const altRampa=r.base+(u/r.comp+0.5)*r.alt;
+      /* só pisa na rampa quem já está na altura dela (não teleporta
+         quem passa por baixo da rampa da torre) */
+      if(p.y>=altRampa-1.25)chao=Math.max(chao,altRampa);
+    }
   }
   return chao;
 }
@@ -1971,9 +2193,10 @@ function moverJogador(j,dt,entrada){
     j.vel.x=entrada.x*10; j.vel.z=entrada.z*10; j.vel.y=0;
     j.pos.addScaledVector(j.vel,dt);
     const c=centroMinigame();
-    j.pos.x=THREE.MathUtils.clamp(j.pos.x,c.x-24,c.x+24);
-    j.pos.z=THREE.MathUtils.clamp(j.pos.z,c.z-24,c.z+24);
-    j.pos.y=c.y+7; return;
+    const raioFantasma=mgAtual==="final"?28:24;
+    j.pos.x=THREE.MathUtils.clamp(j.pos.x,c.x-raioFantasma,c.x+raioFantasma);
+    j.pos.z=THREE.MathUtils.clamp(j.pos.z,c.z-raioFantasma,c.z+raioFantasma);
+    j.pos.y=c.y+(mgAtual==="final"?10:7); return;
   }
   if(j.agarrando||j.agarradoPor)velMax*=0.5;   /* disputa de empurra-empurra */
   const acel=j.noChao?14:3.0; /* pouco controle no ar: knockback decide */
@@ -2030,27 +2253,47 @@ function moverJogador(j,dt,entrada){
 function lerpAngulo(a,b,t){let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*t;}
 
 /* ---------------- tiros de água / empurrão ---------------- */
-function dispararVisual(j,dir,meu){
+function dirPrecisa(j,dir){
+  /* tiro sai da arma mas converge pro ponto exato da mira central:
+     o que está no centro da tela é o que o tiro acerta, sem desvio
+     por causa do ombro/câmera deslocada */
+  if(j!==eu||!camera)return dir.clone().normalize();
   const origem=j.pos.clone(); origem.y+=1.45;
-  origem.addScaledVector(dir,0.8);
-  for(let i=0;i<5;i++){
-    const d=dir.clone();
-    const espalha=(mgAtual==="final")?0.045:0.14;
-    d.x+=(Math.random()-0.5)*espalha; d.y+=(Math.random()-0.5)*espalha*0.7; d.z+=(Math.random()-0.5)*espalha;
-    d.normalize();
-    const m=new THREE.Mesh(new THREE.SphereGeometry(0.15,8,7),
-      new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.2,transparent:true,opacity:0.85}));
-    m.position.copy(origem); cena.add(m);
-    tiros.push({mesh:m,vel:d.multiplyScalar(30),dono:j,vida:0.62,meu:meu,origem:origem.clone()});
+  const pontoMira=camera.position.clone().addScaledVector(dir,90);
+  return pontoMira.sub(origem).normalize();
+}
+function dispararVisual(j,dir,meu,tipo){
+  /* projétil RÁPIDO, RETO e preciso: sem espalhamento aleatório e
+     sem cair com a gravidade — vai exatamente pra onde a mira aponta */
+  const bazucaTiro=tipo==="bazuca";
+  const origem=j.pos.clone(); origem.y+=1.45;
+  origem.addScaledVector(dir,0.9);
+  const m=new THREE.Mesh(
+    new THREE.SphereGeometry(bazucaTiro?0.34:0.13,10,8),
+    new THREE.MeshStandardMaterial({color:bazucaTiro?0xff8a3d:0xeaf7ff,
+      roughness:0.2,transparent:true,opacity:0.95,
+      emissive:bazucaTiro?0xcc4400:0x225577}));
+  m.position.copy(origem); cena.add(m);
+  tiros.push({mesh:m,vel:dir.clone().normalize().multiplyScalar(bazucaTiro?58:95),
+    dono:j,vida:bazucaTiro?2.2:1.15,meu:meu,origem:origem.clone(),
+    tipo:bazucaTiro?"bazuca":"normal"});
+  respingos(origem,bazucaTiro?0xff8a3d:0xffffff,bazucaTiro?16:7,bazucaTiro?3.4:1.8);
+  if(j===eu||(eu&&j.pos.distanceTo(eu.pos)<34)){
+    if(bazucaTiro)SONS.bazuca(); else SONS.tiroForte();
   }
-  respingos(origem,0xffffff,9,2.0);
-  if(j===eu||j.pos.distanceTo(eu.pos)<30)SONS.jato();
 }
 function atirar(j,dir){
   if(j.cdTiro>0||!j.vivo||j.espectador)return;
-  j.cdTiro=(mgAtual==="final")?0.45:0.85; j.bracoT=0.3;
-  dispararVisual(j,dir,(j===eu||(souAnfitriao&&j.tipo==="bot")));
-  if(online&&j===eu)enviar({t:"tiro",dir:[dir.x,dir.y,dir.z]});
+  const comBazuca=mgAtual==="final"&&j.temBazuca;
+  j.cdTiro=comBazuca?1.15:(mgAtual==="final"?0.38:0.7); j.bracoT=0.3;
+  const tipo=comBazuca?"bazuca":"normal";
+  /* anfitrião simula o projétil que vale (dele, dos bots e o da
+     bazuca de qualquer um); convidado simula o próprio tiro normal */
+  const meu=(j===eu&&!comBazuca)||(souAnfitriao&&(j.tipo==="bot"||j===eu||comBazuca));
+  dispararVisual(j,dir,meu,tipo);
+  if(online&&souAnfitriao&&comBazuca)
+    transmitir({t:"tiroDe",id:j.id,dir:[dir.x,dir.y,dir.z],bazuca:true});
+  else if(online&&j===eu)enviar({t:"tiro",dir:[dir.x,dir.y,dir.z],bazuca:comBazuca});
 }
 function mostrarHitmarker(){
   const h=$("hitmarker"); h.classList.add("mostra"); SONS.hit();
@@ -2318,8 +2561,10 @@ function cruzouLinhaPronto(j){
    classificar especta translúcido aquela rodada e volta a
    disputar na seguinte. "pronto" no código = classificado. */
 function vagasClassificacao(n){
+  /* sala sempre com 8 (bots completam): classificam os 4 primeiros.
+     A partida SÓ começa com 4 ou mais prontos/classificados. */
   n=(n==null)?jogadores.length:n;
-  return Math.min(n,Math.max(2,Math.floor(n/2)));
+  return Math.min(4,n);
 }
 function classificados(){return jogadores.filter(j=>j.pronto);}
 function participantesRodada(){return jogadores.filter(j=>!j.espectador);}
@@ -2371,44 +2616,85 @@ function atualizarProntos(dt){
   for(const j of candidatos){
     if(marcarPronto(j)&&j===eu&&online&&!souAnfitriao)enviar({t:"pronto"});
   }
-  /* vagas cheias: a Fase 2 começa sozinha, só com os classificados */
+  /* 4 ou mais prontos (vagas cheias): a Fase 2 começa sozinha.
+     Com menos de 4, espera no lobby mostrando quantos faltam. */
   const vagas=vagasClassificacao();
-  if(souAnfitriao&&vagas>0&&classificados().length>=vagas){
+  if(souAnfitriao&&classificados().length>=4&&classificados().length>=vagas){
     prontoT+=dt;
     if(prontoT>1.2){prontoT=0;iniciarRodada();}
   }else prontoT=0;
 }
+function explodirBazuca(pos,dono,sincronizar){
+  respingos(pos,0xff8a3d,34,6);
+  respingos(pos,0xffd23f,22,4.6);
+  respingos(pos,0xffffff,14,3.4);
+  SONS.explosao();
+  if(sincronizar&&online&&souAnfitriao)
+    transmitir({t:"explosaoBazuca",p:[+pos.x.toFixed(2),+pos.y.toFixed(2),+pos.z.toFixed(2)]});
+  if(!souAnfitriao||mgAtual!=="final"||fase!=="rodada")return;
+  for(const o of jogadores){
+    if(!o.vivo||o.espectador)continue;
+    const centro=o.pos.clone(); centro.y+=1.05;
+    const dist=centro.distanceTo(pos);
+    if(dist>6)continue;
+    const forcaDano=o===dono?0.35:1;
+    const dano=Math.round((58-dist*6.5)*forcaDano);
+    const dir=centro.clone().sub(pos); dir.y=0;
+    if(dir.lengthSq()<0.01&&dono)dir.copy(centro).sub(dono.pos).setY(0);
+    aplicarKnock(o,dir,Math.max(9,20-dist*1.8),8.5,dono);
+    if(dano>0)aplicarDanoFinal(o,dono,dano);
+    if(o===eu)avisar("EXPLOSÃO DA BAZUCA! Vida: "+o.vida+"/100");
+  }
+}
 function atualizarTiros(dt){
   for(let i=tiros.length-1;i>=0;i--){
     const t=tiros[i]; t.vida-=dt;
-    t.vel.y-=7*dt;
+    /* sem gravidade no projétil: tiro reto até o alvo (só a bazuca
+       cai um pouquinho, pelo peso do foguete) */
+    if(t.tipo==="bazuca")t.vel.y-=2.2*dt;
     const antes=t.mesh.position.clone();
     t.mesh.position.addScaledVector(t.vel,dt);
-    if(Math.random()<0.75)respingos(t.mesh.position,0xffffff,1,0.5);
-    let morreu=t.vida<=0||t.mesh.position.y<alturaChao(t.mesh.position)+0.1;
+    if(Math.random()<0.9)
+      respingos(t.mesh.position,t.tipo==="bazuca"?0xff8a3d:0xeaf7ff,1,t.tipo==="bazuca"?0.9:0.35);
+    let morreu=t.vida<=0;
+    const chaoT=alturaChao(t.mesh.position);
+    if(!morreu&&isFinite(chaoT)&&t.mesh.position.y<chaoT+0.08)morreu=true;
+    /* bateu em caixa/torre/parede */
+    if(!morreu)for(const c of caixas){
+      const q=t.mesh.position;
+      if(q.x>c.min.x&&q.x<c.max.x&&q.y>c.min.y&&q.y<c.max.y&&q.z>c.min.z&&q.z<c.max.z){
+        morreu=true; break;
+      }
+    }
     if(!morreu&&t.meu){
       for(const o of jogadores){
-        if(o===t.dono||!o.vivo)continue;
+        if(o===t.dono||!o.vivo||o.espectador)continue;
         const centro=o.pos.clone(); centro.y+=1.05;
         const seg=t.mesh.position.clone().sub(antes);
         const segLen2=seg.lengthSq()||0.0001;
         const tt=THREE.MathUtils.clamp(centro.clone().sub(antes).dot(seg)/segLen2,0,1);
         const perto=antes.clone().addScaledVector(seg,tt);
-        if(perto.distanceTo(centro)<0.95){
-          if(mgAtual==="final"){
-            aplicarDanoFinal(o,t.dono,12);
-            aplicarKnock(o,t.vel,7,3.5,t.dono);
-          }else{
-            const dist=t.origem?t.origem.distanceTo(centro):6;
-            const forca=THREE.MathUtils.clamp(18-dist*1.15,8.5,17);
-            aplicarKnock(o,t.vel,forca,6.5,t.dono);
+        if(perto.distanceTo(centro)<(t.tipo==="bazuca"?1.05:0.95)){
+          if(t.tipo!=="bazuca"){
+            if(mgAtual==="final"){
+              aplicarDanoFinal(o,t.dono,16);
+              aplicarKnock(o,t.vel,8.5,4,t.dono);
+            }else{
+              const dist=t.origem?t.origem.distanceTo(centro):6;
+              const forca=THREE.MathUtils.clamp(21-dist*0.9,11,20);
+              aplicarKnock(o,t.vel,forca,7,t.dono);
+            }
+            respingos(t.mesh.position,0xffffff,14,3.4);
           }
-          respingos(t.mesh.position,0xffffff,14,3.4);
           morreu=true; break;
         }
       }
     }
-    if(morreu){respingos(t.mesh.position,0xeaf7ff,6,1.8);cena.remove(t.mesh);tiros.splice(i,1);}
+    if(morreu){
+      if(t.tipo==="bazuca"&&t.meu)explodirBazuca(t.mesh.position.clone(),t.dono,true);
+      else if(t.tipo!=="bazuca")respingos(t.mesh.position,0xeaf7ff,5,1.6);
+      cena.remove(t.mesh); tiros.splice(i,1);
+    }
   }
 }
 const geoParticula=new THREE.SphereGeometry(0.09,6,5);
@@ -2778,7 +3064,7 @@ function posicoesArena(n){const p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;
 function posicoesMinigame(mg,n){
   const p=[];
   if(mg==="final"){
-    for(let i=0;i<n;i++)p.push(new THREE.Vector3(FINAL.x+(i===0?-11:11),FINAL.y+0.4,FINAL.z));
+    for(let i=0;i<n;i++)p.push(new THREE.Vector3(FINAL.x+(i===0?-18:18),FINAL.y+0.4,FINAL.z));
   }else if(mg==="tiro"){
     for(let i=0;i<n;i++)p.push(new THREE.Vector3(TIRO.x+(i-(n-1)/2)*4.5,TIRO.y+0.2,TIRO.z+9));
   }else if(mg==="pista"){
@@ -2819,18 +3105,30 @@ function montarSolo(){
   limparJogadores(); online=false; souAnfitriao=true; codigoSala="";
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
   aplicarMedalhaLocal(eu);
-  for(let i=0;i<5;i++)novoJogador("b"+i,NOMES_BOT[i],CORES[(corEscolhida+1+i)%CORES.length],"bot");
+  /* solo também é 8 no total: você + 7 bots, 4 se classificam */
+  for(let i=0;i<7;i++)novoJogador("b"+i,NOMES_BOT[i%NOMES_BOT.length],CORES[(corEscolhida+1+i)%CORES.length],"bot");
   entrarLobby(true);
 }
 function completarComBotsLobby(){
-  /* online: o lobby já nasce com bots zoando e disputando as vagas
-     (mínimo 6 participantes); amigo que entra troca de lugar com um bot */
-  if(!online||!souAnfitriao)return;
-  while(jogadores.length<6){
+  /* a sala SEMPRE fica com 8 jogadores no total (humanos + bots):
+     bot completa o que faltar; amigo que entra troca de lugar com
+     um bot, e se alguém sair um bot volta pra fechar os 8 */
+  if(!souAnfitriao)return;
+  let novos=0;
+  while(jogadores.length<8){
     const bi=jogadores.filter(j=>j.tipo==="bot").length;
-    novoJogador("b"+(proximoId++),NOMES_BOT[bi%NOMES_BOT.length],
+    const bot=novoJogador("b"+(proximoId++),NOMES_BOT[bi%NOMES_BOT.length],
       CORES[jogadores.length%CORES.length],"bot");
+    bot.ia.esperaPronto=online?(0.6+(bi%5)*1.1+Math.random()*2.5)
+                               :(1.2+bi*1.2+Math.random()*3.5);
+    if(fase==="lobby"||fase==="menu"){
+      teleportar(bot,posicoesLobby(8)[jogadores.length-1],Math.PI);
+    }else{bot.vivo=false;bot.espectador=true;
+      const c=centroMinigame();bot.pos.set(c.x,c.y+7,c.z);definirFantasma(bot,true);}
+    atualizarFerramenta(bot);
+    novos++;
   }
+  if(novos&&online)transmitirElenco();
 }
 function resetarJogadorRodada(j){
   j.vivo=true; j.espectador=false; j.acertos=0; j.checkpoint=0; j.terminou=false; j.lugar=0;
@@ -2841,7 +3139,7 @@ function resetarJogadorRodada(j){
   j.ia.portaEscolhida=Math.floor(Math.random()*3); j.ia.portaTentada=-1;
   j.ia.wpPista=0; j.ia.velPista=8.0+Math.random()*1.7; j.ia.erroT=4+Math.random()*8;
   j.pontosTiro=0; j.combo=0; j.comboMax=0; j.acertosTiro=0; j.finalista=false;
-  j.vida=100; j.quedas=0; j.campeao=false;
+  j.vida=100; j.quedas=0; j.campeao=false; j.temBazuca=false;
   j.ia.habilidadeTiro=0.35+Math.random()*0.55; j.ia.tiroT=0.6+Math.random()*1.2;
 }
 function entrarLobby(teleportarTodos){
@@ -2892,7 +3190,7 @@ function prepararMinigame(mg,seed){
     lanterna.bateria=100; lanterna.ligada=true;
   }
   if(mg==="duelo"){duelo.estado="espera"; duelo.t=2.6+Math.random()*3.4; duelo.sinalEm=0;}
-  if(mg==="final"){finalTileT=0; finalTiles.forEach(t=>definirTileFinal(t,true));}
+  if(mg==="final")resetarBazuca(false);   /* bazuca no topo da torre */
   if(mg==="tiro"){limparAlvos(); spawnAlvoT=0;
     if(souAnfitriao)for(let i=0;i<6;i++)spawnAlvo();}
   if(mg==="jangada"){
@@ -2904,7 +3202,9 @@ function prepararMinigame(mg,seed){
 }
 function atualizarFerramenta(j){
   const v=j.visual;
-  v.pistola.visible=(mgAtual!=="jangada"&&mgAtual!=="escuro"&&mgAtual!=="corrida"&&mgAtual!=="pista");
+  const comBazuca=mgAtual==="final"&&j.temBazuca;
+  if(v.bazucaMesh)v.bazucaMesh.visible=!!comBazuca;
+  v.pistola.visible=!comBazuca&&mgAtual!=="jangada"&&mgAtual!=="escuro"&&mgAtual!=="corrida"&&mgAtual!=="pista";
   v.martelo.visible=(mgAtual==="jangada");
   v.lanternaMesh.visible=(mgAtual==="escuro");
 }
@@ -2922,13 +3222,15 @@ function aplicarIluminacao(escuro){
 }
 function iniciarRodada(mgForcado){
   if(!souAnfitriao||fase!=="lobby")return;
-  /* botão do anfitrião força o início: as vagas que faltam vão
-     para quem estiver mais perto da linha */
-  const vagas=vagasClassificacao();
-  if(classificados().length<vagas){
-    jogadores.filter(j=>!j.pronto).sort((a,b)=>a.pos.z-b.pos.z)
-      .slice(0,vagas-classificados().length)
-      .forEach(j=>marcarPronto(j,true));
+  /* a partida só inicia com 4 ou mais jogadores prontos/classificados;
+     com menos, espera no lobby (nada de forçar pelo botão) */
+  completarComBotsLobby();
+  if(classificados().length<4){
+    const faltam=4-classificados().length;
+    avisar("A partida só começa com 4 prontos! Classificados: "+
+      classificados().length+"/4 · faltam "+faltam+" — atravessem a linha!");
+    SONS.trava(); atualizarHUD();
+    return;
   }
   const dentro=classificados();
   const fora=jogadores.filter(j=>!j.pronto);
@@ -3203,9 +3505,8 @@ function voltarAoLobby(novaPartida){
   if(online&&souAnfitriao){transmitir({t:"lobby",novaPartida:rodada===0});transmitirElenco();}
   if(!mouseCapturado()&&performance.now()-ultimoGesto<1200)capturarMouse();
   atualizarBotaoCaptura();
-  avisar("FASE 1 — classificação! Atravesse a linha: só os primeiros "+
-    vagasClassificacao()+" se classificam para a Fase 2."+
-    (souAnfitriao?" (ou force pelo botão)":""));
+  avisar("FASE 1 — classificação! Sala com 8 jogadores: atravesse a linha, "+
+    "os 4 primeiros se classificam e a partida começa com 4 prontos.");
   atualizarHUD();
 }
 /* ================= lógica de cada minigame ================= */
@@ -3586,7 +3887,7 @@ function atualizarHUD(){
     (fase==="lobby"&&j.pronto?" pronto-linha":"")+
     '"><span class="bolinha" style="background:#'+
     j.cor.toString(16).padStart(6,"0")+'"></span>'+(iconeMedalha(j.medalha)?iconeMedalha(j.medalha)+" ":"")+escapar(j.nome)+(j.tipo==="bot"?" (bot)":"")+
-    (fase==="lobby"&&j.pronto?" ✓ CLASSIFICADO":j.finalista?" ★ FINALISTA":j.espectador?" · espectador":"")+
+    (fase==="lobby"&&j.pronto?" ✓ CLASSIFICADO":j.temBazuca?" 🚀 BAZUCA":j.finalista?" ★ FINALISTA":j.espectador?" · espectador":"")+
     '<span class="pts">'+((mgAtual==="tiro"&&fase!=="lobby")?j.pontosTiro+" mira":(mgAtual==="final"&&!j.espectador)?j.vida+" HP · "+j.quedas+" quedas":j.score)+
     '</span></div>').join("");
   const nomeMg=mgAtual?mgInfo(mgAtual).nome:"";
@@ -3609,11 +3910,15 @@ function atualizarHUD(){
     }
     if(mgAtual==="escuro")crono+=" · "+escuroOrdem.length+" escaparam";
   }
-  else if(fase==="lobby")crono=jogadores.length+" participantes · "+vagasClassificacao()+" vagas para a Fase 2";
+  else if(fase==="lobby"){
+    const humanos=jogadores.filter(j=>j.tipo!=="bot").length;
+    crono=jogadores.length+"/8 participantes ("+humanos+" humano"+(humanos===1?"":"s")+
+      " + "+(jogadores.length-humanos)+" bots) · 4 vagas para a Fase 2";
+  }
   $("cronometro").textContent=crono;
   let objetivo="";
   if(fase==="lobby")objetivo=(eu&&eu.pronto)
-    ?"Você se classificou ✓ — esperando as vagas encherem"
+    ?"Você se classificou ✓ — a partida começa com 4 prontos ("+classificados().length+"/4)"
     :(eu&&eu.semVagaAvisado)
       ?"Vagas cheias — você especta a Fase 2 e disputa de novo na próxima partida"
       :"Atravesse a linha! Só os primeiros se classificam — desvie das bombas!";
@@ -3624,8 +3929,11 @@ function atualizarHUD(){
       "Checkpoint "+(eu.checkpoint+1)+" de "+checkpointsAtual().length+" · corra pra CHEGADA!";
     else if(eu&&mgAtual==="tiro")objetivo=
       "Mira: "+eu.pontosTiro+" pts · combo x"+eu.combo+" · dourado vale 15, errar quebra o combo";
-    else if(eu&&mgAtual==="final")objetivo=
-      "Sua vida: "+eu.vida+"/100 · quedas: "+eu.quedas+" (melhor de 7) · cuidado com o caos da arena!";
+    else if(eu&&mgAtual==="final")objetivo=eu.temBazuca
+      ?"🚀 VOCÊ TEM A BAZUCA! Vida: "+eu.vida+"/100 · quedas: "+eu.quedas+" (melhor de 7)"
+      :"Sua vida: "+eu.vida+"/100 · quedas: "+eu.quedas+" (melhor de 7) · "+
+       (bazuca.dono?((porId(bazuca.dono)||{}).nome||"O rival")+" está com a BAZUCA — esconda-se atrás das caixas!"
+                   :"suba na torre no meio do mapa e pegue a BAZUCA!");
     else if(eu&&mgAtual==="escuro")objetivo="Baterias: "+eu.baterias+"/3 · lanterna (F): "+
       Math.ceil(lanterna.bateria)+"%"+(eu.baterias>=3?" · portal ABERTO!":"");
     else if(eu&&mgAtual==="duelo")objetivo=duelo.estado==="sinal"?"ATIRE!":
@@ -3635,15 +3943,18 @@ function atualizarHUD(){
   $("objetivo").textContent=objetivo;
   const classif=classificados().length, vagas=vagasClassificacao();
   $("prontos").style.display=fase==="lobby"?"block":"none";
-  $("prontos").innerHTML="🏁 Classificados: <b>"+classif+"/"+vagas+"</b>"+
-    (classif>=vagas&&vagas?" · vagas cheias, Fase 2 começando!"
-      :vagas-classif===1?" · só resta 1 vaga!":"");
+  $("prontos").innerHTML="🏁 Prontos/Classificados: <b>"+classif+"/4</b>"+
+    (classif>=4?" · 4 prontos, Fase 2 começando!"
+      :" · faltam "+(4-classif)+" para a partida começar");
   $("btn-rodada").hidden=!(souAnfitriao&&fase==="lobby");
-  $("btn-rodada").textContent="Começar a Fase 2 — Pista Gigante";
+  $("btn-rodada").disabled=classificados().length<4;
+  $("btn-rodada").textContent=classificados().length>=4
+    ?"Começar a Fase 2 — Pista Gigante"
+    :"Aguardando 4 prontos ("+classificados().length+"/4)";
   atualizarBotaoCaptura();
   $("sala-info").style.display=online?"block":"none";
   if(online){$("sala-codigo").textContent=codigoSala;
-    $("sala-gente").textContent=jogadores.length+" na festa"+(souAnfitriao?" · você é o anfitrião":"");}
+    $("sala-gente").textContent=jogadores.length+"/8 na festa"+(souAnfitriao?" · você é o anfitrião":"");}
 }
 function escapar(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 /* medalhas salvas no aparelho do jogador, ligadas ao nome local:
@@ -3750,7 +4061,7 @@ function criarSala(){
   aplicarMedalhaLocal(eu);
     entrarLobby(true); mostrarJogo();
     statusMenu("");
-    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. FASE 1: atravessem a linha — só a primeira metade se classifica para a Pista Gigante!");
+    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. FASE 1: atravessem a linha — os 4 primeiros se classificam para a Pista Gigante (sala com 8, bots completam)!");
   });
   peer.on("connection",conn=>{
     conn.on("open",()=>{});
@@ -3758,6 +4069,7 @@ function criarSala(){
     conn.on("close",()=>{
       const id=conn._jogadorId;
       if(id){const j=porId(id); if(j){avisar(j.nome+" saiu da festa.");removerJogador(j);} conexoes.delete(id);
+        completarComBotsLobby();   /* bot volta pra fechar os 8 */
         transmitirElenco(); atualizarHUD();}
     });
     conn.on("error",()=>{});
@@ -3806,9 +4118,13 @@ function erroRede(err,criando){
 function receberComoAnfitriao(conn,msg){
   if(!msg||!msg.t)return;
   if(msg.t==="ola"){
-    if(fase==="lobby"&&jogadores.length>=6){
-      const bot=jogadores.find(j=>j.tipo==="bot"&&!j.pronto);
-      if(bot)removerJogador(bot);   // amigo entra no lugar de um bot
+    /* sala sempre com 8: amigo entra no lugar de um bot */
+    if(jogadores.length>=8){
+      const bot=jogadores.find(j=>j.tipo==="bot"&&j.espectador)||
+                jogadores.find(j=>j.tipo==="bot"&&!j.pronto&&!j.finalista)||
+                jogadores.find(j=>j.tipo==="bot"&&!j.finalista)||
+                jogadores.find(j=>j.tipo==="bot");
+      if(bot)removerJogador(bot);
     }
     if(jogadores.length>=8){conn.send({t:"cheia"});setTimeout(()=>conn.close(),300);return;}
     const id="p"+(proximoId++);
@@ -3847,8 +4163,14 @@ function receberComoAnfitriao(conn,msg){
     }
   }
   else if(msg.t==="tiro"||msg.t==="empurrao"){
-    const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]);
+    const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]).normalize();
     j.bracoT=0.3;
+    if(msg.t==="tiro"&&msg.bazuca){
+      /* bazuca: anfitrião valida quem tem e simula o foguete que vale,
+         avisando todo mundo (tiroDe) e a explosão depois */
+      if(mgAtual==="final"&&fase==="rodada"&&j.temBazuca&&j.cdTiro<=0)atirar(j,dir);
+      return;
+    }
     if(msg.t==="tiro"){const cd=j.cdTiro;j.cdTiro=0;atirarVisual(j,dir);j.cdTiro=cd;}
     else if(j.pos.distanceTo(eu.pos)<24)SONS.empurrao();
     transmitir({t:msg.t==="tiro"?"tiroDe":"empurraoDe",id:j.id,dir:msg.dir});
@@ -3856,8 +4178,8 @@ function receberComoAnfitriao(conn,msg){
   else if(msg.t==="acerto"){
     const alvo=porId(msg.alvo); if(!alvo)return;
     const dir=new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]);
-    if(mgAtual==="final")aplicarDanoFinal(alvo,j,12);
-    aplicarKnock(alvo,dir,mgAtual==="final"?7:msg.f,mgAtual==="final"?3.5:msg.s,j);
+    if(mgAtual==="final")aplicarDanoFinal(alvo,j,16);
+    aplicarKnock(alvo,dir,mgAtual==="final"?8.5:msg.f,mgAtual==="final"?4:msg.s,j);
     respingos(alvo.pos.clone().setY(alvo.pos.y+1.1),0xffffff,14,3.2);
   }
   else if(msg.t==="caiu"){ registrarQueda(j); }
@@ -3971,6 +4293,7 @@ function receberComoConvidado(msg){
     }
     camYaw=(msg.mg==="corrida"||msg.mg==="pista"||msg.mg==="tiro"||msg.mg==="escuro")?0:
       Math.atan2(eu.pos.x-centro.x,eu.pos.z-centro.z);
+    if(msg.mg==="final"){resetarBazuca(false);reiniciarMusicaFinal();}
     esconderAviso();
     if(eu.espectador){
       mostrarBanner("Você ficou de fora desta fase",
@@ -4038,8 +4361,11 @@ function receberComoConvidado(msg){
     if(msg.duelo)duelo.estado=msg.duelo;
     if(msg.alvos)sincronizarAlvos(msg.alvos);
     if(msg.buracos)sincronizarBuracos(msg.buracos);
+    if(msg.bazuca!==undefined&&(msg.bazuca||null)!==bazuca.dono)
+      aplicarEstadoBazuca(msg.bazuca||null);
   }
-  else if(msg.t==="tiroDe"){const j=porId(msg.id);if(j&&j!==eu)atirarVisual(j,new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]));}
+  else if(msg.t==="tiroDe"){const j=porId(msg.id);
+    if(j&&j!==eu)dispararVisual(j,new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]).normalize(),false,msg.bazuca?"bazuca":"normal");}
   else if(msg.t==="empurraoDe"){const j=porId(msg.id);if(j){j.bracoT=0.35;if(j.pos.distanceTo(eu.pos)<24)SONS.empurrao();}}
   else if(msg.t==="knock"){
     aplicarKnockLocal(new THREE.Vector3(msg.dir[0],msg.dir[1],msg.dir[2]),msg.f,msg.s);
@@ -4172,10 +4498,12 @@ function receberComoConvidado(msg){
     const perdedor=porId(msg.perdedor),vencedor=porId(msg.vencedor);
     if(perdedor&&vencedor)avisar(perdedor.nome+" caiu! Quedas: "+vencedor.nome+" "+
       vencedor.quedas+" x "+perdedor.quedas+" "+perdedor.nome+" (melhor de 7)");
+    resetarBazuca(false);   /* bazuca saiu das mãos e voltou pro topo */
     if(vencedor&&vencedor.quedas<4){
       fase="contagem"; contagemT=2.2;
       mostrarBanner("Round "+(msg.round||Math.min(7,vencedor.quedas+(perdedor?perdedor.quedas:0)+1))+"/7",
-        vencedor.nome+" "+vencedor.quedas+" x "+(perdedor?perdedor.quedas:0)+" "+(perdedor?perdedor.nome:""));
+        vencedor.nome+" "+vencedor.quedas+" x "+(perdedor?perdedor.quedas:0)+" "+(perdedor?perdedor.nome:"")+
+        " · a bazuca voltou pro topo da torre!");
     }
     SONS.grito(); atualizarHUD();
   }
@@ -4183,8 +4511,23 @@ function receberComoConvidado(msg){
     if(eu){eu.vida=100;eu.vivo=true;
       teleportar(eu,new THREE.Vector3(msg.x,msg.y,msg.z),Math.atan2(FINAL.x-msg.x,0));}
   }
-  else if(msg.t==="finalTiles"){
-    finalTiles.forEach((t,i)=>definirTileFinal(t,msg.mascara[i]==="1"));
+  else if(msg.t==="bazuca"){
+    /* anfitrião mandou: alguém pegou (ou ela voltou pro topo da torre) */
+    aplicarEstadoBazuca(msg.dono||null);
+    const dono=msg.dono?porId(msg.dono):null;
+    if(dono){SONS.pegouBazuca();
+      avisar(dono===eu?"VOCÊ PEGOU A BAZUCA! 🚀 Clique esquerdo = foguete explosivo!"
+        :dono.nome+" pegou a BAZUCA no topo da torre! 🚀");}
+    atualizarHUD();
+  }
+  else if(msg.t==="explosaoBazuca"){
+    const pos=new THREE.Vector3(msg.p[0],msg.p[1],msg.p[2]);
+    /* remove o foguete visual mais perto e mostra a explosão do anfitrião */
+    let melhor=-1,md=1e9;
+    tiros.forEach((t,i)=>{if(t.tipo==="bazuca"){const d=t.mesh.position.distanceTo(pos);
+      if(d<md){md=d;melhor=i;}}});
+    if(melhor>=0){cena.remove(tiros[melhor].mesh);tiros.splice(melhor,1);}
+    explodirBazuca(pos,null,false);
   }
   else if(msg.t==="fim"){
     fase="fim"; fimT=(msg.mg==="final")?9:(msg.mg==="tiro")?((msg.roundTiro||3)<3?4:7):4.5;
@@ -4193,14 +4536,15 @@ function receberComoConvidado(msg){
     msg.placar.forEach(par=>{const j=porId(par[0]);if(j)j.score=par[1];});
     if(msg.finalistas)jogadores.forEach(j=>j.finalista=msg.finalistas.includes(j.id));
     if(mgAtual==="tiro")limparAlvos();
+    if(mgAtual==="final")resetarBazuca(false);
     if(mgAtual==="final"&&msg.campeao){
       const campeao=porId(msg.campeao);
       if(campeao){
         campeao.campeao=true;
-        teleportar(campeao,new THREE.Vector3(FINAL.x,FINAL.y+1.7,FINAL.z-14.5),0);
+        teleportar(campeao,new THREE.Vector3(FINAL.x,FINAL.y+1.7,FINAL.z-22.5),0);
         definirFantasma(campeao,false);
         const vice=jogadores.find(j=>j.finalista&&j!==campeao);
-        if(vice){teleportar(vice,new THREE.Vector3(FINAL.x-4.2,FINAL.y+1.1,FINAL.z-14.5),0);
+        if(vice){teleportar(vice,new THREE.Vector3(FINAL.x-4.2,FINAL.y+1.1,FINAL.z-22.5),0);
           definirFantasma(vice,false);}
         mostrarBanner("CAMPEÃO DOS CAMPEÕES!",
           campeao.nome+" venceu o duelo final"+(vice?" contra "+vice.nome:"")+"!");
@@ -4222,6 +4566,7 @@ function aplicarKnockLocal(dir,forca,subida){
   respingos(eu.pos.clone().setY(eu.pos.y+1.1),0xffffff,14,3.2);
 }
 function sairParaMenu(){
+  pararYoutubeFinal(); ytFalhou=false; ytNaFinal=false;
   try{if(peer)peer.destroy();}catch(e){}
   peer=null; conexoes.clear(); connAnfitriao=null; online=false; souAnfitriao=true; codigoSala="";
   if(document.pointerLockElement)document.exitPointerLock();
@@ -4251,9 +4596,10 @@ function entradaLocal(){
           velocidade:(querCorrer&&!cansado&&estamina>0)?10.8:7.4};
 }
 function atirarLocal(){
-  if(!eu||fase==="menu"||fase==="fim"||fase==="contagem"||!eu.vivo)return;
-  const dir=dirCamera();
-  eu.yaw=Math.atan2(dir.x,dir.z);
+  if(!eu||fase==="menu"||fase==="fim"||fase==="contagem"||!eu.vivo||eu.espectador)return;
+  const dirMira=dirCamera();
+  eu.yaw=Math.atan2(dirMira.x,dirMira.z);
+  const dir=dirPrecisa(eu,dirMira);   /* converge pro centro exato da mira */
   if(fase==="rodada"&&mgAtual==="duelo"){
     if(online&&!souAnfitriao){
       const reacao=duelo.estado==="sinal"?Math.max(0,tempoGlobal-duelo.sinalEm):null;
@@ -4396,6 +4742,14 @@ function ligarEntrada(){
     }
   });
   tela.addEventListener("contextmenu",e=>e.preventDefault());
+  /* scroll do mouse: aproxima/afasta a câmera do personagem, suave,
+     em lobby e em todas as fases, sem quebrar mira nem Pointer Lock */
+  addEventListener("wheel",e=>{
+    if(fase==="menu")return;
+    e.preventDefault();
+    const passo=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*400:e.deltaY;
+    camDistAlvo=THREE.MathUtils.clamp(camDistAlvo+passo*0.012,3.2,13);
+  },{passive:false});
   /* toque: arrastar na tela gira a câmera */
   let toqueCam=null;
   tela.addEventListener("touchstart",e=>{
@@ -4569,7 +4923,8 @@ function atualizar(dt){
     cheia.style.width=estamina+"%";
     cheia.classList.toggle("cansado",cansado);
     const rec=$("recarga");
-    if(eu.agarrando){const alvo=porId(eu.agarrando);
+    if(eu.temBazuca&&mgAtual==="final"){rec.textContent="🚀 BAZUCA na mão! Clique esquerdo = foguete explosivo";rec.className="pronto";}
+    else if(eu.agarrando){const alvo=porId(eu.agarrando);
       rec.textContent="Agarrando "+(alvo?alvo.nome:"")+"! Solte o E pra empurrar";rec.className="pronto";}
     else if(eu.agarradoPor){const quem=porId(eu.agarradoPor);
       rec.textContent=(quem?quem.nome:"Alguém")+" te agarrou! Ande pra se soltar";rec.className="";}
@@ -4640,7 +4995,8 @@ function atualizar(dt){
       baterias:labirinto.baterias.map(b=>b.ativa?"1":"0").join(""),
       duelo:duelo.estado,
       alvos:mgAtual==="tiro"?alvosTiro.map(a=>[a.id,+a.pos.x.toFixed(2),+a.pos.y.toFixed(2),+a.pos.z.toFixed(2),a.dourado?1:0]):null,
-      buracos:blocosLobby.map(b=>b.ativo?"1":"0").join("")});
+      buracos:blocosLobby.map(b=>b.ativo?"1":"0").join(""),
+      bazuca:bazuca.dono});
   }
   if(online&&!souAnfitriao&&eu&&tempoGlobal-ultimoEstadoEnviado>0.066){
     ultimoEstadoEnviado=tempoGlobal;
@@ -4652,13 +5008,15 @@ function atualizar(dt){
     camera.position.set(Math.cos(a)*21,9.5,Math.sin(a)*21);
     camera.lookAt(0,1.2,0);
   }else{
-    const dist=mgAtual==="escuro"?5.6:7.2;
+    camDist+=(camDistAlvo-camDist)*Math.min(1,10*dt);   /* zoom suave */
+    const dist=camDist;
     const alvo=eu.pos.clone(); alvo.y+=1.75;
     const desloc=new THREE.Vector3(
       Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch)+0.2,Math.cos(camYaw)*Math.cos(camPitch)
     ).multiplyScalar(dist);
     const direita=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
-    let desejada=alvo.clone().add(desloc).addScaledVector(direita,1.55);
+    const ombro=1.55*THREE.MathUtils.clamp(dist/7.2,0.45,1.25);
+    let desejada=alvo.clone().add(desloc).addScaledVector(direita,ombro);
     /* não atravessa parede: encurta a câmera se o caminho bater numa caixa */
     for(let passo=1;passo>=0.25;passo-=0.15){
       const teste=alvo.clone().lerp(desejada,passo);
@@ -4691,7 +5049,7 @@ function montarPreview(){
   limparJogadores(); fase="menu"; rodada=0;
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
   aplicarMedalhaLocal(eu);
-  for(let i=0;i<5;i++)novoJogador("b"+i,NOMES_BOT[i],CORES[(corEscolhida+1+i)%CORES.length],"bot");
+  for(let i=0;i<7;i++)novoJogador("b"+i,NOMES_BOT[i%NOMES_BOT.length],CORES[(corEscolhida+1+i)%CORES.length],"bot");
   const pos=posicoesLobby(jogadores.length);
   jogadores.forEach((j,i)=>{j.vivo=true;j.pronto=false;j.espectador=false;j.finalista=false;teleportar(j,pos[i],Math.PI);});
   aplicarIluminacao(false);
@@ -4764,6 +5122,11 @@ function iniciar(){
     get alvosTiro(){return alvosTiro;},get roundTiro(){return roundTiro;},
     definirAgarrar,soltarAgarrar,alturaChao,martelar,atirarDuelo,
     get camYaw(){return camYaw;},get camPitch(){return camPitch;},
+    get camDist(){return camDist;},get camDistAlvo(){return camDistAlvo;},
+    get bazuca(){return bazuca;},get tiros(){return tiros;},
+    get ytTocando(){return ytTocando;},get ytPlayer(){return ytPlayer;},
+    darBazuca,resetarBazuca,posTopoTorre,dirPrecisa,posAtualAlvo,
+    reiniciarMusicaFinal,completarComBotsLobby,
     get lanterna(){return lanterna;},get estamina(){return estamina;},
     setCam(yaw,pitch){camYaw=yaw;camPitch=pitch;}};
 }
