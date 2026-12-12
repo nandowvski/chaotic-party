@@ -230,12 +230,12 @@
     <div id="status" role="status"></div>
     <div class="mini-lista">
       <h2>Minigames da festa</h2>
-      <div class="mini"><span>Fase 1: Classificação no Lobby</span><span>primeira metade passa (mín. 2)</span></div>
+      <div class="mini"><span>Fase 1: Classificação no Lobby</span><span>2 a 4: todos passam · 5 a 8: primeira metade</span></div>
       <div class="mini"><span>Fase 2: Pista Gigante</span><span>corrida comprida</span></div>
       <div class="mini"><span>Fase 3: Tiro ao Alvo</span><span>2 finalistas</span></div>
       <div class="mini"><span>Fase 4: Duelo Final 1x1</span><span>torre + bazuca · melhor de 7</span></div>
     </div>
-    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e segurar <b>TAB</b> mostra o placar completo da partida. O torneio é <b>só com jogadores humanos</b>: crie uma sala online, passe o código pros amigos e, quando tiver <b>2 ou mais jogadores</b> (2, 3, 4… até 8), o anfitrião aperta <b>Começar a partida</b> ou <b>Enter</b> — começa com quem estiver na sala, sem esperar encher. Sozinho dá pra ficar no lobby treinando, mas o torneio precisa de pelo menos 2. <b>Fase 1</b> é a classificação no lobby, um playground estilo Fall Guys para zoar, bater e empurrar os amigos: atravesse a <b>LINHA DO PRONTO</b> — a faixa quadriculada que corta a ilha inteira — mas corra: só a <b>primeira metade</b> se classifica (com 8 jogadores passam 4; com 3 ou 4 passam 2; com 2, os dois passam), sempre deixando pelo menos 2 no torneio — e desvie das <b>bombas</b>, elas quebram o chão e quem cai no buraco renasce no início! Quem ficar de fora especta translúcido. <b>Fase 2</b> é a <b>Pista Gigante</b>, uma corrida de obstáculos bem comprida só com os classificados. <b>Fase 3</b> é o <b>Tiro ao Alvo em primeira pessoa, estilo FPS</b>: câmera nos olhos do personagem, arma visível embaixo da tela, só mover o mouse mira e o tiro acerta onde a mira central está (o <b>scroll</b> vira zoom da mira nessa fase); o dourado vale mais e combo dá bônus — os 2 melhores passam para a <b>Fase 4</b>, o duelo final 1x1 num mapa grande com caixas de cobertura e uma <b>torre no meio</b>: quem subir primeiro pega a <b>BAZUCA</b> do topo (ela volta pra torre a cada round) — melhor de 7 rounds, e o vencedor é o <b>CAMPEÃO DOS CAMPEÕES</b> e ganha a medalha de ouro junto do nome! Nas outras fases o <b>scroll do mouse</b> aproxima e afasta a câmera em terceira pessoa, e o tiro sai rápido, reto e preciso pela mira central.</p>
+    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e segurar <b>TAB</b> mostra o placar completo da partida. O torneio é <b>só com jogadores humanos</b>: crie uma sala online, passe o código pros amigos e, quando tiver <b>2 ou mais jogadores</b> (2, 3, 4… até 8), <b>qualquer um cruza a linha quadriculada do lobby e a partida começa na hora</b> (ou o anfitrião aperta <b>Começar a partida</b>/<b>Enter</b>) — começa com <b>todos que estão na sala</b>, ninguém fica de fora, sem esperar encher. Quem entrar depois do início especta até a próxima partida. Sozinho dá pra ficar no lobby treinando, mas o torneio precisa de pelo menos 2. <b>Fase 1</b> é a classificação no lobby, um playground estilo Fall Guys para zoar, bater e empurrar os amigos: depois da contagem de largada, atravesse a <b>LINHA DO PRONTO</b> — a faixa quadriculada que corta a ilha inteira: <b>com 2, 3 ou 4 jogadores, todos avançam</b> (a ordem de chegada vale pontos) e jogam a Fase 2 e a Fase 3 juntos; <b>corte só com 5 a 8</b>, passando a primeira metade (5→3, 6→3, 7→4, 8→4) — e desvie das <b>bombas</b>, elas quebram o chão e quem cai no buraco renasce no início! <b>Fase 2</b> é a <b>Pista Gigante</b>, uma corrida de obstáculos bem comprida com os classificados. <b>Fase 3</b> é o <b>Tiro ao Alvo em primeira pessoa, estilo FPS</b>: câmera nos olhos do personagem, arma visível embaixo da tela, só mover o mouse mira e o tiro acerta onde a mira central está (o <b>scroll</b> vira zoom da mira nessa fase); o dourado vale mais e combo dá bônus — os 2 melhores passam para a <b>Fase 4</b>, o duelo final 1x1 num mapa grande com caixas de cobertura e uma <b>torre no meio</b>: quem subir primeiro pega a <b>BAZUCA</b> do topo (ela volta pra torre a cada round) — melhor de 7 rounds, e o vencedor é o <b>CAMPEÃO DOS CAMPEÕES</b> e ganha a medalha de ouro junto do nome! Nas outras fases o <b>scroll do mouse</b> aproxima e afasta a câmera em terceira pessoa, e o tiro sai rápido, reto e preciso pela mira central.</p>
   </div>
 </div>
 
@@ -254,7 +254,8 @@
 "use strict";
 /* ================================================================
    CHAOTIC PARTY — partida em fases estilo Fall Guys:
-   Fase 1 classificação no lobby (metade passa), Fase 2 Pista
+   Fase 1 classificação no lobby (2 a 4: todos passam; 5 a 8:
+   primeira metade), Fase 2 Pista
    Gigante, Fase 3 Tiro ao Alvo (2 finalistas), Fase 4 duelo
    final 1x1 pelo título de CAMPEÃO DOS CAMPEÕES e medalha.
    Obstáculos clássicos (barra
@@ -321,7 +322,10 @@ let prontoT=0;                       // contagem p/ começar quando as vagas enc
 let partidaIniciada=false;           // false = lobby de espera/treino;
                                      // true = torneio começou (Fase 1 valendo)
 let totalPartida=0;                  // humanos na sala quando o torneio começou (2 a 8)
-let ultimoAvisoEspera=-99;
+let elencoPartida=[];                // ids de TODOS que estavam na sala no início (ninguém fora)
+let largadaT=0, bipLargada=9;        // contagem curta de largada da Fase 1
+let partidaComecouEm=0;              // performance.now() do início (p/ incluir quem já conectava)
+let ultimoAvisoEspera=-99, ultimoPedidoInicio=-99;
 let linhaProntoBrilho=null;          // material pulsante das bordas da linha
 let lanterna={ligada:true,bateria:100,spot:null,ponto:null};
 let luzes={hemi:null,sol:null};
@@ -828,9 +832,9 @@ function atualizarBombas(dt){
     }
   }
   if(regenerados.length&&online)transmitir({t:"blocosRegeneraram",blocos:regenerados});
-  /* próxima bomba: só durante a Fase 1 (partida iniciada);
-     no lobby de espera/treino não caem bombas */
-  if(!partidaIniciada)return;
+  /* próxima bomba: só durante a Fase 1 valendo (depois da
+     largada); no lobby de espera/treino não caem bombas */
+  if(!partidaIniciada||largadaT>0)return;
   bombaT-=dt;
   if(bombaT<=0){
     bombaT=4.2+Math.random()*3.2;
@@ -2141,7 +2145,7 @@ function novoJogador(id,nome,cor,tipo){   // tipo: local | remoto (só humanos)
     vivo:true,score:0,acertos:0,noChao:false,caindo:false,
     cdTiro:0,cdEmpurrao:0,animT:Math.random()*10,giro:0,esmagar:0,bracoT:0,
     pronto:false,espectador:false,semVagaAvisado:false,pontosTiro:0,combo:0,comboMax:0,acertosTiro:0,finalista:false,vida:100,quedas:0,campeao:false,temBazuca:false,medalha:"",titulos:0,agarrando:null,agarradoPor:null,agarrarPose:false,cdBarra:0,cdPorta:0,
-    checkpoint:0,terminou:false,lugar:0,baterias:0,eliminado:false,progresso:0,
+    checkpoint:0,terminou:false,lugar:0,ordemFase1:0,baterias:0,eliminado:false,progresso:0,
     balaUsada:false,travadoAte:0,reacao:null,reparos:0,cdMartelo:0,pontuouRodada:false};
   visual.nomeSprite=spriteNome(nome,cor,"");
   visual.grupo.add(visual.nomeSprite);
@@ -2599,26 +2603,29 @@ function cruzouLinhaPronto(j){
      conta já caindo no mar lá embaixo */
   return j.pos.z<=LINHA_PRONTO_Z&&j.pos.y>-3;
 }
-/* FASE 1 = classificação estilo Fall Guys: só a primeira metade
-   que cruzar a linha entra na Fase 2 (8 jogadores -> 4 vagas;
-   proporcional nos outros tamanhos, mínimo 2 vagas). Quem não
-   classificar especta translúcido aquela rodada e volta a
-   disputar na seguinte. "pronto" no código = classificado. */
+/* FASE 1 = classificação estilo Fall Guys, mas NINGUÉM que estava
+   na sala fica de fora no começo: com 2, 3 ou 4 jogadores TODOS
+   avançam pela Fase 1 e pela Fase 2 (a ordem de chegada vale
+   pontos) e disputam a Fase 3, de onde saem os 2 finalistas.
+   Corte só com 5 a 8: passa a primeira metade arredondada para
+   cima (5->3, 6->3, 7->4, 8->4). Quem entrar DEPOIS do início
+   especta até a próxima partida. "pronto" = atravessou/classificou. */
 function vagasClassificacao(n){
-  /* primeira metade classifica, sempre deixando pelo menos 2:
-     2->2, 3->2, 4->2, 5->3, 6->3, 7->4, 8->4.
-     Sem n, usa o total de humanos do início do torneio (quem
-     entrar depois especta e não muda as vagas); se alguém sair
-     no meio da Fase 1, as vagas nunca passam de quem restou. */
-  if(n==null){
-    const base=totalPartida||jogadores.length;
-    const vagas=Math.min(base,Math.max(2,Math.ceil(base/2)));
-    return Math.max(1,Math.min(vagas,jogadores.length||vagas));
-  }
-  return Math.min(n,Math.max(2,Math.ceil(n/2)));
+  if(n!=null)return n<=4?n:Math.ceil(n/2);
+  const base=totalPartida||jogadores.length;
+  let vagas=base<=4?base:Math.ceil(base/2);
+  /* se alguém do elenco sair no meio da Fase 1, as vagas nunca
+     passam de quem restou jogando (espectador tardio não conta) */
+  const presentes=elencoPresente().length;
+  if(presentes)vagas=Math.min(vagas,presentes);
+  return Math.max(1,vagas);
 }
+function noElenco(j){return !elencoPartida.length||elencoPartida.includes(j.id);}
+function elencoPresente(){return jogadores.filter(noElenco);}
+function todosAvancam(){return (totalPartida||jogadores.length)<=4;}
 function textoVagas(total,vagas){
-  return total<=2?"os 2 se classificam atravessando a linha"
+  return total<=4
+    ?"todos os "+total+" atravessam a linha e avançam juntos — ninguém fica de fora"
     :"só os primeiros "+vagas+" de "+total+" se classificam";
 }
 function avisoFaltaJogador(){
@@ -2629,12 +2636,13 @@ function avisoFaltaJogador(){
 function classificados(){return jogadores.filter(j=>j.pronto);}
 function participantesRodada(){return jogadores.filter(j=>!j.espectador);}
 function marcarPronto(j,forcar){
-  /* lobby de espera: cruzar a linha não classifica — a corrida
-     da Fase 1 só vale depois que a partida é iniciada */
-  if(j.pronto||fase!=="lobby"||!partidaIniciada)return false;
+  /* só vale na Fase 1 valendo (depois da largada), para quem está
+     no elenco da partida: espectador tardio não classifica */
+  if(j.pronto||j.espectador||!noElenco(j)||fase!=="lobby"||
+     !partidaIniciada||largadaT>0)return false;
   const vagas=vagasClassificacao();
   if(!forcar&&classificados().length>=vagas){
-    /* cruzou tarde demais: vagas cheias, espectador nesta rodada */
+    /* só acontece com 5 a 8: cruzou tarde, vagas cheias */
     if(!j.semVagaAvisado){
       j.semVagaAvisado=true;
       if(j===eu){SONS.trava();
@@ -2645,53 +2653,95 @@ function marcarPronto(j,forcar){
     return false;
   }
   j.pronto=true; j.semVagaAvisado=false;
+  /* ordem de chegada vale pontos (com 2 a 4 ninguém é eliminado,
+     mas quem atravessa antes pontua mais) */
+  j.ordemFase1=classificados().length;
+  const pontos=PONTOS_POSICAO[Math.min(7,j.ordemFase1-1)]||5;
+  j.score+=pontos;
   j.visual.anelPronto.visible=true;
   j.visual.seloPronto.visible=true;
   respingos(j.pos.clone().setY(j.pos.y+1.3),0x3ddc84,18,3.4);
   respingos(j.pos.clone().setY(j.pos.y+1.3),0xffffff,10,2.4);
-  const n=classificados().length, restam=vagas-n;
+  const n=classificados().length, restam=vagas-n, todos=todosAvancam();
+  const rotulo=todos?"atravessou em "+j.ordemFase1+"º":"se classificou";
   if(j===eu){
     SONS.pronto();
-    avisar(restam<=0?"Você se classificou! ✓ Vagas cheias — a Fase 2 vai começar…"
-      :"Você se classificou! ✓ Classificados: "+n+"/"+vagas+
-       (restam===1?" · só resta 1 vaga!":" · pode voltar pra zoar, sua vaga não desmarca"));
+    avisar(todos
+      ?(restam<=0?"Você atravessou em "+j.ordemFase1+"º! ✓ (+"+pontos+" pts) Todo mundo atravessou — a Fase 2 vai começar com os "+vagas+"!"
+        :"Você atravessou em "+j.ordemFase1+"º! ✓ (+"+pontos+" pts) Atravessaram: "+n+"/"+vagas+" — todos avançam juntos, ninguém fica de fora")
+      :(restam<=0?"Você se classificou em "+j.ordemFase1+"º! ✓ (+"+pontos+" pts) Vagas cheias — a Fase 2 vai começar…"
+        :"Você se classificou em "+j.ordemFase1+"º! ✓ (+"+pontos+" pts) Classificados: "+n+"/"+vagas+
+         (restam===1?" · só resta 1 vaga!":" · pode voltar pra zoar, sua vaga não desmarca")));
   }else if(eu&&j.pos.distanceTo(eu.pos)<30){
     SONS.pop();
-    avisar(j.nome+" se classificou! ✓ Classificados: "+n+"/"+vagas+
-      (restam===1?" · só resta 1 vaga!":restam<=0?" · vagas cheias!":""));
+    avisar(j.nome+" "+rotulo+"! ✓ "+(todos?"Atravessaram: ":"Classificados: ")+n+"/"+vagas+
+      (!todos&&restam===1?" · só resta 1 vaga!":restam<=0?" · a Fase 2 vai começar!":""));
   }
-  if(restam===1&&!(eu&&eu.pronto)){
+  if(!todos&&restam===1&&!(eu&&eu.pronto)){
     mostrarBanner("ÚLTIMA VAGA!","Classificados: "+n+"/"+vagas+" — corre pra linha!");
     SONS.bip();
   }
-  killfeed("✅ "+j.nome+" se classificou ("+n+"/"+vagas+")");
+  killfeed("✅ "+j.nome+" "+rotulo+" ("+n+"/"+vagas+")");
   /* online: anfitrião valida a ordem e avisa todo mundo na hora */
-  if(online&&souAnfitriao)transmitir({t:"prontoDe",id:j.id});
+  if(online&&souAnfitriao)transmitir({t:"prontoDe",id:j.id,ordem:j.ordemFase1,score:j.score});
   atualizarHUD();
   return true;
 }
 function atualizarProntos(dt){
   if(fase!=="lobby")return;
   if(!partidaIniciada){
-    if(eu&&cruzouLinhaPronto(eu)&&tempoGlobal-ultimoAvisoEspera>7){
-      ultimoAvisoEspera=tempoGlobal;
-      avisar(!souAnfitriao
-        ?"A partida ainda não começou — aguardando o anfitrião começar com quem estiver na sala."
-        :jogadores.length>=2
-          ?"A partida ainda não começou! Aperte Enter ou Começar — começa com os "+jogadores.length+" jogadores da sala."
-          :avisoFaltaJogador());
+    /* LARGADA PELA LINHA: no lobby de espera, o primeiro humano
+       que cruzar a linha quadriculada começa a partida na hora,
+       com TODOS que estão na sala. Online, o anfitrião valida o
+       cruzamento (posição recebida) e sincroniza o elenco. */
+    if(souAnfitriao){
+      const cruzou=jogadores.find(j=>!j.espectador&&cruzouLinhaPronto(j)&&
+        (j.tipo!=="remoto"||j._pediuInicio||tempoGlobal-(j._entrouEm||0)>0.5));
+      if(cruzou&&jogadores.length>=2){iniciarPartida(cruzou.nome);return;}
+      if(eu&&cruzouLinhaPronto(eu)&&tempoGlobal-ultimoAvisoEspera>7){
+        ultimoAvisoEspera=tempoGlobal;
+        avisar(avisoFaltaJogador());
+      }
+    }else if(eu&&!eu.espectador&&cruzouLinhaPronto(eu)&&
+             tempoGlobal-ultimoPedidoInicio>1.5){
+      /* convidado cruzou: pede o início; o anfitrião confirma
+         pela posição e manda o elenco completo pra todo mundo */
+      ultimoPedidoInicio=tempoGlobal;
+      enviar({t:"pronto"});
+      if(tempoGlobal-ultimoAvisoEspera>7){
+        ultimoAvisoEspera=tempoGlobal;
+        avisar("Você cruzou a linha! Começando a partida com todos os "+
+          jogadores.length+" jogadores da sala…");
+      }
     }
     return;
   }
-  /* quem cruzou mais longe primeiro: ordem de chegada justa */
+  if(largadaT>0){
+    /* contagem curta de largada: todo mundo congelado na fileira */
+    largadaT-=dt;
+    const n=Math.ceil(largadaT-0.4);
+    if(n!==bipLargada&&n>=1){bipLargada=n;SONS.bip();
+      mostrarBanner(String(n),"FASE 1 — "+totalPartida+" jogando · "+
+        textoVagas(totalPartida,vagasClassificacao(totalPartida)));}
+    if(largadaT<=0.4&&largadaT+dt>0.4){
+      mostrarBanner("VALENDO!","FASE 1 — corram pra linha! Desvie das bombas!");
+      SONS.valeu(); atualizarHUD();
+    }
+    if(largadaT>0)return;
+    largadaT=0;
+  }
+  /* quem cruzou mais longe primeiro: ordem de chegada justa.
+     O anfitrião também valida os remotos pela posição recebida,
+     então ninguém fica de fora por atraso de sincronização. */
   const candidatos=jogadores
-    .filter(j=>j.tipo!=="remoto"&&!j.pronto&&cruzouLinhaPronto(j))
+    .filter(j=>(souAnfitriao||j.tipo!=="remoto")&&!j.pronto&&
+      !j.espectador&&noElenco(j)&&cruzouLinhaPronto(j))
     .sort((a,b)=>a.pos.z-b.pos.z);
   for(const j of candidatos){
     if(marcarPronto(j)&&j===eu&&online&&!souAnfitriao)enviar({t:"pronto"});
   }
-  /* vagas cheias: a Fase 2 começa sozinha. Com menos, espera
-     no lobby mostrando quantos faltam. */
+  /* todos atravessaram (2 a 4) ou vagas cheias (5 a 8):
+     a Fase 2 começa sozinha com os classificados */
   const vagas=vagasClassificacao();
   if(souAnfitriao&&classificados().length>=2&&classificados().length>=vagas){
     prontoT+=dt;
@@ -2856,7 +2906,7 @@ function resetarJogadorRodada(j){
 }
 function entrarLobby(teleportarTodos){
   fase="lobby"; mgAtual=null; tempoRodada=0; prontoT=0;
-  partidaIniciada=false; totalPartida=0;
+  partidaIniciada=false; totalPartida=0; elencoPartida=[]; largadaT=0;
   for(const bomba of [...bombasLobby])removerBombaVisual(bomba);
   bombasLobby=[]; bombaT=3.5;
   for(const bloco of blocosLobby)definirBlocoLobby(bloco,true);
@@ -2865,7 +2915,7 @@ function entrarLobby(teleportarTodos){
   if(monstro)monstro.visual.visible=false;
   const pos=posicoesLobby(jogadores.length);
   jogadores.forEach((j,i)=>{
-    j.vivo=true; j.pronto=false; j.espectador=false; j.semVagaAvisado=false; j.finalista=false; j.campeao=false; j.tituloRegistrado=false;
+    j.vivo=true; j.pronto=false; j.espectador=false; j.semVagaAvisado=false; j.finalista=false; j.campeao=false; j.tituloRegistrado=false; j.ordemFase1=0; j._pediuInicio=false;
     j.agarrando=null; j.agarradoPor=null;
     j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
     teleportar(j,pos[i],Math.PI);
@@ -2875,19 +2925,25 @@ function entrarLobby(teleportarTodos){
   camYaw=0; camPitch=0.32;
   atualizarHUD();
 }
-function iniciarPartida(){
-  /* o anfitrião inicia com quem estiver na sala: 2, 3, 4, 5, 6,
-     7 ou 8 humanos, sem esperar encher. Todo mundo volta pra
-     largada e a Fase 1 de classificação começa valendo. */
+function iniciarPartida(quemCruzou){
+  /* Começa com TODOS os humanos conectados na sala neste momento
+     (2 a 8), ninguém espectando no início — seja pelo botão/Enter
+     ou porque alguém cruzou a linha do lobby de espera. Todo
+     mundo volta pra fileira de largada, contagem curta e a
+     Fase 1 começa valendo. Quem entrar depois especta. */
   if(!souAnfitriao||fase!=="lobby"||partidaIniciada)return;
   if(jogadores.length<2){
     SONS.trava(); avisar(avisoFaltaJogador()); atualizarHUD(); return;
   }
   partidaIniciada=true;
-  totalPartida=jogadores.length;
+  partidaComecouEm=performance.now();
+  elencoPartida=jogadores.map(j=>j.id);
+  totalPartida=elencoPartida.length;
+  largadaT=3.4; bipLargada=9;
   const pos=posicoesLobby(jogadores.length);
   jogadores.forEach((j,i)=>{
     j.vivo=true; j.pronto=false; j.espectador=false; j.semVagaAvisado=false;
+    j.score=0; j.ordemFase1=0; j._pediuInicio=false;
     j.agarrando=null; j.agarradoPor=null;
     j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
     teleportar(j,pos[i],Math.PI);
@@ -2897,11 +2953,20 @@ function iniciarPartida(){
   camYaw=0; camPitch=0.32; prontoT=0; bombaT=3.5;
   const vagas=vagasClassificacao(totalPartida);
   mostrarBanner("A PARTIDA COMEÇOU!",
-    totalPartida+" jogadores · FASE 1: corram pra linha, "+textoVagas(totalPartida,vagas)+"!");
+    (quemCruzou?quemCruzou+" cruzou a linha! · ":"")+
+    totalPartida+" na sala, "+totalPartida+" jogando · FASE 1: "+
+    textoVagas(totalPartida,vagas));
   SONS.fanfarra();
-  avisar("FASE 1 — classificação! Atravesse a linha: "+textoVagas(totalPartida,vagas)+
-    " para a Pista Gigante. Desvie das bombas!");
-  if(online){transmitir({t:"partidaIniciou",ordem:jogadores.map(j=>j.id),total:totalPartida});transmitirElenco();}
+  avisar("FASE 1 — classificação com os "+totalPartida+" da sala! "+
+    textoVagas(totalPartida,vagas)+". Desvie das bombas!");
+  killfeed("🏁 Partida começou com "+totalPartida+" jogadores — todos jogando");
+  if(online){
+    /* elenco completo primeiro, depois o início: nenhum convidado
+       fica de fora por atraso de sincronização */
+    transmitirElenco();
+    transmitir({t:"partidaIniciou",ordem:[...elencoPartida],total:totalPartida,
+      largada:largadaT,por:quemCruzou||""});
+  }
   atualizarHUD();
 }
 function sortearOrdemMinigames(){
@@ -2959,13 +3024,16 @@ function aplicarIluminacao(escuro){
 }
 function iniciarRodada(mgForcado){
   if(!souAnfitriao||fase!=="lobby")return;
-  /* a Fase 2 só começa com as vagas da Fase 1 cheias (primeira
-     metade, mínimo 2); com menos, espera no lobby */
+  /* a Fase 2 só começa quando todos atravessaram (2 a 4: todo
+     mundo joga a Pista) ou as vagas encheram (5 a 8) */
   const vagas=vagasClassificacao();
   if(classificados().length<Math.max(2,vagas)){
     const faltam=vagas-classificados().length;
-    avisar("A Fase 2 começa com "+vagas+" classificados! Classificados: "+
-      classificados().length+"/"+vagas+" · faltam "+faltam+" — atravessem a linha!");
+    avisar(todosAvancam()
+      ?"A Fase 2 começa com os "+vagas+" juntos! Atravessaram: "+
+        classificados().length+"/"+vagas+" · faltam "+faltam+" — atravessem a linha!"
+      :"A Fase 2 começa com "+vagas+" classificados! Classificados: "+
+        classificados().length+"/"+vagas+" · faltam "+faltam+" — atravessem a linha!");
     SONS.trava(); atualizarHUD();
     return;
   }
@@ -3003,9 +3071,10 @@ function iniciarRodada(mgForcado){
     SONS.derrota();
   }else{
     mostrarBanner("FASE 2 — "+mgInfo(mg).nome,
-      mgInfo(mg).objetivo);
+      dentro.length+" jogando de "+jogadores.length+" na sala · "+mgInfo(mg).objetivo);
     SONS.bip();
   }
+  killfeed("🏁 Fase 2: "+dentro.length+" jogando de "+jogadores.length+" na sala");
   if(online)transmitir({t:"rodada",rodada:rodada,mg:mg,seed:seed,
     ordem:dentro.map(j=>j.id),espectadores:fora.map(j=>j.id),
     falsas:portas.map(p=>p.falsa?1:0).join("")});
@@ -3014,7 +3083,8 @@ function iniciarRodada(mgForcado){
 function iniciarFase3(){ iniciarRoundTiro(1); }
 function iniciarRoundTiro(round){
   /* Fase 3 — Tiro ao Alvo em 3 rounds curtos, pontos somados nos
-     três; só quem disputou a Fase 2 joga, resto especta. */
+     três; quem disputou a Fase 2 joga (com 2 a 4 na sala, todos),
+     e os 2 melhores vão para a final. */
   if(!souAnfitriao)return;
   if(participantesRodada().length<2){
     /* sobrou menos de 2 (alguém saiu): W.O. do que restou, sem travar */
@@ -3060,8 +3130,9 @@ function iniciarRoundTiro(round){
     SONS.derrota();
   }else{
     mostrarBanner("FASE 3 — Tiro ao Alvo · Round "+round+"/3",
-      round===1?"primeira pessoa (FPS): só mover o mouse mira, scroll é zoom · dourado vale mais · os 2 melhores vão para a final"
-        :"placar acumulado: "+(lider?lider.nome+" lidera com "+lider.pontosTiro+" pts de mira":""));
+      dentro.length+" jogando de "+jogadores.length+" na sala · "+
+      (round===1?"primeira pessoa (FPS): só mover o mouse mira, scroll é zoom · dourado vale mais · os 2 melhores vão para a final"
+        :"placar acumulado: "+(lider?lider.nome+" lidera com "+lider.pontosTiro+" pts de mira":"")));
     SONS.bip();
   }
   if(online)transmitir({t:"rodada",rodada:rodada,mg:"tiro",seed:seed,roundTiro:round,
@@ -3253,11 +3324,9 @@ function voltarAoLobby(novaPartida){
   if(online&&souAnfitriao){transmitir({t:"lobby",novaPartida:rodada===0});transmitirElenco();}
   if(!mouseCapturado()&&performance.now()-ultimoGesto<1200)capturarMouse();
   atualizarBotaoCaptura();
-  avisar(!souAnfitriao
-    ?"Lobby de espera — aguardando o anfitrião começar a próxima partida com quem estiver na sala."
-    :jogadores.length>=2
-      ?"Lobby de espera — "+jogadores.length+" jogadores na sala. Aperte Enter ou Começar quando quiser: começa com quem estiver aqui."
-      :avisoFaltaJogador());
+  avisar(jogadores.length>=2
+    ?"Lobby de espera — "+jogadores.length+" na sala. Cruze a linha quadriculada para começar a próxima partida com todos (ou Enter/Começar)."
+    :avisoFaltaJogador());
   atualizarHUD();
 }
 /* ================= lógica de cada minigame ================= */
@@ -3670,7 +3739,11 @@ function atualizarBarraVidaCabeca(j){
 }
 function statusJogador(j){
   if(fase==="lobby"){
-    if(j.pronto)return "✓ Classificado";
+    if(j.pronto)return todosAvancam()
+      ?"✓ Atravessou"+(j.ordemFase1?" em "+j.ordemFase1+"º":"")
+      :"✓ Classificado"+(j.ordemFase1?" em "+j.ordemFase1+"º":"");
+    if(j.espectador||(partidaIniciada&&!noElenco(j)))
+      return "Espectando (entrou depois do início)";
     if(j.semVagaAvisado)return "Espectando";
     return partidaIniciada?"Disputando a Fase 1":"No lobby";
   }
@@ -3720,7 +3793,7 @@ function atualizarHUD(){
       (fase==="lobby"&&j.pronto?" pronto-linha":"")+
       '"><span class="bolinha" style="background:#'+
       j.cor.toString(16).padStart(6,"0")+'"></span>'+(iconeMedalha(j.medalha)?iconeMedalha(j.medalha)+" ":"")+escapar(j.nome)+
-      (fase==="lobby"&&j.pronto?" ✓ CLASSIFICADO":j.temBazuca?" 🚀 BAZUCA":j.finalista?" ★ FINALISTA":j.espectador?" · espectador":"")+
+      (fase==="lobby"&&j.pronto?(todosAvancam()?" ✓ ATRAVESSOU":" ✓ CLASSIFICADO"):j.temBazuca?" 🚀 BAZUCA":j.finalista?" ★ FINALISTA":j.espectador?" · espectador":"")+
       '<span class="pts">'+((mgAtual==="tiro"&&fase!=="lobby")?j.pontosTiro+" mira":(mgAtual==="final"&&!j.espectador)?j.vida+" HP · "+j.quedas+" rounds":j.score)+
       '</span></div>').join("");
   }
@@ -3747,9 +3820,14 @@ function atualizarHUD(){
     (fase==="contagem"||fase==="rodada")?rotuloFaseAtual():"";
   $("placar").style.display=(tabSegurado||placarFixo||fase==="lobby"||fase==="fim")?"block":"none";
   let crono="";
-  if(fase==="contagem")crono=rotuloFaseAtual()+" · "+Math.max(1,Math.ceil(contagemT-0.4));
+  const jogandoAgora=fase==="lobby"
+    ?(partidaIniciada?elencoPresente().length:jogadores.length)
+    :participantesRodada().length;
+  if(fase==="contagem")crono=rotuloFaseAtual()+" · "+Math.max(1,Math.ceil(contagemT-0.4))+
+    " · "+jogandoAgora+" jogando de "+jogadores.length+" na sala";
   else if(fase==="rodada"){
-    crono=rotuloFaseAtual()+" · "+Math.ceil(Math.max(0,tempoRodada))+"s";
+    crono=rotuloFaseAtual()+" · "+Math.ceil(Math.max(0,tempoRodada))+"s"+
+      " · "+jogandoAgora+" jogando de "+jogadores.length+" na sala";
     if(mgAtual==="laje"||mgAtual==="jangada")crono+=" · "+vivos().length+" de pé";
     if(mgAtual==="corrida"||mgAtual==="pista")crono+=" · "+chegadaOrdem.length+" chegaram";
     if(mgAtual==="tiro"&&eu&&!eu.espectador)crono+=" · mira: "+eu.pontosTiro+" pts · combo x"+eu.combo;
@@ -3762,25 +3840,31 @@ function atualizarHUD(){
   }
   else if(fase==="lobby"){
     crono=partidaIniciada
-      ?(totalPartida||jogadores.length)+" jogadores no torneio · "+
-        vagasClassificacao()+" vagas para a Fase 2"
+      ?jogandoAgora+" jogando de "+jogadores.length+" na sala · "+
+        (todosAvancam()?"todos avançam para a Fase 2"
+          :vagasClassificacao()+" vagas para a Fase 2")
       :jogadores.length+(jogadores.length===1?" jogador":" jogadores")+
-        " no lobby · torneio com 2 a 8 humanos";
+        " na sala · cruze a linha para começar com todos";
   }
   $("cronometro").textContent=crono;
   let objetivo="";
-  if(fase==="lobby"&&!partidaIniciada)objetivo=!souAnfitriao
-    ?"Lobby de espera — aguardando o anfitrião começar com quem estiver na sala ("+jogadores.length+" aqui)"
-    :jogadores.length>=2
-      ?"Enter ou Começar: a Fase 1 começa com os "+jogadores.length+" jogadores da sala, sem esperar encher!"
-      :online&&codigoSala
-        ?"Você está sozinho — chame um amigo pelo código "+codigoSala+" para o torneio (mínimo 2). Treine no lobby enquanto espera!"
-        :"Você está sozinho — crie uma sala online e chame um amigo pelo código para o torneio (mínimo 2). Treine no lobby enquanto isso!";
-  else if(fase==="lobby")objetivo=(eu&&eu.pronto)
-    ?"Você se classificou ✓ — a Fase 2 começa quando as "+vagasClassificacao()+" vagas encherem ("+classificados().length+"/"+vagasClassificacao()+")"
-    :(eu&&eu.semVagaAvisado)
-      ?"Vagas cheias — você especta a Fase 2 e disputa de novo na próxima partida"
-      :"Atravesse a linha! "+textoVagas(totalPartida||jogadores.length,vagasClassificacao())+" — desvie das bombas!";
+  if(fase==="lobby"&&!partidaIniciada)objetivo=jogadores.length>=2
+    ?"Cruze a linha quadriculada para começar NA HORA com os "+jogadores.length+
+     " da sala — ninguém fica de fora! (ou Enter/Começar)"
+    :online&&codigoSala
+      ?"Você está sozinho — chame um amigo pelo código "+codigoSala+" para o torneio (mínimo 2). Treine no lobby enquanto espera!"
+      :"Você está sozinho — crie uma sala online e chame um amigo pelo código para o torneio (mínimo 2). Treine no lobby enquanto isso!";
+  else if(fase==="lobby")objetivo=(eu&&(eu.espectador||!noElenco(eu)))
+    ?"Você entrou depois do início — especta esta partida e joga a próxima com todo mundo!"
+    :largadaT>0.4
+      ?"Largada! "+elencoPresente().length+" jogando de "+jogadores.length+" na sala — prepare-se…"
+      :(eu&&eu.pronto)
+        ?(todosAvancam()
+          ?"Você atravessou ✓ — a Fase 2 começa quando todos atravessarem ("+classificados().length+"/"+vagasClassificacao()+"), todo mundo junto!"
+          :"Você se classificou ✓ — a Fase 2 começa quando as "+vagasClassificacao()+" vagas encherem ("+classificados().length+"/"+vagasClassificacao()+")")
+        :(eu&&eu.semVagaAvisado)
+          ?"Vagas cheias — você especta a Fase 2 e disputa de novo na próxima partida"
+          :"Atravesse a linha! "+textoVagas(totalPartida||jogadores.length,vagasClassificacao())+" — desvie das bombas!";
   else if((fase==="rodada"||fase==="contagem")&&mgAtual){
     objetivo=mgInfo(mgAtual).objetivo;
     if(eu&&eu.espectador)objetivo="Você está espectando translúcido — na próxima partida dispute de novo!";
@@ -3804,24 +3888,32 @@ function atualizarHUD(){
   $("prontos").style.display=fase==="lobby"?"block":"none";
   $("prontos").innerHTML=!partidaIniciada
     ?(jogadores.length>=2
-      ?"⏳ <b>Aguardando o início</b> · "+jogadores.length+" jogadores — já pode começar!"
+      ?"⏳ <b>"+jogadores.length+" na sala</b> · cruze a linha quadriculada para começar com todos!"
       :"⏳ <b>Só você por aqui</b> · chame um amigo pelo código da sala para o torneio (mínimo 2)")
-    :"🏁 Prontos/Classificados: <b>"+classif+"/"+vagas+"</b>"+
-      (classif>=vagas?" · vagas cheias, Fase 2 começando!"
-        :" · faltam "+(vagas-classif)+" para a Fase 2 começar");
+    :(todosAvancam()
+      ?"🏁 Atravessaram: <b>"+classif+"/"+vagas+"</b> · "+jogandoAgora+" jogando de "+
+        jogadores.length+" na sala"+
+        (classif>=vagas?" · todos atravessaram, Fase 2 começando com todo mundo!"
+          :" · faltam "+(vagas-classif)+" — todos avançam juntos")
+      :"🏁 Classificados: <b>"+classif+"/"+vagas+"</b> · "+jogandoAgora+" jogando de "+
+        jogadores.length+" na sala"+
+        (classif>=vagas?" · vagas cheias, Fase 2 começando!"
+          :" · faltam "+(vagas-classif)+" para a Fase 2 começar"));
   $("btn-rodada").hidden=!(fase==="lobby"&&(souAnfitriao||!partidaIniciada));
   $("btn-rodada").disabled=!partidaIniciada?!souAnfitriao:classificados().length<vagas;
   $("btn-rodada").textContent=!partidaIniciada
-    ?(!souAnfitriao?"Aguardando o anfitrião começar…"
+    ?(!souAnfitriao?"Cruze a linha para começar ("+jogadores.length+" na sala)"
       :jogadores.length>=2?"▶ Começar a partida ("+jogadores.length+" jogadores)"
       :"▶ Começar a partida (precisa de 2 jogadores)")
     :classificados().length>=vagas
-      ?"Começar a Fase 2 — Pista Gigante"
-      :"Aguardando classificados ("+classificados().length+"/"+vagas+")";
+      ?"Começar a Fase 2 — Pista Gigante ("+vagas+" jogando)"
+      :(todosAvancam()?"Aguardando todos atravessarem (":"Aguardando classificados (")+
+        classificados().length+"/"+vagas+")";
   atualizarBotaoCaptura();
   $("sala-info").style.display=online?"block":"none";
   if(online){$("sala-codigo").textContent=codigoSala;
     $("sala-gente").textContent=(jogadores.length+(jogadores.length===1?" jogador":" jogadores")+" na sala")+
+      (partidaIniciada?" · "+jogandoAgora+" jogando":"")+
       (souAnfitriao?" · você é o anfitrião":"");}
 }
 function escapar(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -3884,18 +3976,21 @@ function enviar(msg){ if(connAnfitriao&&connAnfitriao.open)connAnfitriao.send(ms
 function enviarPara(id,msg){ const c=conexoes.get(id); if(c&&c.open)c.send(msg); }
 function transmitir(msg){ conexoes.forEach(c=>{if(c.open)c.send(msg);}); }
 function elencoMsg(){return {t:"elenco",fase:fase,rodada:rodada,mg:mgAtual,partida:partidaIniciada,
-  total:totalPartida,
+  total:totalPartida,elenco:[...elencoPartida],
   falsas:portas.map(p=>p.falsa?"1":"0").join(""),
-  lista:jogadores.map(j=>({id:j.id,nome:j.nome,cor:j.cor,score:j.score,vivo:j.vivo,pronto:j.pronto,espectador:j.espectador,medalha:j.medalha,titulos:j.titulos}))};}
+  lista:jogadores.map(j=>({id:j.id,nome:j.nome,cor:j.cor,score:j.score,vivo:j.vivo,pronto:j.pronto,espectador:j.espectador,ordemFase1:j.ordemFase1||0,medalha:j.medalha,titulos:j.titulos}))};}
 function transmitirElenco(){ if(souAnfitriao&&online)transmitir(elencoMsg()); }
 function aplicarElenco(msg,meuId){
   if(msg.partida!==undefined)partidaIniciada=!!msg.partida;
   if(msg.total!==undefined)totalPartida=msg.total||0;
+  if(msg.elenco)elencoPartida=[...msg.elenco];
   if(msg.falsas)portas.forEach((p,i)=>{p.falsa=msg.falsas[i]==="1";});
   const idsNovos=new Set(msg.lista.map(x=>x.id));
   [...jogadores].forEach(j=>{if(j!==eu&&!idsNovos.has(j.id))removerJogador(j);});
   msg.lista.forEach((info,i)=>{
-    if(info.id===meuId){if(eu){eu.score=info.score;eu.espectador=!!info.espectador;}return;}
+    if(info.id===meuId){if(eu){eu.score=info.score;eu.espectador=!!info.espectador;
+      eu.ordemFase1=info.ordemFase1||0;
+      if(msg.fase==="lobby"&&partidaIniciada&&info.pronto)eu.pronto=true;}return;}
     let j=porId(info.id);
     if(!j){j=novoJogador(info.id,info.nome,info.cor,"remoto");
       j.alvoPos=new THREE.Vector3();
@@ -3904,6 +3999,7 @@ function aplicarElenco(msg,meuId){
       if(p){j.pos.copy(p); j.alvoPos.copy(p);}
       atualizarFerramenta(j);}
     j.nome=info.nome; j.score=info.score; j.vivo=info.vivo; j.espectador=!!info.espectador;
+    j.ordemFase1=info.ordemFase1||0;
     if(info.medalha!==undefined&&(info.medalha!==j.medalha||info.titulos!==j.titulos)){
       j.medalha=info.medalha||""; j.titulos=info.titulos||0; atualizarSpriteNome(j);
     }
@@ -3932,15 +4028,16 @@ function criarSala(){
   aplicarMedalhaLocal(eu);
     entrarLobby(true); mostrarJogo();
     statusMenu("");
-    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. Com 2 ou mais na sala, aperte Enter ou Começar: o torneio começa com quem estiver aqui, sem esperar encher!");
+    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. Com 2 ou mais na sala, cruze a linha quadriculada para começar com todos (ou Enter/Começar)!");
   });
   peer.on("connection",conn=>{
+    conn._conectouEm=performance.now();
     conn.on("open",()=>{});
     conn.on("data",msg=>receberComoAnfitriao(conn,msg));
     conn.on("close",()=>{
       const id=conn._jogadorId;
       if(id){const j=porId(id); if(j){avisar(j.nome+" saiu da festa.");removerJogador(j);} conexoes.delete(id);
-        if(partidaIniciada&&jogadores.length<2){
+        if(partidaIniciada&&elencoPresente().length<2){
           /* sobrou só o anfitrião no meio do torneio: volta pro lobby */
           entrarLobby(false);
           transmitir({t:"lobby",novaPartida:true});
@@ -4006,13 +4103,37 @@ function receberComoAnfitriao(conn,msg){
     j.medalha=medalhaDosTitulos(j.titulos);
     atualizarSpriteNome(j);
     j.alvoPos=new THREE.Vector3();
-    if((fase==="lobby"||fase==="menu")&&!partidaIniciada){j.vivo=true;teleportar(j,posicoesLobby(jogadores.length)[jogadores.length-1],Math.PI);}
-    else{j.vivo=false;j.espectador=true;
+    j._entrouEm=tempoGlobal;
+    /* já estava conectando quando a partida começou (conexão aberta
+       antes do início, "ola" atrasado): entra no elenco e joga,
+       ninguém fica de fora por atraso de sincronização */
+    const jaConectava=partidaIniciada&&fase==="lobby"&&conn._conectouEm&&
+      partidaComecouEm&&conn._conectouEm<=partidaComecouEm;
+    if((fase==="lobby"||fase==="menu")&&!partidaIniciada){
+      j.vivo=true;teleportar(j,posicoesLobby(jogadores.length)[jogadores.length-1],Math.PI);
+    }else if(jaConectava){
+      elencoPartida.push(id); totalPartida=elencoPartida.length;
+      j.vivo=true; j.espectador=false; j.score=0;
+      teleportar(j,posicoesLobby(totalPartida)[totalPartida-1],Math.PI);
+    }else{
+      /* entrou depois do início: especta até a próxima partida */
+      j.vivo=false;j.espectador=true;
       const c=mgAtual?centroMinigame():new THREE.Vector3(0,0.22,0);
-      j.pos.set(c.x,c.y+7,c.z);definirFantasma(j,true);}
-    conn.send({t:"bemvindo",seuId:id,fase:fase,rodada:rodada,mg:mgAtual});
+      j.pos.set(c.x,c.y+7,c.z);definirFantasma(j,true);
+    }
+    conn.send({t:"bemvindo",seuId:id,fase:fase,rodada:rodada,mg:mgAtual,
+      partida:partidaIniciada,total:totalPartida,elenco:[...elencoPartida],
+      espectando:!!j.espectador});
     transmitirElenco(); atualizarHUD();
-    avisar(j.nome+" entrou na festa!");
+    if(jaConectava){
+      enviarPara(id,{t:"partidaIniciou",ordem:[...elencoPartida],
+        total:totalPartida,largada:largadaT,por:""});
+      transmitir({t:"aviso",texto:j.nome+" entrou e foi incluído na partida! "+
+        totalPartida+" jogando de "+jogadores.length+" na sala."});
+      avisar(j.nome+" entrou e foi incluído na partida! "+totalPartida+" jogando.");
+    }else if(j.espectador){
+      avisar(j.nome+" entrou depois do início e especta esta partida.");
+    }else avisar(j.nome+" entrou na festa!");
     return;
   }
   const j=porId(conn._jogadorId); if(!j)return;
@@ -4020,7 +4141,12 @@ function receberComoAnfitriao(conn,msg){
     if(!j.alvoPos)j.alvoPos=new THREE.Vector3();
     j.alvoPos.set(msg.p[0],msg.p[1],msg.p[2]); j.alvoYaw=msg.yaw;
     j.pos.lerp(j.alvoPos,0.65);      // posição p/ validações do anfitrião
-    if(fase==="lobby"&&!j.pronto&&cruzouLinhaPronto(j))marcarPronto(j);
+    if(fase==="lobby"&&cruzouLinhaPronto(j)){
+      /* anfitrião valida o cruzamento: no lobby de espera começa
+         a partida com todos da sala; na Fase 1, classifica */
+      if(!partidaIniciada&&jogadores.length>=2)iniciarPartida(j.nome);
+      else if(partidaIniciada&&!j.pronto)marcarPronto(j);
+    }
     if(fase==="rodada"&&j.vivo&&!j.terminou){
       if(mgAtual==="final"&&msg.p[1]<FINAL.y-7)registrarQueda(j);
       else if(mgAtual==="laje"&&msg.p[1]<ARENA.y-9)registrarQueda(j);
@@ -4057,7 +4183,15 @@ function receberComoAnfitriao(conn,msg){
     respingos(alvo.pos.clone().setY(alvo.pos.y+1.1),0xffffff,14,3.2);
   }
   else if(msg.t==="caiu"){ registrarQueda(j); }
-  else if(msg.t==="pronto"){ if(fase==="lobby")marcarPronto(j); }
+  else if(msg.t==="pronto"){
+    if(fase!=="lobby")return;
+    if(!partidaIniciada){
+      /* convidado cruzou a linha do lobby: anfitrião confirma pela
+         posição (se ainda não chegou, o próximo "estado" confirma) */
+      j._pediuInicio=true;
+      if(cruzouLinhaPronto(j)&&jogadores.length>=2)iniciarPartida(j.nome);
+    }else marcarPronto(j);
+  }
   else if(msg.t==="agarrar"){
     /* anfitrião valida: alvo perto e na frente */
     const alvo=porId(msg.alvo);
@@ -4103,26 +4237,43 @@ function receberComoConvidado(msg){
     eu=novoJogador(msg.seuId,nomeEscolhido(),CORES[corEscolhida],"local");
   aplicarMedalhaLocal(eu);
     fase=msg.fase==="menu"?"lobby":msg.fase; rodada=msg.rodada||0; mgAtual=msg.mg||null;
-    if(fase==="lobby"){mgAtual=null;teleportar(eu,posicoesLobby(4)[1],Math.PI);camYaw=0;}
-    else{eu.vivo=false;eu.espectador=true;const c=centroMinigame();eu.pos.set(c.x,c.y+7,c.z);definirFantasma(eu,true);}
+    partidaIniciada=!!msg.partida; totalPartida=msg.total||0;
+    elencoPartida=msg.elenco?[...msg.elenco]:[];
+    if(fase==="lobby"&&!msg.espectando){mgAtual=null;teleportar(eu,posicoesLobby(4)[1],Math.PI);camYaw=0;}
+    else{eu.vivo=false;eu.espectador=true;
+      const c=fase==="lobby"?new THREE.Vector3(0,0.22,0):centroMinigame();
+      eu.pos.set(c.x,c.y+7,c.z);definirFantasma(eu,true);camYaw=0;}
     mostrarJogo(); statusMenu("");
-    avisar("Você entrou na sala "+codigoSala+"! Quando o anfitrião começar, o torneio vai com quem estiver na sala.");
+    avisar(msg.espectando
+      ?"Você entrou na sala "+codigoSala+" depois do início — especta esta partida e joga a próxima com todo mundo!"
+      :partidaIniciada
+        ?"Você entrou na sala "+codigoSala+" e foi incluído na partida! Boa sorte na Fase 1!"
+        :"Você entrou na sala "+codigoSala+"! Cruze a linha quadriculada para começar com todos que estão na sala.");
     atualizarHUD();
   }
   else if(msg.t==="elenco"){aplicarElenco(msg,eu?eu.id:null);}
   else if(msg.t==="prontoDe"){
-    /* anfitrião confirmou: alguém cruzou a linha e está pronto */
+    /* anfitrião confirmou: alguém cruzou a linha (ordem e pontos
+       oficiais vêm dele, sem duplicar no placar local) */
     const j=porId(msg.id);
-    if(j&&fase==="lobby"&&!j.pronto){
+    if(j&&fase==="lobby"){
+      const eraNovo=!j.pronto;
       j.pronto=true;
+      if(msg.ordem)j.ordemFase1=msg.ordem;
+      if(msg.score!=null)j.score=msg.score;
       j.visual.anelPronto.visible=true; j.visual.seloPronto.visible=true;
-      respingos(j.pos.clone().setY(j.pos.y+1.3),0x3ddc84,14,3);
-      if(j!==eu){
-        SONS.pop();
-        avisar(j.nome+" se classificou! ✓ Classificados: "+
-          classificados().length+"/"+vagasClassificacao());
-        killfeed("✅ "+j.nome+" se classificou ("+
-          classificados().length+"/"+vagasClassificacao()+")");
+      if(eraNovo){
+        respingos(j.pos.clone().setY(j.pos.y+1.3),0x3ddc84,14,3);
+        if(j!==eu){
+          SONS.pop();
+          const rotulo=todosAvancam()
+            ?"atravessou em "+(j.ordemFase1||classificados().length)+"º"
+            :"se classificou";
+          avisar(j.nome+" "+rotulo+"! ✓ "+(todosAvancam()?"Atravessaram: ":"Classificados: ")+
+            classificados().length+"/"+vagasClassificacao());
+          killfeed("✅ "+j.nome+" "+rotulo+" ("+
+            classificados().length+"/"+vagasClassificacao()+")");
+        }
       }
       atualizarHUD();
     }
@@ -4173,13 +4324,17 @@ function receberComoConvidado(msg){
     esconderAviso();
     if(eu.espectador){
       mostrarBanner("Você ficou de fora desta fase",
-        rotuloFaseAtual()+" · espectando translúcido");
+        rotuloFaseAtual()+" · "+msg.ordem.length+" jogando de "+jogadores.length+
+        " na sala · espectando translúcido");
       SONS.derrota();
     }else{
       mostrarBanner(rotuloFaseAtual(),
+        msg.ordem.length+" jogando de "+jogadores.length+" na sala · "+
         mgInfo(msg.mg).objetivo);
       SONS.bip();
     }
+    killfeed("🏁 "+rotuloFaseAtual()+": "+msg.ordem.length+" jogando de "+
+      jogadores.length+" na sala");
     atualizarHUD();
   }
   else if(msg.t==="snap"){
@@ -4441,23 +4596,40 @@ function receberComoConvidado(msg){
   }
   else if(msg.t==="aviso"){ avisar(msg.texto); }
   else if(msg.t==="partidaIniciou"){
-    /* anfitrião iniciou com quem estava na sala: todo mundo
-       volta pra largada e a Fase 1 começa valendo */
+    /* anfitrião iniciou com TODOS que estavam na sala (elenco em
+       msg.ordem): todo mundo volta pra fileira, contagem curta
+       de largada e a Fase 1 começa valendo */
     partidaIniciada=true; fase="lobby"; mgAtual=null; prontoT=0;
-    totalPartida=msg.total||(msg.ordem?msg.ordem.length:jogadores.length);
+    elencoPartida=msg.ordem?[...msg.ordem]:jogadores.map(j=>j.id);
+    totalPartida=msg.total||elencoPartida.length;
+    largadaT=msg.largada||0; bipLargada=9;
     jogadores.forEach(j=>{
-      j.pronto=false; j.semVagaAvisado=false; j.espectador=false; j.vivo=true;
-      j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
-      definirFantasma(j,false);
+      const dentro=elencoPartida.includes(j.id);
+      /* não apaga quem já atravessou se o aviso chegar atrasado */
+      if(!j.pronto){j.score=0; j.ordemFase1=0;}
+      j.semVagaAvisado=false; j.espectador=!dentro; j.vivo=dentro;
+      j.visual.anelPronto.visible=!!j.pronto;
+      j.visual.seloPronto.visible=!!j.pronto;
+      definirFantasma(j,!dentro);
     });
-    const idx=msg.ordem?msg.ordem.indexOf(eu.id):-1;
+    const idx=elencoPartida.indexOf(eu.id);
     if(idx>=0)teleportar(eu,posicoesLobby(totalPartida)[idx],Math.PI);
     camYaw=0; camPitch=0.32;
     const vagas=vagasClassificacao(totalPartida);
-    mostrarBanner("A PARTIDA COMEÇOU!",
-      totalPartida+" jogadores · FASE 1: corram pra linha, "+textoVagas(totalPartida,vagas)+"!");
+    if(idx<0){
+      mostrarBanner("Partida em andamento",
+        "você entrou depois do início — especta esta e joga a próxima");
+      avisar("Você entrou depois do início — especta esta partida e joga a próxima com todo mundo!");
+    }else{
+      mostrarBanner("A PARTIDA COMEÇOU!",
+        (msg.por?msg.por+" cruzou a linha! · ":"")+
+        totalPartida+" na sala, "+totalPartida+" jogando · FASE 1: "+
+        textoVagas(totalPartida,vagas));
+      avisar("FASE 1 — classificação com os "+totalPartida+" da sala! "+
+        textoVagas(totalPartida,vagas)+". Desvie das bombas!");
+    }
     SONS.fanfarra();
-    avisar("FASE 1 — classificação! Atravesse a linha: "+textoVagas(totalPartida,vagas)+". Desvie das bombas!");
+    killfeed("🏁 Partida começou com "+totalPartida+" jogadores — todos jogando");
     atualizarHUD();
   }
   else if(msg.t==="lobby"){ voltarAoLobby(msg.novaPartida); }
@@ -4474,7 +4646,7 @@ function sairParaMenu(){
   pararYoutubeFinal(); ytFalhou=false; ytNaFinal=false;
   try{if(peer)peer.destroy();}catch(e){}
   peer=null; conexoes.clear(); connAnfitriao=null; online=false; souAnfitriao=true; codigoSala="";
-  partidaIniciada=false;
+  partidaIniciada=false; totalPartida=0; elencoPartida=[]; largadaT=0;
   if(document.pointerLockElement)document.exitPointerLock();
   montarPreview();
   $("menu").style.display="flex"; $("hud").hidden=true; document.body.classList.remove("jogando");
@@ -4823,6 +4995,7 @@ function atualizar(dt){
   /* jogador local */
   if(eu&&fase!=="menu"){
     const congelado=fase==="contagem"||eu.terminou||
+      (fase==="lobby"&&partidaIniciada&&largadaT>0.4)||
       (fase==="rodada"&&mgAtual==="duelo");
     const entrada=congelado?{x:0,z:0,pular:false}:entradaLocal();
     if(entrada.correr&&!cansado&&estamina>0){
@@ -4969,7 +5142,7 @@ function atualizar(dt){
 
 /* ---------------- início / menu ---------------- */
 function montarPreview(){
-  limparJogadores(); fase="menu"; rodada=0; partidaIniciada=false;
+  limparJogadores(); fase="menu"; rodada=0; partidaIniciada=false; totalPartida=0; elencoPartida=[]; largadaT=0;
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
   aplicarMedalhaLocal(eu);
   /* preview do menu só com você, na ilha do lobby */
@@ -5055,6 +5228,8 @@ function iniciar(){
     darBazuca,resetarBazuca,posTopoTorre,dirPrecisa,posAtualAlvo,
     reiniciarMusicaFinal,
     get totalPartida(){return totalPartida;},
+    get elencoPartida(){return elencoPartida;},
+    get largadaT(){return largadaT;},
     killfeed,atualizarHUD,statusJogador,aplicarDanoFinal,explodirBazuca,registrarQuedaFinal,atualizar,
     get tabSegurado(){return tabSegurado;},
     get lanterna(){return lanterna;},get estamina(){return estamina;},
