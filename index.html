@@ -33,7 +33,7 @@
   #fase{font-size:clamp(18px,3.4vw,30px);font-weight:900;letter-spacing:.02em}
   #cronometro{font-size:clamp(15px,2.6vw,22px);font-weight:800;font-variant-numeric:tabular-nums}
   #objetivo{font-size:clamp(13px,2.2vw,17px);font-weight:800;color:#ffd23f}
-  #prontos{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(16,30,54,.78);color:#fff;border:2px solid #3ddc84;border-radius:999px;padding:8px 20px;font-weight:900;font-size:19px;display:none;white-space:nowrap}
+  #prontos{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(16,30,54,.78);color:#fff;border:2px solid #3ddc84;border-radius:999px;padding:8px 20px;font-weight:900;font-size:19px;display:none;max-width:92vw;text-align:center}
   #prontos b{color:#3ddc84}
   #banner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(1);font-size:clamp(34px,8vw,76px);font-weight:900;color:#fff;text-shadow:0 4px 0 #ff5d8f,0 8px 24px rgba(0,0,0,.4);text-align:center;opacity:0;transition:opacity .18s;white-space:nowrap}
   #banner.mostra{opacity:1}
@@ -160,13 +160,13 @@
 <div id="menu">
   <div class="cartao">
     <h1>Chaotic Party</h1>
-    <p class="sub">Party game 3D de jogar os amigos pra fora da plataforma. A sala sempre tem 8 jogadores: bots completam o que faltar, e a partida só começa com 4 ou mais prontos/classificados.</p>
+    <p class="sub">Party game 3D de jogar os amigos pra fora da plataforma. No lobby de espera ficam só os jogadores humanos — os bots só entram quando a partida é iniciada, completando a sala até 8. A Fase 2 só começa com 4 ou mais prontos/classificados.</p>
     <label for="nome">Seu nome</label>
     <input id="nome" type="text" maxlength="14" value="Fernando" autocomplete="off">
     <label>Sua cor</label>
     <div id="cores"></div>
     <div id="medalha-info"></div>
-    <button id="btn-solo" class="btn-pink" type="button">Jogar sozinho (com bots)</button>
+    <button id="btn-solo" class="btn-pink" type="button">Jogar sozinho (bots entram ao começar)</button>
     <div class="fileira">
       <button id="btn-criar" class="btn-blue" type="button">Criar sala online</button>
     </div>
@@ -177,12 +177,12 @@
     <div id="status" role="status"></div>
     <div class="mini-lista">
       <h2>Minigames da festa</h2>
-      <div class="mini"><span>Fase 1: Classificação no Lobby</span><span>4 de 8 passam</span></div>
+      <div class="mini"><span>Fase 1: Classificação no Lobby</span><span>bots entram no início · 4 de 8 passam</span></div>
       <div class="mini"><span>Fase 2: Pista Gigante</span><span>corrida comprida</span></div>
       <div class="mini"><span>Fase 3: Tiro ao Alvo</span><span>2 finalistas</span></div>
       <div class="mini"><span>Fase 4: Duelo Final 1x1</span><span>torre + bazuca · melhor de 7</span></div>
     </div>
-    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e <b>TAB</b> mostra o placar. <b>Fase 1</b> é o lobby de classificação, um playground estilo Fall Guys para zoar, bater e empurrar os amigos: atravesse a <b>LINHA DO PRONTO</b> — a faixa quadriculada que corta a ilha inteira — mas corra: a sala tem sempre 8 jogadores (bots completam) e só os 4 primeiros se classificam — a partida só começa com 4 prontos — e desvie das <b>bombas</b>, elas quebram o chão e quem cai no buraco renasce no início! Quem ficar de fora especta translúcido. <b>Fase 2</b> é a <b>Pista Gigante</b>, uma corrida de obstáculos bem comprida só com os classificados. <b>Fase 3</b> é o <b>Tiro ao Alvo</b>: acerte os alvos com a mira central, o dourado vale mais e combo dá bônus — os 2 melhores passam para a <b>Fase 4</b>, o duelo final 1x1 num mapa grande com caixas de cobertura e uma <b>torre no meio</b>: quem subir primeiro pega a <b>BAZUCA</b> do topo (ela volta pra torre a cada round) — melhor de 7 rounds, e o vencedor é o <b>CAMPEÃO DOS CAMPEÕES</b> e ganha a medalha de ouro junto do nome! O <b>scroll do mouse</b> aproxima e afasta a câmera, e o tiro sai rápido, reto e preciso pela mira central.</p>
+    <p class="como"><b>Como joga:</b> WASD anda, <b>Shift</b> corre (gasta estamina), Espaço pula, segurar <b>E</b> agarra o amigo da frente (os dois andam pela metade da velocidade!), <b>clique esquerdo</b> usa o item do minigame, <b>clique direito</b> é o empurrão (recarga de 3s), <b>F</b> liga a lanterna e <b>TAB</b> mostra o placar. <b>Fase 1</b> é a classificação no lobby, um playground estilo Fall Guys para zoar, bater e empurrar os amigos. Antes de começar, o lobby de espera tem <b>só jogadores humanos, sem nenhum bot</b>: quando o anfitrião aperta <b>Começar a partida</b> (ou <b>Enter</b>), os bots entram completando a sala até 8 e todo mundo volta pra largada. Aí atravesse a <b>LINHA DO PRONTO</b> — a faixa quadriculada que corta a ilha inteira — mas corra: só os 4 primeiros se classificam e a Fase 2 só começa com 4 prontos — e desvie das <b>bombas</b>, elas quebram o chão e quem cai no buraco renasce no início! Quem ficar de fora especta translúcido. <b>Fase 2</b> é a <b>Pista Gigante</b>, uma corrida de obstáculos bem comprida só com os classificados. <b>Fase 3</b> é o <b>Tiro ao Alvo</b>: acerte os alvos com a mira central, o dourado vale mais e combo dá bônus — os 2 melhores passam para a <b>Fase 4</b>, o duelo final 1x1 num mapa grande com caixas de cobertura e uma <b>torre no meio</b>: quem subir primeiro pega a <b>BAZUCA</b> do topo (ela volta pra torre a cada round) — melhor de 7 rounds, e o vencedor é o <b>CAMPEÃO DOS CAMPEÕES</b> e ganha a medalha de ouro junto do nome! O <b>scroll do mouse</b> aproxima e afasta a câmera, e o tiro sai rápido, reto e preciso pela mira central.</p>
   </div>
 </div>
 
@@ -263,6 +263,9 @@ let ordemMinigames=[];               // legado: fluxo atual é Fase 1 -> 2 -> 3 
 let plataformas=[];                  // chãos retangulares {x0,x1,z0,z1,y}
 let spinners=[], gangorras=[], portas=[], esteiras=[];
 let prontoT=0;                       // contagem p/ começar quando as vagas enchem
+let partidaIniciada=false;           // false = lobby de espera (só humanos, sem bots);
+                                     // true = partida começou, bots completaram 8 e a Fase 1 corre
+let ultimoAvisoEspera=-99;
 let linhaProntoBrilho=null;          // material pulsante das bordas da linha
 let lanterna={ligada:true,bateria:100,spot:null,ponto:null};
 let luzes={hemi:null,sol:null};
@@ -767,7 +770,9 @@ function atualizarBombas(dt){
     }
   }
   if(regenerados.length&&online)transmitir({t:"blocosRegeneraram",blocos:regenerados});
-  /* próxima bomba: periódica, sem destruir a ilha inteira */
+  /* próxima bomba: só durante a Fase 1 (partida iniciada);
+     no lobby de espera, sem bots e sem bombas */
+  if(!partidaIniciada)return;
   bombaT-=dt;
   if(bombaT<=0){
     bombaT=4.2+Math.random()*3.2;
@@ -2569,7 +2574,9 @@ function vagasClassificacao(n){
 function classificados(){return jogadores.filter(j=>j.pronto);}
 function participantesRodada(){return jogadores.filter(j=>!j.espectador);}
 function marcarPronto(j,forcar){
-  if(j.pronto||fase!=="lobby")return false;
+  /* lobby de espera: cruzar a linha não classifica — a corrida
+     da Fase 1 só vale depois que a partida é iniciada */
+  if(j.pronto||fase!=="lobby"||!partidaIniciada)return false;
   const vagas=vagasClassificacao();
   if(!forcar&&classificados().length>=vagas){
     /* cruzou tarde demais: vagas cheias, espectador nesta rodada */
@@ -2609,6 +2616,15 @@ function marcarPronto(j,forcar){
 }
 function atualizarProntos(dt){
   if(fase!=="lobby")return;
+  if(!partidaIniciada){
+    if(eu&&cruzouLinhaPronto(eu)&&tempoGlobal-ultimoAvisoEspera>7){
+      ultimoAvisoEspera=tempoGlobal;
+      avisar(souAnfitriao
+        ?"A partida ainda não começou! Aperte Enter ou o botão Começar — os bots entram e completam 8."
+        :"A partida ainda não começou — aguardando o anfitrião começar (os bots entram no início).");
+    }
+    return;
+  }
   /* quem cruzou mais longe primeiro: ordem de chegada justa */
   const candidatos=jogadores
     .filter(j=>j.tipo!=="remoto"&&!j.pronto&&cruzouLinhaPronto(j))
@@ -2765,9 +2781,9 @@ function entradaBotLobby(j,dt){
   const ia=j.ia;
   botAgarrar(j,dt);
   if(!j.pronto){
-    /* online: bots zoam esperando; a corrida pelas vagas dispara
-       quando o primeiro humano cruzar (dá tempo de chamar os amigos) */
-    const liberado=!online||jogadores.some(x=>x.tipo!=="bot"&&x.pronto);
+    /* bot só existe depois do início da partida: a corrida pelas
+       vagas já está valendo, cada um no seu ritmo de largada */
+    const liberado=true;
     if(liberado)ia.esperaPronto-=dt;
     if(!liberado||ia.esperaPronto>0){
       /* espera zoando perto da largada, cada um no seu ritmo */
@@ -3105,22 +3121,27 @@ function montarSolo(){
   limparJogadores(); online=false; souAnfitriao=true; codigoSala="";
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
   aplicarMedalhaLocal(eu);
-  /* solo também é 8 no total: você + 7 bots, 4 se classificam */
-  for(let i=0;i<7;i++)novoJogador("b"+i,NOMES_BOT[i%NOMES_BOT.length],CORES[(corEscolhida+1+i)%CORES.length],"bot");
+  /* lobby de espera só com você: os 7 bots só entram quando a
+     partida for iniciada (iniciarPartida), completando 8 */
   entrarLobby(true);
 }
+function removerBots(){
+  /* bots saem ao voltar pro lobby de espera (no convidado eles são
+     remotos marcados com ehBot pelo elenco do anfitrião) */
+  [...jogadores].forEach(j=>{if(j.tipo==="bot"||j.ehBot)removerJogador(j);});
+}
 function completarComBotsLobby(){
-  /* a sala SEMPRE fica com 8 jogadores no total (humanos + bots):
-     bot completa o que faltar; amigo que entra troca de lugar com
-     um bot, e se alguém sair um bot volta pra fechar os 8 */
-  if(!souAnfitriao)return;
+  /* bots SÓ entram com a partida iniciada, completando a sala até
+     8 jogadores para a Fase 1; no lobby de espera ficam só os
+     humanos. Durante a partida, amigo que entra troca de lugar
+     com um bot, e se alguém sair um bot volta pra fechar os 8 */
+  if(!souAnfitriao||!partidaIniciada)return;
   let novos=0;
   while(jogadores.length<8){
     const bi=jogadores.filter(j=>j.tipo==="bot").length;
     const bot=novoJogador("b"+(proximoId++),NOMES_BOT[bi%NOMES_BOT.length],
       CORES[jogadores.length%CORES.length],"bot");
-    bot.ia.esperaPronto=online?(0.6+(bi%5)*1.1+Math.random()*2.5)
-                               :(1.2+bi*1.2+Math.random()*3.5);
+    bot.ia.esperaPronto=0.3+bi*0.55+Math.random()*1.6;
     if(fase==="lobby"||fase==="menu"){
       teleportar(bot,posicoesLobby(8)[jogadores.length-1],Math.PI);
     }else{bot.vivo=false;bot.espectador=true;
@@ -3144,10 +3165,11 @@ function resetarJogadorRodada(j){
 }
 function entrarLobby(teleportarTodos){
   fase="lobby"; mgAtual=null; tempoRodada=0; prontoT=0;
+  partidaIniciada=false;
   for(const bomba of [...bombasLobby])removerBombaVisual(bomba);
   bombasLobby=[]; bombaT=3.5;
   for(const bloco of blocosLobby)definirBlocoLobby(bloco,true);
-  completarComBotsLobby();   // todos voltam a disputar a classificação
+  removerBots();   // lobby de espera: só humanos; bots voltam no próximo início
   if(souAnfitriao)sortearPortasFalsas();
   aplicarIluminacao(false);
   if(monstro)monstro.visual.visible=false;
@@ -3156,15 +3178,36 @@ function entrarLobby(teleportarTodos){
     j.vivo=true; j.pronto=false; j.espectador=false; j.semVagaAvisado=false; j.finalista=false; j.campeao=false; j.tituloRegistrado=false;
     j.agarrando=null; j.agarradoPor=null;
     j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
-    /* bots zoam um pouco e disputam as vagas cada um no seu ritmo;
-       online eles só disparam depois do primeiro humano classificar */
-    j.ia.esperaPronto=online?(0.6+(i%5)*1.1+Math.random()*2.5)
-                            :(1.2+i*1.2+Math.random()*3.5);
+    j.ia.esperaPronto=0.3+i*0.55+Math.random()*1.6;
     teleportar(j,pos[i],Math.PI);
     definirFantasma(j,false);
     atualizarFerramenta(j);
   });
   camYaw=0; camPitch=0.32;
+  atualizarHUD();
+}
+function iniciarPartida(){
+  /* o anfitrião (ou o jogador solo) inicia: os bots entram agora,
+     completando a sala até 8, todo mundo volta pra largada e a
+     Fase 1 de classificação começa valendo */
+  if(!souAnfitriao||fase!=="lobby"||partidaIniciada)return;
+  partidaIniciada=true;
+  completarComBotsLobby();
+  const pos=posicoesLobby(8);
+  jogadores.forEach((j,i)=>{
+    j.vivo=true; j.pronto=false; j.espectador=false; j.semVagaAvisado=false;
+    j.agarrando=null; j.agarradoPor=null;
+    j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
+    teleportar(j,pos[i],Math.PI);
+    definirFantasma(j,false);
+    atualizarFerramenta(j);
+  });
+  camYaw=0; camPitch=0.32; prontoT=0; bombaT=3.5;
+  mostrarBanner("A PARTIDA COMEÇOU!",
+    "Os bots entraram e completaram 8 · FASE 1: corram pra linha, só 4 se classificam!");
+  SONS.fanfarra();
+  avisar("FASE 1 — classificação! Atravesse a linha: só os primeiros 4 se classificam para a Pista Gigante. Desvie das bombas!");
+  if(online){transmitir({t:"partidaIniciou",ordem:jogadores.map(j=>j.id)});transmitirElenco();}
   atualizarHUD();
 }
 function sortearOrdemMinigames(){
@@ -3505,8 +3548,9 @@ function voltarAoLobby(novaPartida){
   if(online&&souAnfitriao){transmitir({t:"lobby",novaPartida:rodada===0});transmitirElenco();}
   if(!mouseCapturado()&&performance.now()-ultimoGesto<1200)capturarMouse();
   atualizarBotaoCaptura();
-  avisar("FASE 1 — classificação! Sala com 8 jogadores: atravesse a linha, "+
-    "os 4 primeiros se classificam e a partida começa com 4 prontos.");
+  avisar(souAnfitriao
+    ?"Lobby de espera — só humanos por aqui, os bots saíram. Aperte Enter ou Começar quando quiser: os bots entram e completam 8."
+    :"Lobby de espera — só humanos por aqui, os bots saíram. Aguardando o anfitrião começar a próxima partida.");
   atualizarHUD();
 }
 /* ================= lógica de cada minigame ================= */
@@ -3886,13 +3930,13 @@ function atualizarHUD(){
     '<div class="linha'+(j.espectador?" espectador-linha":(j.vivo||j.terminou?"":" fora"))+
     (fase==="lobby"&&j.pronto?" pronto-linha":"")+
     '"><span class="bolinha" style="background:#'+
-    j.cor.toString(16).padStart(6,"0")+'"></span>'+(iconeMedalha(j.medalha)?iconeMedalha(j.medalha)+" ":"")+escapar(j.nome)+(j.tipo==="bot"?" (bot)":"")+
+    j.cor.toString(16).padStart(6,"0")+'"></span>'+(iconeMedalha(j.medalha)?iconeMedalha(j.medalha)+" ":"")+escapar(j.nome)+(j.tipo==="bot"||j.ehBot?" (bot)":"")+
     (fase==="lobby"&&j.pronto?" ✓ CLASSIFICADO":j.temBazuca?" 🚀 BAZUCA":j.finalista?" ★ FINALISTA":j.espectador?" · espectador":"")+
     '<span class="pts">'+((mgAtual==="tiro"&&fase!=="lobby")?j.pontosTiro+" mira":(mgAtual==="final"&&!j.espectador)?j.vida+" HP · "+j.quedas+" quedas":j.score)+
     '</span></div>').join("");
   const nomeMg=mgAtual?mgInfo(mgAtual).nome:"";
   $("fase").textContent=
-    fase==="lobby"?"FASE 1 — Classificação no Lobby":
+    fase==="lobby"?(partidaIniciada?"FASE 1 — Classificação no Lobby":"Lobby — aguardando começar"):
     fase==="fim"?(mgAtual==="final"?"CAMPEÃO DOS CAMPEÕES":mgAtual==="tiro"?"Fim da Fase 3":mgAtual==="pista"?"Fim da Fase 2":"Fim da rodada — "+nomeMg):
     (fase==="contagem"||fase==="rodada")?rotuloFaseAtual():"";
   $("placar").style.display=(tabSegurado||placarFixo||fase==="lobby"||fase==="fim")?"block":"none";
@@ -3911,13 +3955,18 @@ function atualizarHUD(){
     if(mgAtual==="escuro")crono+=" · "+escuroOrdem.length+" escaparam";
   }
   else if(fase==="lobby"){
-    const humanos=jogadores.filter(j=>j.tipo!=="bot").length;
-    crono=jogadores.length+"/8 participantes ("+humanos+" humano"+(humanos===1?"":"s")+
-      " + "+(jogadores.length-humanos)+" bots) · 4 vagas para a Fase 2";
+    const humanos=jogadores.filter(j=>j.tipo!=="bot"&&!j.ehBot).length;
+    crono=partidaIniciada
+      ?jogadores.length+"/8 participantes ("+humanos+" humano"+(humanos===1?"":"s")+
+        " + "+(jogadores.length-humanos)+" bots) · 4 vagas para a Fase 2"
+      :humanos+" humano"+(humanos===1?"":"s")+" no lobby · bots entram ao começar (completam 8)";
   }
   $("cronometro").textContent=crono;
   let objetivo="";
-  if(fase==="lobby")objetivo=(eu&&eu.pronto)
+  if(fase==="lobby"&&!partidaIniciada)objetivo=souAnfitriao
+    ?"Lobby de espera, só humanos — Enter ou Começar: bots entram e a Fase 1 começa!"
+    :"Lobby de espera, só humanos — aguardando o anfitrião começar";
+  else if(fase==="lobby")objetivo=(eu&&eu.pronto)
     ?"Você se classificou ✓ — a partida começa com 4 prontos ("+classificados().length+"/4)"
     :(eu&&eu.semVagaAvisado)
       ?"Vagas cheias — você especta a Fase 2 e disputa de novo na próxima partida"
@@ -3943,18 +3992,25 @@ function atualizarHUD(){
   $("objetivo").textContent=objetivo;
   const classif=classificados().length, vagas=vagasClassificacao();
   $("prontos").style.display=fase==="lobby"?"block":"none";
-  $("prontos").innerHTML="🏁 Prontos/Classificados: <b>"+classif+"/4</b>"+
-    (classif>=4?" · 4 prontos, Fase 2 começando!"
-      :" · faltam "+(4-classif)+" para a partida começar");
-  $("btn-rodada").hidden=!(souAnfitriao&&fase==="lobby");
-  $("btn-rodada").disabled=classificados().length<4;
-  $("btn-rodada").textContent=classificados().length>=4
-    ?"Começar a Fase 2 — Pista Gigante"
-    :"Aguardando 4 prontos ("+classificados().length+"/4)";
+  $("prontos").innerHTML=!partidaIniciada
+    ?"⏳ <b>Aguardando o início</b> · só humanos — bots entram ao começar"
+    :"🏁 Prontos/Classificados: <b>"+classif+"/4</b>"+
+      (classif>=4?" · 4 prontos, Fase 2 começando!"
+        :" · faltam "+(4-classif)+" para a Fase 2 começar");
+  $("btn-rodada").hidden=!(fase==="lobby"&&(souAnfitriao||!partidaIniciada));
+  $("btn-rodada").disabled=!partidaIniciada?!souAnfitriao:classificados().length<4;
+  $("btn-rodada").textContent=!partidaIniciada
+    ?(souAnfitriao?"▶ Começar a partida (bots completam 8)":"Aguardando o anfitrião começar…")
+    :classificados().length>=4
+      ?"Começar a Fase 2 — Pista Gigante"
+      :"Aguardando 4 prontos ("+classificados().length+"/4)";
   atualizarBotaoCaptura();
   $("sala-info").style.display=online?"block":"none";
   if(online){$("sala-codigo").textContent=codigoSala;
-    $("sala-gente").textContent=jogadores.length+"/8 na festa"+(souAnfitriao?" · você é o anfitrião":"");}
+    $("sala-gente").textContent=(partidaIniciada
+      ?jogadores.length+"/8 na festa"
+      :jogadores.filter(j=>j.tipo!=="bot"&&!j.ehBot).length+" humano(s) na sala")+
+      (souAnfitriao?" · você é o anfitrião":"");}
 }
 function escapar(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 /* medalhas salvas no aparelho do jogador, ligadas ao nome local:
@@ -4015,11 +4071,12 @@ function statusMenu(texto,erro){const s=$("status");s.textContent=texto;s.classN
 function enviar(msg){ if(connAnfitriao&&connAnfitriao.open)connAnfitriao.send(msg); }
 function enviarPara(id,msg){ const c=conexoes.get(id); if(c&&c.open)c.send(msg); }
 function transmitir(msg){ conexoes.forEach(c=>{if(c.open)c.send(msg);}); }
-function elencoMsg(){return {t:"elenco",fase:fase,rodada:rodada,mg:mgAtual,
+function elencoMsg(){return {t:"elenco",fase:fase,rodada:rodada,mg:mgAtual,partida:partidaIniciada,
   falsas:portas.map(p=>p.falsa?"1":"0").join(""),
   lista:jogadores.map(j=>({id:j.id,nome:j.nome,cor:j.cor,bot:j.tipo==="bot",score:j.score,vivo:j.vivo,pronto:j.pronto,espectador:j.espectador,medalha:j.medalha,titulos:j.titulos}))};}
 function transmitirElenco(){ if(souAnfitriao&&online)transmitir(elencoMsg()); }
 function aplicarElenco(msg,meuId){
+  if(msg.partida!==undefined)partidaIniciada=!!msg.partida;
   if(msg.falsas)portas.forEach((p,i)=>{p.falsa=msg.falsas[i]==="1";});
   const idsNovos=new Set(msg.lista.map(x=>x.id));
   [...jogadores].forEach(j=>{if(j!==eu&&!idsNovos.has(j.id))removerJogador(j);});
@@ -4033,6 +4090,7 @@ function aplicarElenco(msg,meuId){
       if(p){j.pos.copy(p); j.alvoPos.copy(p);}
       atualizarFerramenta(j);}
     j.nome=info.nome; j.score=info.score; j.vivo=info.vivo; j.espectador=!!info.espectador;
+    j.ehBot=!!info.bot;
     if(info.medalha!==undefined&&(info.medalha!==j.medalha||info.titulos!==j.titulos)){
       j.medalha=info.medalha||""; j.titulos=info.titulos||0; atualizarSpriteNome(j);
     }
@@ -4061,7 +4119,7 @@ function criarSala(){
   aplicarMedalhaLocal(eu);
     entrarLobby(true); mostrarJogo();
     statusMenu("");
-    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. FASE 1: atravessem a linha — os 4 primeiros se classificam para a Pista Gigante (sala com 8, bots completam)!");
+    avisar("Sala criada! Código: "+codigoSala+" — passe pros amigos. No lobby ficam só os humanos; quando todos chegarem, aperte Enter ou Começar: os bots entram e completam 8!");
   });
   peer.on("connection",conn=>{
     conn.on("open",()=>{});
@@ -4069,7 +4127,7 @@ function criarSala(){
     conn.on("close",()=>{
       const id=conn._jogadorId;
       if(id){const j=porId(id); if(j){avisar(j.nome+" saiu da festa.");removerJogador(j);} conexoes.delete(id);
-        completarComBotsLobby();   /* bot volta pra fechar os 8 */
+        completarComBotsLobby();   /* partida iniciada: bot volta pra fechar os 8; na espera, ninguém entra */
         transmitirElenco(); atualizarHUD();}
     });
     conn.on("error",()=>{});
@@ -4118,8 +4176,9 @@ function erroRede(err,criando){
 function receberComoAnfitriao(conn,msg){
   if(!msg||!msg.t)return;
   if(msg.t==="ola"){
-    /* sala sempre com 8: amigo entra no lugar de um bot */
-    if(jogadores.length>=8){
+    /* partida iniciada e sala cheia: amigo entra no lugar de um bot;
+       no lobby de espera só há humanos, então 8 humanos = sala cheia */
+    if(partidaIniciada&&jogadores.length>=8){
       const bot=jogadores.find(j=>j.tipo==="bot"&&j.espectador)||
                 jogadores.find(j=>j.tipo==="bot"&&!j.pronto&&!j.finalista)||
                 jogadores.find(j=>j.tipo==="bot"&&!j.finalista)||
@@ -4232,7 +4291,7 @@ function receberComoConvidado(msg){
     if(fase==="lobby"){mgAtual=null;teleportar(eu,posicoesLobby(4)[1],Math.PI);camYaw=0;}
     else{eu.vivo=false;eu.espectador=true;const c=centroMinigame();eu.pos.set(c.x,c.y+7,c.z);definirFantasma(eu,true);}
     mostrarJogo(); statusMenu("");
-    avisar("Você entrou na sala "+codigoSala+"! FASE 1: atravesse a linha — só os primeiros se classificam!");
+    avisar("Você entrou na sala "+codigoSala+"! Lobby de espera só com humanos — quando o anfitrião começar, os bots entram e completam 8.");
     atualizarHUD();
   }
   else if(msg.t==="elenco"){aplicarElenco(msg,eu?eu.id:null);}
@@ -4555,6 +4614,24 @@ function receberComoConvidado(msg){
     atualizarHUD();
   }
   else if(msg.t==="aviso"){ avisar(msg.texto); }
+  else if(msg.t==="partidaIniciou"){
+    /* anfitrião iniciou: bots entraram completando 8, todo mundo
+       volta pra largada e a Fase 1 começa valendo */
+    partidaIniciada=true; fase="lobby"; mgAtual=null; prontoT=0;
+    jogadores.forEach(j=>{
+      j.pronto=false; j.semVagaAvisado=false; j.espectador=false; j.vivo=true;
+      j.visual.anelPronto.visible=false; j.visual.seloPronto.visible=false;
+      definirFantasma(j,false);
+    });
+    const idx=msg.ordem?msg.ordem.indexOf(eu.id):-1;
+    if(idx>=0)teleportar(eu,posicoesLobby(8)[idx],Math.PI);
+    camYaw=0; camPitch=0.32;
+    mostrarBanner("A PARTIDA COMEÇOU!",
+      "Os bots entraram e completaram 8 · FASE 1: corram pra linha, só 4 se classificam!");
+    SONS.fanfarra();
+    avisar("FASE 1 — classificação! Atravesse a linha: só os primeiros 4 se classificam. Desvie das bombas!");
+    atualizarHUD();
+  }
   else if(msg.t==="lobby"){ voltarAoLobby(msg.novaPartida); }
 }
 function aplicarKnockLocal(dir,forca,subida){
@@ -4569,6 +4646,7 @@ function sairParaMenu(){
   pararYoutubeFinal(); ytFalhou=false; ytNaFinal=false;
   try{if(peer)peer.destroy();}catch(e){}
   peer=null; conexoes.clear(); connAnfitriao=null; online=false; souAnfitriao=true; codigoSala="";
+  partidaIniciada=false;
   if(document.pointerLockElement)document.exitPointerLock();
   montarPreview();
   $("menu").style.display="flex"; $("hud").hidden=true; document.body.classList.remove("jogando");
@@ -4689,6 +4767,10 @@ function ligarEntrada(){
     if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Tab"].includes(e.code))e.preventDefault();
     if(e.code==="Tab"){tabSegurado=true;atualizarHUD();}
     if(e.code==="KeyF"&&!e.repeat)alternarLanterna();
+    if(e.code==="Enter"&&!e.repeat&&fase==="lobby"&&souAnfitriao){
+      if(!partidaIniciada)iniciarPartida();
+      else if(classificados().length>=4)iniciarRodada();
+    }
     audio();
   });
   addEventListener("keyup",e=>{teclas[e.code]=false;
@@ -5046,10 +5128,10 @@ function atualizar(dt){
 
 /* ---------------- início / menu ---------------- */
 function montarPreview(){
-  limparJogadores(); fase="menu"; rodada=0;
+  limparJogadores(); fase="menu"; rodada=0; partidaIniciada=false;
   eu=novoJogador("eu",nomeEscolhido(),CORES[corEscolhida],"local");
   aplicarMedalhaLocal(eu);
-  for(let i=0;i<7;i++)novoJogador("b"+i,NOMES_BOT[i%NOMES_BOT.length],CORES[(corEscolhida+1+i)%CORES.length],"bot");
+  /* sem bots nem no preview do menu: eles só entram no início */
   const pos=posicoesLobby(jogadores.length);
   jogadores.forEach((j,i)=>{j.vivo=true;j.pronto=false;j.espectador=false;j.finalista=false;teleportar(j,pos[i],Math.PI);});
   aplicarIluminacao(false);
@@ -5073,7 +5155,7 @@ function iniciar(){
   $("btn-revelacao").onclick=()=>{$("revelacao").classList.remove("mostra");audio();SONS.vitoria();};
   atualizarMedalhaMenu();
   $("btn-solo").onclick=()=>{audio();SONS.vitoria();montarSolo();mostrarJogo();capturarMouse();
-    avisar("FASE 1 — classificação! Atravesse a linha: só os primeiros "+vagasClassificacao()+" se classificam para a Pista Gigante. Os bots também estão disputando!");};
+    avisar("Lobby de espera — só você por aqui, sem bots. Aperte Enter ou Começar: os bots entram, completam 8 e a Fase 1 de classificação começa!");};
   $("btn-criar").onclick=()=>{capturarMouse();criarSala();};
   $("btn-entrar").onclick=()=>{
     if($("codigo").value.trim().length>=4)capturarMouse();
@@ -5090,7 +5172,8 @@ function iniciar(){
     capturarMouse();
   };
   $("codigo").addEventListener("keydown",e=>{if(e.key==="Enter")entrarSala();});
-  $("btn-rodada").onclick=()=>{audio();capturarMouse();iniciarRodada();};
+  $("btn-rodada").onclick=()=>{audio();capturarMouse();
+    if(fase==="lobby"&&!partidaIniciada)iniciarPartida(); else iniciarRodada();};
   $("btn-sair").onclick=sairParaMenu;
   $("btn-placar").onclick=()=>{placarFixo=!placarFixo;atualizarHUD();};
   $("btn-som").onclick=()=>{
@@ -5114,7 +5197,8 @@ function iniciar(){
     get gangorras(){return gangorras;},get esteiras(){return esteiras;},
     get monstro(){return monstro;},get jangada(){return jangada;},
     get labirinto(){return labirinto;},get duelo(){return duelo;},
-    iniciarRodada,montarSolo,registrarQueda,marcarPronto,teleportar,
+    iniciarRodada,iniciarPartida,montarSolo,registrarQueda,marcarPronto,teleportar,
+    get partidaIniciada(){return partidaIniciada;},
     cruzouLinhaPronto,atualizarProntos,entrarLobby,LINHA_PRONTO_Z,
     vagasClassificacao,classificados,participantesRodada,novoJogador,
     iniciarFase3,iniciarRoundTiro,iniciarFase4,
